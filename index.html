@@ -72,16 +72,9 @@
       gap: 8px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo-btn {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       border-radius: 11px;
       border: 1.5px solid var(--accent-border);
       background: var(--accent);
@@ -89,49 +82,26 @@
       padding: 0;
       overflow: hidden;
       cursor: pointer;
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
       flex-shrink: 0;
-      position: relative;
       box-shadow: 0 2px 6px rgba(194, 94, 24, 0.2);
     }
     .brand-logo-btn:active { transform: scale(0.96); }
-    .brand-logo-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
+    .brand-logo-btn img { width: 100%; height: 100%; object-fit: cover; display: none; }
 
     .brand-text { min-width: 0; }
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .brand-text h1 {
-      margin: 0;
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      white-space: nowrap;
-    }
+    .brand-title-row { display: flex; align-items: center; gap: 6px; }
+    .brand-text h1 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; }
     .owner-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      font-size: 11px; font-weight: 700;
+      padding: 1px 7px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
       border: 1px solid var(--accent-border);
       white-space: nowrap;
     }
     .brand-text span.sub {
-      display: block;
-      font-size: 11.5px;
-      color: var(--text-sub);
-      font-weight: 500;
-      margin-top: 1px;
+      display: block; font-size: 11.5px; color: var(--text-sub);
+      font-weight: 500; margin-top: 1px;
     }
 
     .top-actions { display: flex; gap: 6px; flex-shrink: 0; }
@@ -147,25 +117,26 @@
     }
     .btn-ghost:active { background: var(--bg); }
 
-    /* 3 Tabs */
+    /* 4 Tabs */
     .steps-nav {
       max-width: 580px;
       margin: 0 auto;
       padding: 0 14px 10px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
     }
     .step-tab {
       border: 1px solid var(--border);
       background: var(--surface-sub);
       color: var(--text-sub);
-      padding: 8px 6px;
+      padding: 8px 3px;
       border-radius: 9px;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       text-align: center;
+      white-space: nowrap;
     }
     .step-tab.active {
       background: var(--text);
@@ -183,12 +154,7 @@
     .panel.active { display: block; }
 
     /* Size Switcher */
-    .size-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .size-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .size-pill {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -197,23 +163,9 @@
       cursor: pointer;
       text-align: left;
     }
-    .size-pill.active {
-      border-color: var(--text);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    }
-    .size-pill-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 3px;
-    }
-    .size-name {
-      font-weight: 700;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .size-pill.active { border-color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .size-pill-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+    .size-name { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .dot-n { background: var(--size-n); }
     .dot-l { background: var(--size-l); }
@@ -326,29 +278,19 @@
     .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
     .callout.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
 
-    .callout-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 4px;
-      gap: 8px;
-    }
+    .callout-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; gap: 8px; }
     .callout-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.2px; }
     .callout-compare { font-size: 13px; font-weight: 700; opacity: 0.9; }
     .callout-body { font-size: 13px; line-height: 1.5; }
     .callout-book {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 10px; padding-top: 10px;
       border-top: 1px dashed currentColor;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13.5px;
-      font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13.5px; font-weight: 600;
     }
     .callout-book strong { font-size: 18px; font-weight: 800; }
 
-    /* Cash Banner */
+    /* Cash Banner & Bills */
     .cash-banner {
       background: var(--text);
       color: #fff;
@@ -356,99 +298,36 @@
       padding: 14px 16px;
       margin-bottom: 12px;
     }
-    .cash-banner-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      color: #D6D3D1;
-      margin-bottom: 4px;
-    }
+    .cash-banner-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #D6D3D1; margin-bottom: 4px; }
     .cash-banner-val { font-size: 27px; font-weight: 800; letter-spacing: -0.5px; }
     .cash-banner-sub {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 10px; padding-top: 10px;
       border-top: 1px solid rgba(255,255,255,0.14);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
     }
-    .cash-diff-pill {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
-    }
+    .cash-diff-pill { padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; }
     .cash-diff-pill.ok { background: #166534; color: #DCFCE7; }
     .cash-diff-pill.warn { background: #991B1B; color: #FEE2E2; }
     .cash-diff-pill.neutral { background: rgba(255,255,255,0.15); color: #fff; }
 
-    /* Bill Rows */
     .bill-list { display: flex; flex-direction: column; gap: 10px; }
-    .bill-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      background: var(--surface-sub);
-    }
-    .bill-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .bill-denom {
-      width: 50px;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      flex-shrink: 0;
-    }
+    .bill-item { border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: var(--surface-sub); }
+    .bill-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .bill-denom { width: 50px; font-size: 15px; font-weight: 800; color: var(--text); flex-shrink: 0; }
     .bill-main-ctrl { display: flex; align-items: center; gap: 5px; }
-    .bill-qty {
-      width: 58px !important;
-      height: 38px !important;
-      padding: 0 4px !important;
-      font-size: 16px !important;
-    }
+    .bill-qty { width: 58px !important; height: 38px !important; padding: 0 4px !important; font-size: 16px !important; }
     .btn-pm {
-      width: 38px;
-      height: 38px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 38px; height: 38px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .btn-pm:active { background: var(--border); }
-
-    .bill-sub {
-      flex: 1;
-      text-align: right;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .bill-sub { flex: 1; text-align: right; font-size: 14px; font-weight: 800; color: var(--text); }
     .bill-sub.zero { color: var(--text-sub); font-weight: 500; }
-
-    .bill-quick-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
+    .bill-quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .btn-delta {
-      height: 34px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      height: 34px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text);
     }
     .btn-delta.neg { color: var(--warn-text); background: #FFF8F8; border-color: #FECACA; }
     .btn-delta.pos { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border); }
@@ -457,131 +336,106 @@
     /* CK Suggestions */
     .suggest-group { margin-top: 10px; }
     .suggest-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-sub);
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      margin: 10px 0 6px;
+      font-size: 11.5px; font-weight: 700; color: var(--text-sub);
+      text-transform: uppercase; letter-spacing: 0.3px; margin: 10px 0 6px;
     }
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
     .suggest-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; font-size: 13px; font-weight: 700; color: var(--text);
     }
-    .suggest-chip.exact {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-    }
+    .suggest-chip.exact { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
 
-    /* Summary & Report */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .kpi-box {
-      background: var(--surface-sub);
+    /* Topping Timer Tab (Tab 4 - Độc lập với báo cáo) */
+    .top-item {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 6px;
-      text-align: center;
+      padding: 11px;
+      background: var(--surface-sub);
+      margin-bottom: 10px;
+      transition: opacity 0.15s;
     }
-    .kpi-box.primary { background: var(--accent-soft); border-color: var(--accent-border); }
-    .kpi-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-sub); }
-    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 2px; color: var(--text); }
-    .kpi-box.primary .kpi-val { color: var(--accent); }
+    .top-item.inactive { opacity: 0.55; }
+    .top-item:last-child { margin-bottom: 0; }
 
-    .report-list { display: flex; flex-direction: column; gap: 8px; }
-    .report-row {
+    .top-item-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-sub);
-      font-size: 13px;
-      gap: 10px;
-    }
-    .report-row.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
-    .report-row.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
-    .report-row strong { font-weight: 700; text-align: right; }
-
-    .book-summary { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .book-summary th {
-      text-align: left;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-sub);
-      padding: 0 4px 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .book-summary th:not(:first-child),
-    .book-summary td:not(:first-child) { text-align: right; }
-    .book-summary td {
-      padding: 9px 4px;
-      border-bottom: 1px solid var(--border);
-      font-weight: 600;
-    }
-    .book-summary tr:last-child td { border-bottom: none; }
-
-    /* Copyright Footer */
-    .copyright-footer {
-      max-width: 580px;
-      margin: 4px auto 14px;
-      padding: 10px 14px 4px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-    .copyright-line {
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-    .copyright-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      font-size: 11.5px;
-    }
-    .link-btn {
-      border: none;
-      background: none;
-      padding: 2px 4px;
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 11.5px;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    /* Bottom Bar */
-    .bottom-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      z-index: 30;
-    }
-    .bottom-inner {
-      max-width: 580px;
-      margin: 0 auto;
-      display: flex;
+      margin-bottom: 8px;
       gap: 8px;
     }
-    .btn-primary {
-      flex: 1.2;
+    .top-left { display: flex; align-items: center; gap: 8px; }
+    .top-toggle {
+      width: 20px; height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .top-code { font-size: 15px; font-weight: 800; color: var(--text); }
+    .top-rule-badge {
+      font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      background: var(--bg); color: var(--text-sub); border: 1px solid var(--border);
+    }
+    .top-calc-preview {
+      font-size: 12.5px; font-weight: 700;
+      color: var(--accent);
+      text-align: right;
+    }
+    .top-calc-preview.empty { color: var(--text-sub); font-weight: 500; }
+
+    .top-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr auto auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .top-input-sm {
+      height: 38px !important;
+      font-size: 14px !important;
+      padding: 0 6px !important;
+    }
+    .btn-now {
+      height: 38px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-clear-row {
+      width: 34px; height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preview-box {
+      background: var(--text);
+      color: #fff;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 76px;
+    }
+    .preview-empty { color: #A8A29E; font-family: inherit; font-size: 13px; }
+
+    .btn-full-copy {
+      width: 100%;
       height: 44px;
+      margin-top: 10px;
       border: none;
       border-radius: 10px;
       background: var(--accent);
@@ -594,39 +448,86 @@
       justify-content: center;
       gap: 6px;
     }
+
+    /* Summary & Report */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi-box {
+      background: var(--surface-sub); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 6px; text-align: center;
+    }
+    .kpi-box.primary { background: var(--accent-soft); border-color: var(--accent-border); }
+    .kpi-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-sub); }
+    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 2px; color: var(--text); }
+    .kpi-box.primary .kpi-val { color: var(--accent); }
+
+    .report-list { display: flex; flex-direction: column; gap: 8px; }
+    .report-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-sub);
+      font-size: 13px; gap: 10px;
+    }
+    .report-row.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .report-row.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .report-row strong { font-weight: 700; text-align: right; }
+
+    .book-summary { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .book-summary th {
+      text-align: left; font-size: 11.5px; font-weight: 600; color: var(--text-sub);
+      padding: 0 4px 8px; border-bottom: 1px solid var(--border);
+    }
+    .book-summary th:not(:first-child),
+    .book-summary td:not(:first-child) { text-align: right; }
+    .book-summary td { padding: 9px 4px; border-bottom: 1px solid var(--border); font-weight: 600; }
+    .book-summary tr:last-child td { border-bottom: none; }
+
+    /* Copyright Footer */
+    .copyright-footer {
+      max-width: 580px;
+      margin: 4px auto 14px;
+      padding: 10px 14px 4px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .copyright-line { font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .copyright-actions { display: flex; justify-content: center; gap: 12px; font-size: 11.5px; }
+    .link-btn {
+      border: none; background: none; padding: 2px 4px;
+      color: var(--accent); font-weight: 600; font-size: 11.5px;
+      cursor: pointer; text-decoration: underline;
+    }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 30;
+    }
+    .bottom-inner { max-width: 580px; margin: 0 auto; display: flex; gap: 8px; }
+    .btn-primary {
+      flex: 1.2; height: 44px; border: none; border-radius: 10px;
+      background: var(--accent); color: #fff; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
     .btn-secondary {
-      flex: 1;
-      height: 44px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--text);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      flex: 1; height: 44px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--text); color: #fff; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-primary:active, .btn-secondary:active { opacity: 0.9; transform: scale(0.99); }
 
     .toast {
       position: fixed;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 50;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      top: 66px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: #fff;
+      padding: 8px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      z-index: 50; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
     .toast.show { opacity: 1; }
   </style>
@@ -640,7 +541,6 @@
       <div class="brand">
         <button class="brand-logo-btn" type="button" title="Chạm để gắn ảnh làm logo" onclick="triggerLogoUpload()">
           <img id="customLogoImg" alt="Logo Phát" />
-          <!-- Logo Vector Mặc Định của Phát -->
           <svg id="defaultLogoSvg" width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M6.5 4.5C6.5 3.4 7.8 2.8 8.7 3.5L10.3 4.8C11.4 4.5 12.6 4.5 13.7 4.8L15.3 3.5C16.2 2.8 17.5 3.4 17.5 4.5V6.6C18.4 7.6 19 8.9 19 10.4V15.2C19 17.8 16.9 20 14.2 20H9.8C7.1 20 5 17.8 5 15.2V10.4C5 8.9 5.6 7.6 6.5 6.6V4.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
             <path d="M10.2 15.8V9.8H12.7C13.9 9.8 14.7 10.5 14.7 11.6C14.7 12.7 13.9 13.4 12.7 13.4H10.2" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -665,12 +565,13 @@
       <button class="step-tab active" type="button" onclick="switchStep(1)">1. Ly & Dập</button>
       <button class="step-tab" type="button" onclick="switchStep(2)">2. Đếm tiền</button>
       <button class="step-tab" type="button" onclick="switchStep(3)">3. Tổng kết</button>
+      <button class="step-tab" type="button" onclick="switchStep(4)">4. Giờ nấu</button>
     </nav>
   </header>
 
   <main class="container">
 
-    <!-- TRANG 1: LY & MÁY DẬP CHUNG 1 TRANG -->
+    <!-- TRANG 1: LY & MÁY DẬP -->
     <section id="step-1" class="panel active">
       <div class="size-switch">
         <button class="size-pill active" id="pill-n" type="button" onclick="switchSize('n')">
@@ -818,7 +719,7 @@
         </div>
       </div>
 
-      <!-- Máy dập & Ngoại lệ ngay trên cùng trang 1 -->
+      <!-- Máy dập & Ngoại lệ -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Máy dập nắp & Bình khách</h2>
@@ -864,7 +765,7 @@
       </div>
     </section>
 
-    <!-- TRANG 2: ĐẾM TIỀN MẶT & GỢI Ý LỆCH CHUYỂN KHOẢN -->
+    <!-- TRANG 2: ĐẾM TIỀN & SO CK -->
     <section id="step-2" class="panel">
       <div class="cash-banner">
         <div class="cash-banner-top">
@@ -878,7 +779,6 @@
         </div>
       </div>
 
-      <!-- Đếm từng tờ tiền -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Đếm tờ tiền mặt</h2>
@@ -887,11 +787,9 @@
             <button class="btn-ghost" type="button" onclick="clearCashCounts()">Xóa tờ</button>
           </div>
         </div>
-
         <div class="bill-list" id="billList"></div>
       </div>
 
-      <!-- So với tiền mặt hôm nay -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">So với tiền mặt hôm nay</h2>
@@ -914,7 +812,6 @@
         </div>
       </div>
 
-      <!-- Kiểm tra lệch Chuyển khoản & Gợi ý đổi đơn -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">So lệch Chuyển khoản (gợi ý đổi đơn)</h2>
@@ -958,7 +855,7 @@
       </div>
     </section>
 
-    <!-- TRANG 3: TỔNG KẾT -->
+    <!-- TRANG 3: TỔNG KẾT BÁO CÁO -->
     <section id="step-3" class="panel">
       <div class="card">
         <div class="card-header">
@@ -1051,9 +948,47 @@
       </div>
     </section>
 
+    <!-- TRANG 4: TÍNH NĂNG PHỤ - GIỜ NẤU TOPPING (ĐỘC LẬP HOÀN TOÀN) -->
+    <section id="step-4" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Tính giờ nấu & hết hạn topping</h2>
+            <span style="font-size:11.5px; color:var(--text-sub);">Mục riêng (không dính báo cáo cuối ca)</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-ghost" type="button" onclick="loadToppingSample()">Mẫu ảnh</button>
+            <button class="btn-ghost" type="button" onclick="clearToppingTimes()">Xóa giờ</button>
+          </div>
+        </div>
+
+        <div id="toppingList"></div>
+
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <input type="text" class="text-input" id="newToppingCode" placeholder="Thêm tên món khác (VD: TC, BN...)" style="height:38px; font-size:13px;" />
+          <button class="btn-quick" type="button" style="height:38px;" onclick="addCustomTopping()">+ Thêm</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Mẫu tin nhắn báo giờ</h2>
+          <span class="card-meta">Chỉ lấy món có giờ ra</span>
+        </div>
+
+        <div id="toppingPreview" class="preview-box">
+          <span class="preview-empty">Nhập giờ ra (VD: 930, 8h35, 9h...) ở trên để tự tạo mẫu copy.</span>
+        </div>
+
+        <button class="btn-full-copy" type="button" onclick="copyToppingText()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Copy giờ nấu gửi Zalo
+        </button>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Dấu bản quyền của Phát -->
   <div class="copyright-footer">
     <div class="copyright-line">&copy; 2026 Phát &middot; Bản quyền thuộc về Phát</div>
     <div class="copyright-actions">
@@ -1062,7 +997,7 @@
     </div>
   </div>
 
-  <footer class="bottom-bar">
+  <footer class="bottom-bar" id="reportBottomBar">
     <div class="bottom-inner">
       <button class="btn-primary" type="button" onclick="copyReport()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -1095,7 +1030,17 @@
     let stateBookN = 0;
     let stateBookL = 0;
 
-    /* Quản lý Logo cá nhân của Phát */
+    /* Dữ liệu mục 4: Giờ nấu topping (độc lập với báo cáo) */
+    const DEFAULT_TOPPINGS = [
+      { id: 'tcdd', code: 'TCDD', offsetMin: 60, weight: '1000', timeOut: '', enabled: true, custom: false },
+      { id: 'ns',   code: 'NS',   offsetMin: 30, weight: '300',  timeOut: '', enabled: true, custom: false },
+      { id: 'km',   code: 'KM',   offsetMin: 15, weight: '500',  timeOut: '', enabled: true, custom: false },
+      { id: 'bv',   code: 'BV',   offsetMin: 15, weight: '300',  timeOut: '', enabled: true, custom: false },
+      { id: 'cn',   code: 'CN',   offsetMin: 15, weight: '300',  timeOut: '', enabled: true, custom: false }
+    ];
+    let toppings = JSON.parse(JSON.stringify(DEFAULT_TOPPINGS));
+
+    /* Logo cá nhân của Phát (tự nhận logo.jpg hoặc ảnh đã chọn) */
     function triggerLogoUpload() {
       document.getElementById('logoFileInput').click();
     }
@@ -1132,10 +1077,9 @@
           canvas.height = size;
           const ctx = canvas.getContext('2d');
 
-          // Cắt vuông ưu tiên phần trên/giữa để không mất đầu & mũ trong ảnh selfie
           const minSide = Math.min(image.width, image.height);
           const sx = (image.width - minSide) / 2;
-          const sy = Math.max(0, (image.height - minSide) * 0.22);
+          const sy = Math.max(0, (image.height - minSide) * 0.25);
 
           ctx.drawImage(image, sx, sy, minSide, minSide, 0, 0, size, size);
           const compressed = canvas.toDataURL('image/jpeg', 0.86);
@@ -1157,29 +1101,29 @@
 
     function loadLogo() {
       const saved = localStorage.getItem(LOGO_STORAGE_KEY);
-      if (saved) applyLogoView(saved);
+      if (saved) {
+        applyLogoView(saved);
+        return;
+      }
+      const img = document.getElementById('customLogoImg');
+      img.onerror = () => applyLogoView(null);
+      img.onload = () => {
+        img.style.display = 'block';
+        document.getElementById('defaultLogoSvg').style.display = 'none';
+      };
+      img.src = 'logo.jpg';
     }
 
-    function val(id) {
-      return parseInt(document.getElementById(id).value, 10) || 0;
-    }
-
-    function setVal(id, v) {
-      document.getElementById(id).value = (v === '' || v === null || v === undefined) ? '' : v;
-    }
+    /* Helpers chung */
+    function val(id) { return parseInt(document.getElementById(id).value, 10) || 0; }
+    function setVal(id, v) { document.getElementById(id).value = (v === '' || v === null || v === undefined) ? '' : v; }
 
     function moneyVal(id) {
       const raw = (document.getElementById(id).value || '').replace(/\D/g, '');
       return parseInt(raw, 10) || 0;
     }
-
-    function setMoneyVal(id, num) {
-      document.getElementById(id).value = num > 0 ? formatNum(num) : '';
-    }
-
-    function formatNum(n) {
-      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    }
+    function setMoneyVal(id, num) { document.getElementById(id).value = num > 0 ? formatNum(num) : ''; }
+    function formatNum(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
     function onMoneyInput(el) {
       const digits = el.value.replace(/\D/g, '');
@@ -1207,6 +1151,8 @@
       document.querySelectorAll('.panel').forEach((el, idx) => {
         el.classList.toggle('active', idx + 1 === step);
       });
+      // Ẩn thanh chốt báo cáo khi đang ở Tab 4 (Giờ nấu topping)
+      document.getElementById('reportBottomBar').style.display = (step === 4) ? 'none' : 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1224,11 +1170,245 @@
       setTimeout(() => t.classList.remove('show'), 2000);
     }
 
-    function formatSign(n) {
-      return n > 0 ? `+${n}` : `${n}`;
+    function formatSign(n) { return n > 0 ? `+${n}` : `${n}`; }
+
+    /* =========================================
+       PHẦN 4: TÍNH GIỜ NẤU TOPPING (ĐỘC LẬP)
+       ========================================= */
+    function parseTimeStr(str) {
+      if (!str) return null;
+      const clean = str.trim().toLowerCase().replace(/\s+/g, '');
+      if (!clean) return null;
+
+      let h = 0, m = 0;
+
+      // Dạng 9h30, 9:30, 9.30, 9h
+      const sepMatch = clean.match(/^(\d{1,2})[h:.](\d{0,2})$/);
+      if (sepMatch) {
+        h = parseInt(sepMatch[1], 10);
+        m = sepMatch[2] ? parseInt(sepMatch[2], 10) : 0;
+      } else if (/^\d{1,4}$/.test(clean)) {
+        if (clean.length <= 2) {
+          h = parseInt(clean, 10);
+          m = 0;
+        } else if (clean.length === 3) {
+          h = parseInt(clean.slice(0, 1), 10);
+          m = parseInt(clean.slice(1), 10);
+        } else {
+          h = parseInt(clean.slice(0, 2), 10);
+          m = parseInt(clean.slice(2), 10);
+        }
+      } else {
+        return null;
+      }
+
+      if (h < 0 || h > 23 || m < 0 || m > 59) return null;
+      return h * 60 + m;
     }
 
-    /* Render danh sách tờ tiền */
+    function formatTimeH(totalMinutes) {
+      const wrapped = ((totalMinutes % 1440) + 1440) % 1440;
+      const h = Math.floor(wrapped / 60);
+      const m = wrapped % 60;
+      if (m === 0) return `${h}h`;
+      return `${h}h${String(m).padStart(2, '0')}`;
+    }
+
+    function formatWeightStr(raw) {
+      const s = (raw || '').trim().toLowerCase();
+      if (!s) return '';
+      if (/^\d+$/.test(s)) {
+        const n = parseInt(s, 10);
+        if (n <= 0) return '';
+        if (n >= 1000) {
+          const kg = n / 1000;
+          return (Number.isInteger(kg) ? kg : parseFloat(kg.toFixed(2))) + 'kg';
+        }
+        return n + 'g';
+      }
+      return s;
+    }
+
+    function buildToppingLine(item) {
+      if (!item.enabled) return null;
+      const outMin = parseTimeStr(item.timeOut);
+      if (outMin === null) return null;
+
+      const cookMin = outMin - item.offsetMin;
+      const expMin = outMin + 300; // + 5 tiếng
+      const w = formatWeightStr(item.weight);
+      const wPart = w ? `(${w})` : '';
+      return `${item.code} ${formatTimeH(cookMin)}${wPart}: ${formatTimeH(outMin)}-${formatTimeH(expMin)}`;
+    }
+
+    function renderToppingList() {
+      const list = document.getElementById('toppingList');
+      list.innerHTML = toppings.map((t, idx) => {
+        const ruleTxt = t.offsetMin === 60 ? '-1h nấu' : `-${t.offsetMin}p nấu`;
+        const line = buildToppingLine(t);
+        return `
+          <div class="top-item ${t.enabled ? '' : 'inactive'}" id="topRow_${idx}">
+            <div class="top-item-head">
+              <div class="top-left">
+                <input type="checkbox" class="top-toggle" ${t.enabled ? 'checked' : ''} onchange="toggleTopping(${idx}, this.checked)" />
+                <span class="top-code">${t.code}</span>
+                <span class="top-rule-badge">${ruleTxt} | +5h</span>
+              </div>
+              <div class="top-calc-preview num ${line ? '' : 'empty'}" id="topPrev_${idx}">
+                ${line || 'Chưa nhập giờ ra'}
+              </div>
+            </div>
+            <div class="top-inputs">
+              <input type="text" class="text-input top-input-sm" inputmode="text"
+                value="${t.weight}" placeholder="gr (VD: 300)"
+                onfocus="this.select()" oninput="updateToppingField(${idx}, 'weight', this.value)" />
+              <input type="text" class="text-input top-input-sm" inputmode="text"
+                id="topTimeInput_${idx}"
+                value="${t.timeOut}" placeholder="Giờ ra (VD: 9h30)"
+                onfocus="this.select()" oninput="updateToppingField(${idx}, 'timeOut', this.value)" />
+              <button class="btn-now" type="button" onclick="setToppingNow(${idx})">Bây giờ</button>
+              <button class="btn-clear-row" type="button" title="Xóa giờ" onclick="clearToppingRow(${idx})">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateToppingPreview();
+    }
+
+    function toggleTopping(idx, checked) {
+      toppings[idx].enabled = checked;
+      document.getElementById(`topRow_${idx}`).classList.toggle('inactive', !checked);
+      refreshToppingRowPreview(idx);
+      updateToppingPreview();
+      saveToppings();
+    }
+
+    function updateToppingField(idx, field, value) {
+      toppings[idx][field] = value;
+      if (field === 'timeOut' && value.trim() !== '' && !toppings[idx].enabled) {
+        toppings[idx].enabled = true;
+        const row = document.getElementById(`topRow_${idx}`);
+        row.classList.remove('inactive');
+        row.querySelector('.top-toggle').checked = true;
+      }
+      refreshToppingRowPreview(idx);
+      updateToppingPreview();
+      saveToppings();
+    }
+
+    function setToppingNow(idx) {
+      const d = new Date();
+      const str = formatTimeH(d.getHours() * 60 + d.getMinutes());
+      toppings[idx].timeOut = str;
+      toppings[idx].enabled = true;
+      document.getElementById(`topTimeInput_${idx}`).value = str;
+      const row = document.getElementById(`topRow_${idx}`);
+      row.classList.remove('inactive');
+      row.querySelector('.top-toggle').checked = true;
+      refreshToppingRowPreview(idx);
+      updateToppingPreview();
+      saveToppings();
+    }
+
+    function clearToppingRow(idx) {
+      if (toppings[idx].custom && !toppings[idx].timeOut) {
+        toppings.splice(idx, 1);
+        renderToppingList();
+        saveToppings();
+        return;
+      }
+      toppings[idx].timeOut = '';
+      document.getElementById(`topTimeInput_${idx}`).value = '';
+      refreshToppingRowPreview(idx);
+      updateToppingPreview();
+      saveToppings();
+    }
+
+    function refreshToppingRowPreview(idx) {
+      const prev = document.getElementById(`topPrev_${idx}`);
+      const line = buildToppingLine(toppings[idx]);
+      prev.textContent = line || 'Chưa nhập giờ ra';
+      prev.classList.toggle('empty', !line);
+    }
+
+    function updateToppingPreview() {
+      const lines = toppings.map(buildToppingLine).filter(Boolean);
+      const box = document.getElementById('toppingPreview');
+      if (lines.length === 0) {
+        box.innerHTML = `<span class="preview-empty">Nhập giờ ra (VD: 930, 8h35, 9h...) ở trên để tự tạo mẫu copy.</span>`;
+      } else {
+        box.textContent = lines.join('\n');
+      }
+    }
+
+    function addCustomTopping() {
+      const input = document.getElementById('newToppingCode');
+      const code = input.value.trim().toUpperCase();
+      if (!code) return;
+      toppings.push({
+        id: 'custom_' + Date.now(),
+        code,
+        offsetMin: 15,
+        weight: '300',
+        timeOut: '',
+        enabled: true,
+        custom: true
+      });
+      input.value = '';
+      renderToppingList();
+      saveToppings();
+      showToast(`Đã thêm ${code}`);
+    }
+
+    function clearToppingTimes() {
+      toppings.forEach(t => t.timeOut = '');
+      renderToppingList();
+      saveToppings();
+      showToast('Đã xóa sạch giờ nấu');
+    }
+
+    function loadToppingSample() {
+      toppings = JSON.parse(JSON.stringify(DEFAULT_TOPPINGS));
+      toppings[0].timeOut = '9h30';  toppings[0].weight = '1000'; // TCDD
+      toppings[1].timeOut = '8h35';  toppings[1].weight = '300';  // NS
+      toppings[2].timeOut = '8h55';  toppings[2].weight = '500';  // KM
+      toppings[3].timeOut = '9h35';  toppings[3].weight = '300';  // BV
+      toppings[4].timeOut = '';      toppings[4].enabled = false; // CN nghỉ
+      renderToppingList();
+      saveToppings();
+      showToast('Đã nạp mẫu theo ảnh');
+    }
+
+    function copyToppingText() {
+      const lines = toppings.map(buildToppingLine).filter(Boolean);
+      if (lines.length === 0) {
+        showToast('Chưa có món nào có giờ ra để copy');
+        return;
+      }
+      const text = lines.join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Đã copy giờ nấu topping');
+      }).catch(() => {
+        alert(text);
+      });
+    }
+
+    function saveToppings() {
+      localStorage.setItem('phat_toppings_v1', JSON.stringify(toppings));
+    }
+
+    function loadToppings() {
+      const raw = localStorage.getItem('phat_toppings_v1');
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) toppings = parsed;
+      } catch (e) {}
+    }
+
+    /* =========================================
+       PHẦN 2: ĐẾM TIỀN & CHUYỂN KHOẢN
+       ========================================= */
     function renderBillRows() {
       const list = document.getElementById('billList');
       const order = billSortDesc ? DENOMS_DESC : [...DENOMS_DESC].reverse();
@@ -1302,7 +1482,6 @@
       showToast('Đã xóa số tờ tiền');
     }
 
-    /* Gợi ý các phương án đổi đơn chuyển khoản */
     function formatK(vnd) {
       if (vnd % 1000 === 0) return (vnd / 1000) + 'k';
       return formatNum(vnd) + 'đ';
@@ -1369,24 +1548,18 @@
         }
 
         const twoEven = [];
-        if (k >= 30 && k % 2 === 0) {
-          twoEven.push(`2 đơn ${k / 2}k`);
-        }
+        if (k >= 30 && k % 2 === 0) twoEven.push(`2 đơn ${k / 2}k`);
         const roundPairs = [];
         for (let a = 15; a <= Math.floor(k / 2); a += 5) {
           const b = k - a;
-          if (b >= 15 && a !== b) {
-            roundPairs.push([a, b, (a % 10 === 0 && b % 10 === 0) ? 0 : 1]);
-          }
+          if (b >= 15 && a !== b) roundPairs.push([a, b, (a % 10 === 0 && b % 10 === 0) ? 0 : 1]);
         }
         roundPairs.sort((x, y) => x[2] - y[2]);
-        const pickedRound = roundPairs.slice(0, 6).map(p => `${p[0]}k + ${p[1]}k`);
-        const allTwoRound = [...twoEven, ...pickedRound];
+        const allTwoRound = [...twoEven, ...roundPairs.slice(0, 6).map(p => `${p[0]}k + ${p[1]}k`)];
 
         if (allTwoRound.length > 0) {
           html += `<div class="suggest-label">Gợi ý 2 đơn chẵn</div><div class="chip-wrap">` +
-            allTwoRound.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') +
-            `</div>`;
+            allTwoRound.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') + `</div>`;
         }
 
         if (k >= 32) {
@@ -1403,16 +1576,13 @@
           }
           if (oddPairs.length > 0) {
             html += `<div class="suggest-label">Gợi ý 2 đơn có số lẻ (thêm topping)</div><div class="chip-wrap">` +
-              oddPairs.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') +
-              `</div>`;
+              oddPairs.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') + `</div>`;
           }
         }
 
         if (k >= 48) {
           const threeList = [];
-          if (k % 3 === 0 && k / 3 >= 16) {
-            threeList.push(`3 đơn ${k / 3}k`);
-          }
+          if (k % 3 === 0 && k / 3 >= 16) threeList.push(`3 đơn ${k / 3}k`);
           const base = Math.floor(k / 3 / 5) * 5;
           for (let a = Math.max(15, base - 5); a <= base + 5; a += 5) {
             for (let b = a; b <= base + 10; b += 5) {
@@ -1425,8 +1595,7 @@
           }
           if (threeList.length > 0) {
             html += `<div class="suggest-label">Gợi ý 3 đơn</div><div class="chip-wrap">` +
-              threeList.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') +
-              `</div>`;
+              threeList.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') + `</div>`;
           }
         }
       }
@@ -1434,6 +1603,9 @@
       container.innerHTML = html;
     }
 
+    /* =========================================
+       PHẦN 1 & 3: TÍNH LY & TỔNG KẾT CA
+       ========================================= */
     function calcSize(prefix) {
       const start = val(prefix + 'Start');
       const add = val(prefix + 'Add');
@@ -1462,10 +1634,7 @@
       if (totalHave === 0 && countedEnd === 0 && pos === 0) {
         box.className = 'callout';
         box.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">Chưa đủ dữ liệu</span>
-            <span class="callout-compare num">--</span>
-          </div>
+          <div class="callout-head"><span class="callout-title">Chưa đủ dữ liệu</span><span class="callout-compare num">--</span></div>
           <div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để đối chiếu.</div>
         `;
         badge.className = 'mini-badge num';
@@ -1477,15 +1646,9 @@
         statusShort = `Dư ${surplus}`;
         box.className = 'callout ok';
         box.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">DƯ ${surplus} LY</span>
-            <span class="callout-compare num">${realUsed} &lt; ${pos} (App)</span>
-          </div>
+          <div class="callout-head"><span class="callout-title">DƯ ${surplus} LY</span><span class="callout-compare num">${realUsed} &lt; ${pos} (App)</span></div>
           <div class="callout-body">Thực tế còn <b>${countedEnd}</b> ly (dư ${surplus} ly so với App).</div>
-          <div class="callout-book">
-            <span>Tồn ghi sổ hôm nay (${totalHave} - ${pos})</span>
-            <strong class="num">${bookEnd} ly</strong>
-          </div>
+          <div class="callout-book"><span>Tồn ghi sổ hôm nay (${totalHave} - ${pos})</span><strong class="num">${bookEnd} ly</strong></div>
         `;
         badge.className = 'mini-badge ok num';
         badge.textContent = `Dư ${surplus}`;
@@ -1495,15 +1658,9 @@
         statusShort = 'Khớp';
         box.className = 'callout ok';
         box.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">KHỚP 100%</span>
-            <span class="callout-compare num">${realUsed} = ${pos} (App)</span>
-          </div>
+          <div class="callout-head"><span class="callout-title">KHỚP 100%</span><span class="callout-compare num">${realUsed} = ${pos} (App)</span></div>
           <div class="callout-body">Số ly đếm thực tế khớp với App.</div>
-          <div class="callout-book">
-            <span>Tồn ghi sổ hôm nay</span>
-            <strong class="num">${bookEnd} ly</strong>
-          </div>
+          <div class="callout-book"><span>Tồn ghi sổ hôm nay</span><strong class="num">${bookEnd} ly</strong></div>
         `;
         badge.className = 'mini-badge ok num';
         badge.textContent = 'Khớp';
@@ -1514,15 +1671,9 @@
         statusShort = `Thiếu ${missing}`;
         box.className = 'callout warn';
         box.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">THIẾU ${missing} LY</span>
-            <span class="callout-compare num">${realUsed} &gt; ${pos} (App)</span>
-          </div>
+          <div class="callout-head"><span class="callout-title">THIẾU ${missing} LY</span><span class="callout-compare num">${realUsed} &gt; ${pos} (App)</span></div>
           <div class="callout-body">Kiểm tra lại ly hư, ly đong bình khách, hoặc đơn chưa bấm App.</div>
-          <div class="callout-book">
-            <span>Tồn thực tế hiện còn</span>
-            <strong class="num">${bookEnd} ly</strong>
-          </div>
+          <div class="callout-book"><span>Tồn thực tế hiện còn</span><strong class="num">${bookEnd} ly</strong></div>
         `;
         badge.className = 'mini-badge warn num';
         badge.textContent = `Thiếu ${missing}`;
@@ -1588,7 +1739,6 @@
         el.innerHTML = `<span>${stkTxt}</span><strong>${stkBadge}</strong>`;
       });
 
-      /* Tính Tiền Mặt */
       let totalBills = 0;
       let countedCash = 0;
       DENOMS_DESC.forEach(d => {
@@ -1606,7 +1756,6 @@
       const diffPill = document.getElementById('cashDiffBanner');
       const cashCallout = document.getElementById('cashResultCallout');
       const sumCashRow = document.getElementById('sumCashDiffRow');
-
       const cashDiff = countedCash - expectedCash;
 
       if (countedCash === 0 && expectedCash === 0) {
@@ -1614,10 +1763,7 @@
         diffPill.textContent = 'Chưa so';
         cashCallout.className = 'callout';
         cashCallout.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">Chưa có dữ liệu so sánh</span>
-            <span class="callout-compare num">--</span>
-          </div>
+          <div class="callout-head"><span class="callout-title">Chưa có dữ liệu so sánh</span><span class="callout-compare num">--</span></div>
           <div class="callout-body">Đếm tiền mặt ở trên rồi nhập số tiền mặt cần có để kiểm tra âm/dư.</div>
         `;
         sumCashRow.className = 'report-row';
@@ -1627,10 +1773,7 @@
         diffPill.textContent = 'Khớp 100%';
         cashCallout.className = 'callout ok';
         cashCallout.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">TIỀN MẶT KHỚP 100%</span>
-            <span class="callout-compare num">0 đ</span>
-          </div>
+          <div class="callout-head"><span class="callout-title">TIỀN MẶT KHỚP 100%</span><span class="callout-compare num">0 đ</span></div>
           <div class="callout-body">Số tiền đếm được khớp đúng với tiền mặt cần có.</div>
         `;
         sumCashRow.className = 'report-row ok';
@@ -1640,10 +1783,7 @@
         diffPill.textContent = `Dư +${formatNum(cashDiff)} đ`;
         cashCallout.className = 'callout ok';
         cashCallout.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">DƯ +${formatNum(cashDiff)} đ</span>
-            <span class="callout-compare num">Đếm &gt; Cần có</span>
-          </div>
+          <div class="callout-head"><span class="callout-title">DƯ +${formatNum(cashDiff)} đ</span><span class="callout-compare num">Đếm &gt; Cần có</span></div>
           <div class="callout-body">Đếm: <b>${formatNum(countedCash)} đ</b> | Cần có: <b>${formatNum(expectedCash)} đ</b>.</div>
         `;
         sumCashRow.className = 'report-row ok';
@@ -1654,10 +1794,7 @@
         diffPill.textContent = `Âm -${formatNum(lack)} đ`;
         cashCallout.className = 'callout warn';
         cashCallout.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">ÂM -${formatNum(lack)} đ</span>
-            <span class="callout-compare num">Đếm &lt; Cần có</span>
-          </div>
+          <div class="callout-head"><span class="callout-title">ÂM -${formatNum(lack)} đ</span><span class="callout-compare num">Đếm &lt; Cần có</span></div>
           <div class="callout-body">Đếm: <b>${formatNum(countedCash)} đ</b> | Cần có: <b>${formatNum(expectedCash)} đ</b>. Kiểm tra bên dưới xem có bị quên chỉnh đơn sang Chuyển khoản không.</div>
         `;
         sumCashRow.className = 'report-row warn';
@@ -1667,7 +1804,6 @@
       document.getElementById('sumCountedCash').textContent = `${formatNum(countedCash)} đ`;
       document.getElementById('sumExpectedCash').textContent = `${formatNum(expectedCash)} đ`;
 
-      /* Kiểm tra Chuyển khoản (CK) & Gợi ý đơn */
       const ckBank = moneyVal('ckBank');
       const ckApp = moneyVal('ckApp');
       const ckDiff = ckBank - ckApp;
@@ -1681,10 +1817,7 @@
       if (ckBank === 0 && ckApp === 0) {
         ckBox.className = 'callout';
         ckBox.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">Kiểm tra chuyển khoản</span>
-            <span class="callout-compare num">--</span>
-          </div>
+          <div class="callout-head"><span class="callout-title">Kiểm tra chuyển khoản</span><span class="callout-compare num">--</span></div>
           <div class="callout-body">Nhập số tiền trong TK ngân hàng và số CK trên App. Nếu lệch, web sẽ gợi ý các đơn cần chuyển đổi.</div>
         `;
         ckSuggestArea.style.display = 'none';
@@ -1693,10 +1826,7 @@
       } else if (ckDiff === 0) {
         ckBox.className = 'callout ok';
         ckBox.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">CHUYỂN KHOẢN KHỚP 100%</span>
-            <span class="callout-compare num">${formatNum(ckBank)} đ</span>
-          </div>
+          <div class="callout-head"><span class="callout-title">CHUYỂN KHOẢN KHỚP 100%</span><span class="callout-compare num">${formatNum(ckBank)} đ</span></div>
           <div class="callout-body">Tiền trong tài khoản khớp hoàn toàn với App.</div>
         `;
         ckSuggestArea.style.display = 'none';
@@ -1705,23 +1835,14 @@
       } else if (ckDiff > 0) {
         ckBox.className = 'callout warn';
         ckBox.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">APP THIẾU ${formatNum(ckDiff)} đ CK</span>
-            <span class="callout-compare num">TK ${formatNum(ckBank)} &gt; App ${formatNum(ckApp)}</span>
-          </div>
-          <div class="callout-body">
-            Cần tìm đơn tổng <b>${formatNum(ckDiff)} đ</b> đang để <b>Tiền mặt</b> trên App để đổi sang <b>Chuyển khoản</b>.
-          </div>
+          <div class="callout-head"><span class="callout-title">APP THIẾU ${formatNum(ckDiff)} đ CK</span><span class="callout-compare num">TK ${formatNum(ckBank)} &gt; App ${formatNum(ckApp)}</span></div>
+          <div class="callout-body">Cần tìm đơn tổng <b>${formatNum(ckDiff)} đ</b> đang để <b>Tiền mặt</b> trên App để đổi sang <b>Chuyển khoản</b>.</div>
         `;
         if (cashDiff < 0 && Math.abs(cashDiff) === ckDiff) {
           ckMatchBanner.style.display = 'block';
           ckMatchBanner.innerHTML = `
-            <div class="callout-head">
-              <span class="callout-title">Khớp nguyên nhân âm tiền mặt</span>
-            </div>
-            <div class="callout-body">
-              Tiền mặt đang âm <b>-${formatNum(ckDiff)} đ</b> bằng đúng số CK bị thiếu trên App. Chắc chắn do quên chuyển đơn sang Chuyển khoản.
-            </div>
+            <div class="callout-head"><span class="callout-title">Khớp nguyên nhân âm tiền mặt</span></div>
+            <div class="callout-body">Tiền mặt đang âm <b>-${formatNum(ckDiff)} đ</b> bằng đúng số CK bị thiếu trên App. Chắc chắn do quên chuyển đơn sang Chuyển khoản.</div>
           `;
         }
         ckSuggestArea.style.display = 'block';
@@ -1732,13 +1853,8 @@
         const overCk = Math.abs(ckDiff);
         ckBox.className = 'callout warn';
         ckBox.innerHTML = `
-          <div class="callout-head">
-            <span class="callout-title">APP THỪA ${formatNum(overCk)} đ CK</span>
-            <span class="callout-compare num">TK ${formatNum(ckBank)} &lt; App ${formatNum(ckApp)}</span>
-          </div>
-          <div class="callout-body">
-            Trên App đang thừa <b>${formatNum(overCk)} đ</b> chuyển khoản (khả năng bấm nhầm đơn Tiền mặt thành CK). Cần đổi ngược lại <b>Tiền mặt</b>.
-          </div>
+          <div class="callout-head"><span class="callout-title">APP THỪA ${formatNum(overCk)} đ CK</span><span class="callout-compare num">TK ${formatNum(ckBank)} &lt; App ${formatNum(ckApp)}</span></div>
+          <div class="callout-body">Trên App đang thừa <b>${formatNum(overCk)} đ</b> chuyển khoản (khả năng bấm nhầm đơn Tiền mặt thành CK). Cần đổi ngược lại <b>Tiền mặt</b>.</div>
         `;
         ckSuggestArea.style.display = 'block';
         renderCkSuggestions(overCk);
@@ -1804,11 +1920,11 @@
 
       renderBillRows();
       calc();
-      showToast('Đã nạp mẫu ly & ví dụ lệch 80k CK');
+      showToast('Đã nạp mẫu báo cáo ly & tiền');
     }
 
     function resetAll() {
-      if (!confirm('Xóa toàn bộ số liệu ly và tiền đang nhập?')) return;
+      if (!confirm('Xóa toàn bộ số liệu ly và tiền báo cáo? (Giờ nấu topping vẫn giữ riêng)')) return;
       CUP_FIELDS.forEach(id => {
         if (id === 'nPerPack' || id === 'lPerPack') setVal(id, 25);
         else setVal(id, '');
@@ -1818,7 +1934,7 @@
       DENOMS_DESC.forEach(d => billCounts[d] = 0);
       renderBillRows();
       calc();
-      showToast('Đã làm mới');
+      showToast('Đã làm mới báo cáo');
     }
 
     function rolloverNextDay() {
@@ -1900,6 +2016,8 @@
     loadState();
     renderBillRows();
     calc();
+    loadToppings();
+    renderToppingList();
   </script>
 </body>
 </html>
