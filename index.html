@@ -193,11 +193,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 10px;
+      gap: 8px;
+      padding: 9px 10px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13.5px;
       margin-top: 8px;
     }
+    .summary-row strong { text-align: right; white-space: nowrap; }
     .status-ok {
       background: var(--ok-bg);
       color: var(--ok-text);
@@ -231,6 +233,13 @@
     .stat-item .val { font-size: 20px; font-weight: 800; margin-top: 2px; color: var(--text); }
     .stat-item.highlight { background: #fff7ed; border-color: #fed7aa; }
     .stat-item.highlight .val { color: var(--primary-dark); }
+
+    .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
 
     .bottom-bar {
       position: fixed;
@@ -301,11 +310,10 @@
   <!-- 1. KIỂM KHO SỔ -->
   <section class="card">
     <div class="card-title">
-      <h2>1. Kiểm kho ly thực tế (Sổ)</h2>
+      <h2>1. Kiểm kho vỏ ly thực tế (Sổ)</h2>
       <span class="pill">Xuất kho: <span id="stockTotalBadge">0</span> ly</span>
     </div>
 
-    <!-- Ly Lớn -->
     <div class="size-box">
       <div class="size-header">
         <span>🔵 Ly Lớn (L - 1000cc)</span>
@@ -330,7 +338,6 @@
       </div>
     </div>
 
-    <!-- Ly Nhỏ / Vừa -->
     <div class="size-box">
       <div class="size-header">
         <span>🟠 Ly Nhỏ/Vừa (N - 700cc)</span>
@@ -360,7 +367,7 @@
   <section class="card">
     <div class="card-title">
       <h2>2. Số liệu trên App / POS</h2>
-      <span class="pill">POS: <span id="posTotalBadge">0</span> ly</span>
+      <span class="pill">POS: <span id="posTotalBadge">0</span> món</span>
     </div>
     <div class="grid-2">
       <div class="field">
@@ -372,17 +379,14 @@
         <input type="number" id="posN" inputmode="numeric" placeholder="0" oninput="calc()" />
       </div>
     </div>
-    <div id="posCompareBox" class="summary-row status-ok">
-      <span>Đối chiếu Kho vs POS</span>
-      <strong>--</strong>
-    </div>
+    <div class="hint" id="posSizeHint">Lệch theo size (Kho vs POS): --</div>
   </section>
 
   <!-- 3. MÁY DẬP NẮP & NGOẠI LỆ -->
   <section class="card">
     <div class="card-title">
-      <h2>3. Máy dập nắp & Ngoại lệ</h2>
-      <span class="pill">Qua quầy: <span id="counterTotalBadge">0</span> ly</span>
+      <h2>3. Máy dập nắp & Bình khách</h2>
+      <span class="pill">Dập + K: <span id="counterTotalBadge">0</span></span>
     </div>
     <div class="grid-2" style="margin-bottom: 10px;">
       <div class="field">
@@ -390,8 +394,8 @@
         <input type="number" id="sealerCount" inputmode="numeric" placeholder="0" oninput="calc()" />
       </div>
       <div class="field">
-        <label>Ly không dán màng (K)</label>
-        <input type="number" id="unsealedCount" inputmode="numeric" placeholder="0" oninput="calc()" />
+        <label>Bình khách / Không dùng ly (K)</label>
+        <input type="number" id="customerBottle" inputmode="numeric" placeholder="0" oninput="calc()" />
       </div>
     </div>
     <div class="grid-3">
@@ -418,7 +422,7 @@
 
     <div class="big-stats">
       <div class="stat-item">
-        <div class="lbl">Xuất kho</div>
+        <div class="lbl">Xuất kho ly</div>
         <div class="val" id="sumStock">0</div>
       </div>
       <div class="stat-item">
@@ -431,8 +435,13 @@
       </div>
     </div>
 
+    <div id="posCompareBox" class="summary-row status-ok">
+      <span>Dập + Bình khách (K) vs POS</span>
+      <strong>--</strong>
+    </div>
+
     <div id="sealerCompareBox" class="summary-row status-ok">
-      <span>Kho vs Máy dập (+K)</span>
+      <span>Kho vỏ ly vs Máy dập (Counter)</span>
       <strong>--</strong>
     </div>
 
@@ -456,7 +465,7 @@
     'lStart', 'lAdd', 'lEnd',
     'nStart', 'nAdd', 'nEnd',
     'posL', 'posN',
-    'sealerCount', 'unsealedCount',
+    'sealerCount', 'customerBottle',
     'damagedCount', 'promoCount', 'redeemCount'
   ];
 
@@ -483,11 +492,11 @@
   function saveState() {
     const data = {};
     FIELDS.forEach(id => data[id] = document.getElementById(id).value);
-    localStorage.setItem('cup_counter_v1', JSON.stringify(data));
+    localStorage.setItem('cup_counter_v2', JSON.stringify(data));
   }
 
   function loadState() {
-    const raw = localStorage.getItem('cup_counter_v1');
+    const raw = localStorage.getItem('cup_counter_v2');
     if (!raw) return;
     try {
       const data = JSON.parse(raw);
@@ -497,13 +506,12 @@
     } catch (e) {}
   }
 
-  function formatDiff(diff, unit = 'ly') {
-    if (diff === 0) return 'Khớp 100% ✅';
-    return diff > 0 ? `Dư/Lệch +${diff} ${unit} ⚠️` : `Thiếu/Lệch ${diff} ${unit} ⚠️`;
+  function formatSign(n) {
+    return n > 0 ? `+${n}` : `${n}`;
   }
 
   function calc() {
-    // 1. Kho
+    // 1. Kho vỏ ly
     const lUsed = (val('lStart') + val('lAdd')) - val('lEnd');
     const nUsed = (val('nStart') + val('nAdd')) - val('nEnd');
     const stockTotal = lUsed + nUsed;
@@ -520,39 +528,44 @@
 
     const diffL = lUsed - posL;
     const diffN = nUsed - posN;
-    const diffPosTotal = stockTotal - posTotal;
+    document.getElementById('posSizeHint').textContent =
+      `So nhanh Kho vs POS theo size: L (${formatSign(diffL)}), N (${formatSign(diffN)})`;
 
-    const posBox = document.getElementById('posCompareBox');
-    if (diffL === 0 && diffN === 0) {
-      posBox.className = 'summary-row status-ok';
-      posBox.innerHTML = `<span>Kho vs POS</span><strong>Khớp 100% (${stockTotal} ly) ✅</strong>`;
-    } else {
-      posBox.className = 'summary-row status-warn';
-      posBox.innerHTML = `
-        <span>Kho vs POS (Lệch L: ${diffL >= 0 ? '+'+diffL : diffL}, N: ${diffN >= 0 ? '+'+diffN : diffN})</span>
-        <strong>${diffPosTotal >= 0 ? '+'+diffPosTotal : diffPosTotal} ly ⚠️</strong>
-      `;
-    }
-
-    // 3. Máy dập & Ngoại lệ
-    const sealerTotal = val('sealerCount') + val('unsealedCount');
+    // 3. Máy dập & Bình khách (K)
+    const sealer = val('sealerCount');
+    const kBottle = val('customerBottle');
+    const sealerPlusK = sealer + kBottle;
     const damaged = val('damagedCount');
     const promo = val('promoCount');
     const redeem = val('redeemCount');
-    const actualCups = sealerTotal - damaged - promo - redeem;
+    const actualCups = sealerPlusK - damaged - promo - redeem;
 
-    document.getElementById('counterTotalBadge').textContent = sealerTotal;
+    document.getElementById('counterTotalBadge').textContent = sealerPlusK;
     document.getElementById('sumStock').textContent = stockTotal;
-    document.getElementById('sumCounter').textContent = sealerTotal;
+    document.getElementById('sumCounter').textContent = sealerPlusK;
     document.getElementById('sumActual').textContent = actualCups;
 
-    const diffSealer = stockTotal - sealerTotal;
+    // Đối chiếu 1: (Máy dập + K) vs POS
+    const diffPos = sealerPlusK - posTotal;
+    const posBox = document.getElementById('posCompareBox');
+    if (diffPos === 0) {
+      posBox.className = 'summary-row status-ok';
+      posBox.innerHTML = `<span>Dập (${sealer}) + Bình khách (${kBottle}K) vs POS (${posTotal})</span><strong>Khớp 100% ✅</strong>`;
+    } else {
+      posBox.className = 'summary-row status-warn';
+      posBox.innerHTML = `<span>Dập (${sealer}) + Bình khách (${kBottle}K) vs POS (${posTotal})</span><strong>Lệch ${formatSign(diffPos)} ⚠️</strong>`;
+    }
+
+    // Đối chiếu 2: Kho vỏ ly vs Máy dập (Counter) - bình khách không tốn vỏ ly
+    const diffStockSealer = stockTotal - sealer;
     const sealerBox = document.getElementById('sealerCompareBox');
-    sealerBox.className = diffSealer === 0 ? 'summary-row status-ok' : 'summary-row status-warn';
-    sealerBox.innerHTML = `
-      <span>Kho (${stockTotal}) vs Dập+K (${sealerTotal})</span>
-      <strong>${formatDiff(diffSealer)}</strong>
-    `;
+    if (diffStockSealer === 0) {
+      sealerBox.className = 'summary-row status-ok';
+      sealerBox.innerHTML = `<span>Kho vỏ ly (${stockTotal}) vs Máy dập (${sealer})</span><strong>Khớp 100% ✅</strong>`;
+    } else {
+      sealerBox.className = 'summary-row status-warn';
+      sealerBox.innerHTML = `<span>Kho vỏ ly (${stockTotal}) vs Máy dập (${sealer})</span><strong>Hao/Lệch ${formatSign(diffStockSealer)} ly ⚠️</strong>`;
+    }
 
     // Quy đổi tiền đổi điểm tham khảo (16k/ly)
     const redeemBox = document.getElementById('redeemMoneyBox');
@@ -570,7 +583,7 @@
     setVal('lStart', 387); setVal('lAdd', 0);   setVal('lEnd', 134);
     setVal('nStart', 301); setVal('nAdd', 500); setVal('nEnd', 432);
     setVal('posL', 253);   setVal('posN', 369);
-    setVal('sealerCount', 620); setVal('unsealedCount', 2);
+    setVal('sealerCount', 620); setVal('customerBottle', 2);
     setVal('damagedCount', 0);  setVal('promoCount', 0); setVal('redeemCount', 3);
     calc();
     showToast('Đã nạp số mẫu ngày 26/12!');
@@ -599,7 +612,7 @@
     const nUsed = document.getElementById('nUsed').textContent;
     const stockTotal = document.getElementById('sumStock').textContent;
     const sealer = val('sealerCount');
-    const k = val('unsealedCount');
+    const k = val('customerBottle');
     const damaged = val('damagedCount');
     const promo = val('promoCount');
     const redeem = val('redeemCount');
@@ -610,8 +623,8 @@
       `📊 BÁO CÁO LY NGÀY ${dateStr}`,
       `- Ly Lớn (L): ${val('lStart')}${val('lAdd') ? '+'+val('lAdd') : ''} - ${val('lEnd')} = ${lUsed} ly`,
       `- Ly Nhỏ (N): ${val('nStart')}${val('nAdd') ? '+'+val('nAdd') : ''} - ${val('nEnd')} = ${nUsed} ly`,
-      `- Tổng xuất kho / POS: ${stockTotal} ly (POS: ${val('posL')}L + ${val('posN')}N)`,
-      `- Số lần dán miệng: ${sealer}${k ? ' + ('+k+'K)' : ''} = ${sealer + k}`,
+      `- Xuất kho vỏ ly: ${stockTotal} ly | POS: ${val('posL') + val('posN')} (${val('posL')}L + ${val('posN')}N)`,
+      `- Số lần dán miệng: ${sealer}${k ? ' + ('+k+'K bình khách)' : ''} = ${sealer + k}`,
       `- Hư: ${damaged} | Mua 5 tặng 1: ${promo} | Đổi điểm: ${redeem}`,
       `=> Số ly thực tế: ${actual} ly`
     ].join('\n');
