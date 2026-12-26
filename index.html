@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Chốt Ly Cuối Ngày</title>
+  <meta name="author" content="Phát" />
+  <meta name="copyright" content="© 2026 Phát" />
+  <title>Chốt Ca - Phát</title>
   <style>
     :root {
       --bg: #F6F5F2;
@@ -26,6 +28,10 @@
       --warn-text: #991B1B;
       --warn-border: #FECACA;
 
+      --info-bg: #EFF6FF;
+      --info-text: #1E40AF;
+      --info-border: #BFDBFE;
+
       --size-n: #D97706;
       --size-l: #2563EB;
     }
@@ -45,9 +51,7 @@
       padding-bottom: 84px;
     }
 
-    .num {
-      font-variant-numeric: tabular-nums;
-    }
+    .num { font-variant-numeric: tabular-nums; }
 
     /* Header */
     .topbar {
@@ -59,9 +63,9 @@
     }
 
     .topbar-row {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
-      padding: 12px 16px 10px;
+      padding: 11px 14px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -72,65 +76,86 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+    .brand-logo-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid var(--accent-border);
       background: var(--accent);
       color: #fff;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: -0.5px;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(194, 94, 24, 0.2);
+    }
+    .brand-logo-btn:active { transform: scale(0.96); }
+    .brand-logo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
     }
 
-    .brand-text h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    .brand-text span {
-      display: block;
-      font-size: 12px;
-      color: var(--text-sub);
-      font-weight: 500;
-    }
-
-    .top-actions {
+    .brand-text { min-width: 0; }
+    .brand-title-row {
       display: flex;
+      align-items: center;
       gap: 6px;
     }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+    .owner-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+    .brand-text span.sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      font-weight: 500;
+      margin-top: 1px;
+    }
 
+    .top-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .btn-ghost {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       padding: 6px 10px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
     .btn-ghost:active { background: var(--bg); }
 
-    /* Step Navigation */
+    /* 3 Tabs */
     .steps-nav {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
-      padding: 0 16px 10px;
+      padding: 0 14px 10px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
-
     .step-tab {
       border: 1px solid var(--border);
       background: var(--surface-sub);
@@ -141,20 +166,17 @@
       font-weight: 600;
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s ease;
     }
-
     .step-tab.active {
       background: var(--text);
       color: #fff;
       border-color: var(--text);
     }
 
-    /* Main Container */
     .container {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
-      padding: 14px 16px;
+      padding: 12px 14px 8px;
     }
 
     .panel { display: none; }
@@ -167,7 +189,6 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-
     .size-pill {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -175,89 +196,57 @@
       padding: 10px 12px;
       cursor: pointer;
       text-align: left;
-      transition: all 0.15s ease;
     }
-
     .size-pill.active {
       border-color: var(--text);
       box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     }
-
     .size-pill-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 3px;
     }
-
     .size-name {
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .dot-n { background: var(--size-n); }
     .dot-l { background: var(--size-l); }
 
     .mini-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--bg);
-      color: var(--text-sub);
+      font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      background: var(--bg); color: var(--text-sub);
     }
     .mini-badge.ok { background: var(--ok-bg); color: var(--ok-text); }
     .mini-badge.warn { background: var(--warn-bg); color: var(--warn-text); }
-
-    .size-pill-sub {
-      font-size: 12px;
-      color: var(--text-sub);
-    }
+    .size-pill-sub { font-size: 12px; color: var(--text-sub); }
 
     /* Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       margin-bottom: 12px;
     }
-
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      gap: 8px;
     }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .card-meta {
-      font-size: 12.5px;
-      color: var(--text-sub);
-      font-weight: 600;
-    }
+    .card-title { font-size: 14px; font-weight: 700; margin: 0; }
+    .card-meta { font-size: 12.5px; color: var(--text-sub); font-weight: 600; }
     .card-meta strong { color: var(--text); }
 
-    .section-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 14px 0;
-    }
-
+    .section-divider { height: 1px; background: var(--border); margin: 14px 0; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
@@ -269,12 +258,11 @@
       margin-bottom: 5px;
     }
 
-    .input-group {
-      display: flex;
-      gap: 6px;
-    }
+    .input-group { display: flex; gap: 6px; }
 
-    input[type="number"] {
+    input[type="number"],
+    input.money-input,
+    input.text-input {
       width: 100%;
       height: 44px;
       padding: 0 10px;
@@ -288,12 +276,11 @@
       font-variant-numeric: tabular-nums;
       -moz-appearance: textfield;
     }
+    input.money-input { text-align: right; padding-right: 10px; font-size: 15.5px; }
+    input.text-input { text-align: left; font-size: 14px; font-weight: 600; }
     input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type="number"]:focus {
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input:focus {
       outline: none;
       border-color: var(--border-focus);
       box-shadow: 0 0 0 3px rgba(194, 94, 24, 0.12);
@@ -301,19 +288,18 @@
 
     .btn-quick {
       height: 44px;
-      padding: 0 11px;
+      padding: 0 10px;
       border: 1.5px solid var(--accent-border);
       background: var(--accent-soft);
       color: var(--accent);
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .btn-quick:active { transform: scale(0.97); }
 
-    /* Inline metric strip */
     .metric-strip {
       margin-top: 10px;
       background: var(--surface-sub);
@@ -326,50 +312,30 @@
       font-size: 13px;
       color: var(--text-sub);
     }
-    .metric-strip strong {
-      color: var(--text);
-      font-size: 15px;
-    }
+    .metric-strip strong { color: var(--text); font-size: 15px; }
 
-    /* Result Callout */
+    /* Callouts */
     .callout {
       margin-top: 12px;
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px 14px;
       border: 1.5px solid var(--border);
       background: var(--surface-sub);
     }
-    .callout.ok {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-    }
-    .callout.warn {
-      background: var(--warn-bg);
-      border-color: var(--warn-border);
-      color: var(--warn-text);
-    }
+    .callout.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .callout.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
 
     .callout-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      gap: 8px;
     }
-    .callout-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-    }
-    .callout-compare {
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0.9;
-    }
-    .callout-body {
-      font-size: 13px;
-      line-height: 1.5;
-    }
+    .callout-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.2px; }
+    .callout-compare { font-size: 13px; font-weight: 700; opacity: 0.9; }
+    .callout-body { font-size: 13px; line-height: 1.5; }
     .callout-book {
       margin-top: 10px;
       padding-top: 10px;
@@ -380,12 +346,141 @@
       font-size: 13.5px;
       font-weight: 600;
     }
-    .callout-book strong {
-      font-size: 19px;
+    .callout-book strong { font-size: 18px; font-weight: 800; }
+
+    /* Cash Banner */
+    .cash-banner {
+      background: var(--text);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .cash-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #D6D3D1;
+      margin-bottom: 4px;
+    }
+    .cash-banner-val { font-size: 27px; font-weight: 800; letter-spacing: -0.5px; }
+    .cash-banner-sub {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .cash-diff-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .cash-diff-pill.ok { background: #166534; color: #DCFCE7; }
+    .cash-diff-pill.warn { background: #991B1B; color: #FEE2E2; }
+    .cash-diff-pill.neutral { background: rgba(255,255,255,0.15); color: #fff; }
+
+    /* Bill Rows */
+    .bill-list { display: flex; flex-direction: column; gap: 10px; }
+    .bill-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--surface-sub);
+    }
+    .bill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .bill-denom {
+      width: 50px;
+      font-size: 15px;
       font-weight: 800;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .bill-main-ctrl { display: flex; align-items: center; gap: 5px; }
+    .bill-qty {
+      width: 58px !important;
+      height: 38px !important;
+      padding: 0 4px !important;
+      font-size: 16px !important;
+    }
+    .btn-pm {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-pm:active { background: var(--border); }
+
+    .bill-sub {
+      flex: 1;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .bill-sub.zero { color: var(--text-sub); font-weight: 500; }
+
+    .bill-quick-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .btn-delta {
+      height: 34px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-delta.neg { color: var(--warn-text); background: #FFF8F8; border-color: #FECACA; }
+    .btn-delta.pos { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border); }
+    .btn-delta:active { transform: scale(0.97); }
+
+    /* CK Suggestions */
+    .suggest-group { margin-top: 10px; }
+    .suggest-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin: 10px 0 6px;
+    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .suggest-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .suggest-chip.exact {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
     }
 
-    /* Summary Table */
+    /* Summary & Report */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -396,31 +491,15 @@
       background: var(--surface-sub);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 8px;
+      padding: 11px 6px;
       text-align: center;
     }
-    .kpi-box.primary {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-    }
-    .kpi-lbl {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-    .kpi-val {
-      font-size: 22px;
-      font-weight: 800;
-      margin-top: 2px;
-      color: var(--text);
-    }
+    .kpi-box.primary { background: var(--accent-soft); border-color: var(--accent-border); }
+    .kpi-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-sub); }
+    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 2px; color: var(--text); }
     .kpi-box.primary .kpi-val { color: var(--accent); }
 
-    .report-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .report-list { display: flex; flex-direction: column; gap: 8px; }
     .report-row {
       display: flex;
       justify-content: space-between;
@@ -429,18 +508,14 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-sub);
-      font-size: 13.5px;
+      font-size: 13px;
       gap: 10px;
     }
     .report-row.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
     .report-row.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
     .report-row strong { font-weight: 700; text-align: right; }
 
-    .book-summary {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
+    .book-summary { width: 100%; border-collapse: collapse; font-size: 13px; }
     .book-summary th {
       text-align: left;
       font-size: 11.5px;
@@ -450,29 +525,56 @@
       border-bottom: 1px solid var(--border);
     }
     .book-summary th:not(:first-child),
-    .book-summary td:not(:first-child) {
-      text-align: right;
-    }
+    .book-summary td:not(:first-child) { text-align: right; }
     .book-summary td {
-      padding: 10px 4px;
+      padding: 9px 4px;
       border-bottom: 1px solid var(--border);
       font-weight: 600;
     }
     .book-summary tr:last-child td { border-bottom: none; }
 
+    /* Copyright Footer */
+    .copyright-footer {
+      max-width: 580px;
+      margin: 4px auto 14px;
+      padding: 10px 14px 4px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .copyright-line {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .copyright-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 11.5px;
+    }
+    .link-btn {
+      border: none;
+      background: none;
+      padding: 2px 4px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 11.5px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
     /* Bottom Bar */
     .bottom-bar {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 10px 14px;
       z-index: 30;
     }
     .bottom-inner {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       display: flex;
       gap: 8px;
@@ -531,13 +633,26 @@
 </head>
 <body>
 
+  <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
+
   <header class="topbar">
     <div class="topbar-row">
       <div class="brand">
-        <div class="brand-mark">LY</div>
+        <button class="brand-logo-btn" type="button" title="Chạm để gắn ảnh làm logo" onclick="triggerLogoUpload()">
+          <img id="customLogoImg" alt="Logo Phát" />
+          <!-- Logo Vector Mặc Định của Phát -->
+          <svg id="defaultLogoSvg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M6.5 4.5C6.5 3.4 7.8 2.8 8.7 3.5L10.3 4.8C11.4 4.5 12.6 4.5 13.7 4.8L15.3 3.5C16.2 2.8 17.5 3.4 17.5 4.5V6.6C18.4 7.6 19 8.9 19 10.4V15.2C19 17.8 16.9 20 14.2 20H9.8C7.1 20 5 17.8 5 15.2V10.4C5 8.9 5.6 7.6 6.5 6.6V4.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10.2 15.8V9.8H12.7C13.9 9.8 14.7 10.5 14.7 11.6C14.7 12.7 13.9 13.4 12.7 13.4H10.2" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
         <div class="brand-text">
-          <h1>Chốt ly cuối ngày</h1>
-          <span id="todayLabel">Ngày --/--</span>
+          <div class="brand-title-row">
+            <h1>Chốt ca cuối ngày</h1>
+            <span class="owner-pill">Phát</span>
+          </div>
+          <span class="sub" id="todayLabel">Ngày --/-- · Bản quyền Phát</span>
         </div>
       </div>
       <div class="top-actions">
@@ -547,15 +662,15 @@
     </div>
 
     <nav class="steps-nav">
-      <button class="step-tab active" type="button" onclick="switchStep(1)">1. Đếm ly & App</button>
-      <button class="step-tab" type="button" onclick="switchStep(2)">2. Máy dập & K</button>
+      <button class="step-tab active" type="button" onclick="switchStep(1)">1. Ly & Dập</button>
+      <button class="step-tab" type="button" onclick="switchStep(2)">2. Đếm tiền</button>
       <button class="step-tab" type="button" onclick="switchStep(3)">3. Tổng kết</button>
     </nav>
   </header>
 
   <main class="container">
 
-    <!-- BƯỚC 1: ĐẾM LY & APP -->
+    <!-- TRANG 1: LY & MÁY DẬP CHUNG 1 TRANG -->
     <section id="step-1" class="panel active">
       <div class="size-switch">
         <button class="size-pill active" id="pill-n" type="button" onclick="switchSize('n')">
@@ -575,7 +690,7 @@
         </button>
       </div>
 
-      <!-- Card Nhập liệu Size Vừa -->
+      <!-- Nhập Ly Vừa -->
       <div class="card" id="box-n">
         <div class="card-header">
           <h2 class="card-title">Ly Vừa 700cc (N)</h2>
@@ -635,11 +750,11 @@
             <span class="callout-title">Chưa đủ dữ liệu</span>
             <span class="callout-compare num">--</span>
           </div>
-          <div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để tự động đối chiếu.</div>
+          <div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để đối chiếu.</div>
         </div>
       </div>
 
-      <!-- Card Nhập liệu Size Lớn -->
+      <!-- Nhập Ly Lớn -->
       <div class="card" id="box-l" style="display:none;">
         <div class="card-header">
           <h2 class="card-title">Ly Lớn 1000cc (L)</h2>
@@ -699,20 +814,18 @@
             <span class="callout-title">Chưa đủ dữ liệu</span>
             <span class="callout-compare num">--</span>
           </div>
-          <div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để tự động đối chiếu.</div>
+          <div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để đối chiếu.</div>
         </div>
       </div>
-    </section>
 
-    <!-- BƯỚC 2: MÁY DẬP & NGOẠI LỆ -->
-    <section id="step-2" class="panel">
+      <!-- Máy dập & Ngoại lệ ngay trên cùng trang 1 -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">Số liệu máy dập & bình khách</h2>
-          <span class="card-meta num">Tổng dán + K: <strong id="step2Total">0</strong></span>
+          <h2 class="card-title">Máy dập nắp & Bình khách</h2>
+          <span class="card-meta num">Ly thực tế: <strong id="step1Actual">0</strong> ly</span>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-2" style="margin-bottom: 10px;">
           <div class="field">
             <label>Máy dập (Counter)</label>
             <input type="number" id="sealerCount" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
@@ -722,8 +835,6 @@
             <input type="number" id="kCount" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
           </div>
         </div>
-
-        <div class="section-divider"></div>
 
         <div class="grid-3">
           <div class="field">
@@ -740,18 +851,118 @@
           </div>
         </div>
 
-        <div class="metric-strip num" style="margin-top: 14px;">
-          <span>Số ly bán thực tế (ghi báo cáo)</span>
-          <strong id="step2Actual">0 ly</strong>
+        <div class="report-list num" style="margin-top: 12px;">
+          <div id="fastComparePos" class="report-row">
+            <span>Dập + K vs App</span>
+            <strong>--</strong>
+          </div>
+          <div id="fastCompareStock" class="report-row">
+            <span>Thực dùng kho vs Máy dập</span>
+            <strong>--</strong>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- BƯỚC 3: TỔNG KẾT -->
+    <!-- TRANG 2: ĐẾM TIỀN MẶT & GỢI Ý LỆCH CHUYỂN KHOẢN -->
+    <section id="step-2" class="panel">
+      <div class="cash-banner">
+        <div class="cash-banner-top">
+          <span>Tiền mặt đếm được</span>
+          <span class="num" id="cashBillTotalCount">0 tờ</span>
+        </div>
+        <div class="cash-banner-val num" id="cashCountedTotal">0 đ</div>
+        <div class="cash-banner-sub num">
+          <span>Tiền mặt cần có: <strong id="cashExpectedBanner">0 đ</strong></span>
+          <span class="cash-diff-pill neutral" id="cashDiffBanner">Chưa so</span>
+        </div>
+      </div>
+
+      <!-- Đếm từng tờ tiền -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Đếm tờ tiền mặt</h2>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-ghost" type="button" id="sortBtn" onclick="toggleBillSort()">500k → 1k</button>
+            <button class="btn-ghost" type="button" onclick="clearCashCounts()">Xóa tờ</button>
+          </div>
+        </div>
+
+        <div class="bill-list" id="billList"></div>
+      </div>
+
+      <!-- So với tiền mặt hôm nay -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">So với tiền mặt hôm nay</h2>
+        </div>
+
+        <div class="field">
+          <label>Tiền mặt cần có hôm nay (trên App / Báo cáo)</label>
+          <div class="input-group">
+            <input type="text" class="money-input" id="expectedCashInput" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="onMoneyInput(this)" />
+            <button class="btn-quick" type="button" onclick="appendThousands('expectedCashInput')">000</button>
+          </div>
+        </div>
+
+        <div id="cashResultCallout" class="callout">
+          <div class="callout-head">
+            <span class="callout-title">Chưa có dữ liệu so sánh</span>
+            <span class="callout-compare num">--</span>
+          </div>
+          <div class="callout-body">Đếm tiền mặt ở trên rồi nhập số tiền mặt cần có để kiểm tra âm/dư.</div>
+        </div>
+      </div>
+
+      <!-- Kiểm tra lệch Chuyển khoản & Gợi ý đổi đơn -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">So lệch Chuyển khoản (gợi ý đổi đơn)</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Trong TK ngân hàng</label>
+            <div class="input-group">
+              <input type="text" class="money-input" id="ckBank" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="onMoneyInput(this)" />
+              <button class="btn-quick" type="button" onclick="appendThousands('ckBank')">000</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>CK trên App (POS)</label>
+            <div class="input-group">
+              <input type="text" class="money-input" id="ckApp" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="onMoneyInput(this)" />
+              <button class="btn-quick" type="button" onclick="appendThousands('ckApp')">000</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="ckMatchCashBanner" class="callout info" style="display:none;"></div>
+
+        <div id="ckResultBox" class="callout">
+          <div class="callout-head">
+            <span class="callout-title">Kiểm tra chuyển khoản</span>
+            <span class="callout-compare num">--</span>
+          </div>
+          <div class="callout-body">Nhập số tiền trong TK ngân hàng và số CK trên App. Nếu lệch, web sẽ gợi ý các đơn cần chuyển đổi.</div>
+        </div>
+
+        <div id="ckSuggestArea" style="display:none;">
+          <div class="section-divider"></div>
+          <div class="field">
+            <label>Lọc chính xác theo đơn Tiền mặt bạn thấy trên App (tùy chọn, VD: 31, 49, 25, 40)</label>
+            <input type="text" class="text-input" id="ckOrderCandidates" placeholder="VD: 31, 49, 25, 55..." oninput="calc()" />
+          </div>
+          <div id="ckSuggestionsList" class="suggest-group"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 3: TỔNG KẾT -->
     <section id="step-3" class="panel">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">Tổng hợp chốt ngày</h2>
+          <h2 class="card-title">Tổng kết ly cuối ngày</h2>
         </div>
 
         <div class="kpi-grid num">
@@ -771,23 +982,19 @@
 
         <div class="report-list num">
           <div id="rowComparePos" class="report-row">
-            <span>Dập + Bình khách (K) so với App</span>
+            <span>Dập + Bình khách (K) vs App</span>
             <strong>--</strong>
           </div>
           <div id="rowCompareStock" class="report-row">
-            <span>Thực dùng kho so với Máy dập</span>
+            <span>Thực dùng kho vs Máy dập</span>
             <strong>--</strong>
-          </div>
-          <div id="rowRedeemMoney" class="report-row" style="display:none;">
-            <span>Tiền chênh do đổi điểm (16k/ly)</span>
-            <strong id="redeemMoneyVal">0đ</strong>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">Số liệu ghi sổ giấy</h2>
+          <h2 class="card-title">Số liệu ghi sổ ly</h2>
         </div>
 
         <table class="book-summary num">
@@ -818,9 +1025,42 @@
           </tbody>
         </table>
       </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Tổng kết tiền mặt & CK</h2>
+        </div>
+        <div class="report-list num">
+          <div class="report-row">
+            <span>Tiền mặt đếm được</span>
+            <strong id="sumCountedCash">0 đ</strong>
+          </div>
+          <div class="report-row">
+            <span>Tiền mặt cần có</span>
+            <strong id="sumExpectedCash">0 đ</strong>
+          </div>
+          <div id="sumCashDiffRow" class="report-row">
+            <span>Chênh lệch tiền mặt</span>
+            <strong>--</strong>
+          </div>
+          <div id="sumCkDiffRow" class="report-row">
+            <span>Chuyển khoản (TK vs App)</span>
+            <strong>--</strong>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
+
+  <!-- Dấu bản quyền của Phát -->
+  <div class="copyright-footer">
+    <div class="copyright-line">&copy; 2026 Phát &middot; Bản quyền thuộc về Phát</div>
+    <div class="copyright-actions">
+      <button class="link-btn" type="button" onclick="triggerLogoUpload()">Chọn ảnh làm logo</button>
+      <button class="link-btn" id="resetLogoBtn" type="button" style="display:none;" onclick="resetCustomLogo()">Dùng logo mặc định</button>
+    </div>
+  </div>
 
   <footer class="bottom-bar">
     <div class="bottom-inner">
@@ -838,14 +1078,87 @@
   <div id="toast" class="toast">Đã lưu</div>
 
   <script>
-    const FIELDS = [
+    const CUP_FIELDS = [
       'nStart', 'nAdd', 'nPacks', 'nPerPack', 'nLoose', 'posN',
       'lStart', 'lAdd', 'lPacks', 'lPerPack', 'lLoose', 'posL',
       'sealerCount', 'kCount', 'damagedCount', 'promoCount', 'redeemCount'
     ];
 
+    const MONEY_FIELDS = ['expectedCashInput', 'ckBank', 'ckApp'];
+    const DENOMS_DESC = [500000, 200000, 100000, 50000, 20000, 10000, 5000, 2000, 1000];
+    const LOGO_STORAGE_KEY = 'phat_custom_logo_v1';
+
+    let billSortDesc = true;
+    let billCounts = {};
+    DENOMS_DESC.forEach(d => billCounts[d] = 0);
+
     let stateBookN = 0;
     let stateBookL = 0;
+
+    /* Quản lý Logo cá nhân của Phát */
+    function triggerLogoUpload() {
+      document.getElementById('logoFileInput').click();
+    }
+
+    function applyLogoView(dataUrl) {
+      const img = document.getElementById('customLogoImg');
+      const svg = document.getElementById('defaultLogoSvg');
+      const resetBtn = document.getElementById('resetLogoBtn');
+
+      if (dataUrl) {
+        img.src = dataUrl;
+        img.style.display = 'block';
+        svg.style.display = 'none';
+        resetBtn.style.display = 'inline-block';
+      } else {
+        img.src = '';
+        img.style.display = 'none';
+        svg.style.display = 'block';
+        resetBtn.style.display = 'none';
+      }
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const image = new Image();
+        image.onload = function() {
+          const size = 160;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          // Cắt vuông ưu tiên phần trên/giữa để không mất đầu & mũ trong ảnh selfie
+          const minSide = Math.min(image.width, image.height);
+          const sx = (image.width - minSide) / 2;
+          const sy = Math.max(0, (image.height - minSide) * 0.22);
+
+          ctx.drawImage(image, sx, sy, minSide, minSide, 0, 0, size, size);
+          const compressed = canvas.toDataURL('image/jpeg', 0.86);
+          localStorage.setItem(LOGO_STORAGE_KEY, compressed);
+          applyLogoView(compressed);
+          showToast('Đã gắn ảnh làm logo của Phát');
+        };
+        image.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function resetCustomLogo() {
+      localStorage.removeItem(LOGO_STORAGE_KEY);
+      applyLogoView(null);
+      showToast('Đã quay lại logo mặc định');
+    }
+
+    function loadLogo() {
+      const saved = localStorage.getItem(LOGO_STORAGE_KEY);
+      if (saved) applyLogoView(saved);
+    }
 
     function val(id) {
       return parseInt(document.getElementById(id).value, 10) || 0;
@@ -853,6 +1166,33 @@
 
     function setVal(id, v) {
       document.getElementById(id).value = (v === '' || v === null || v === undefined) ? '' : v;
+    }
+
+    function moneyVal(id) {
+      const raw = (document.getElementById(id).value || '').replace(/\D/g, '');
+      return parseInt(raw, 10) || 0;
+    }
+
+    function setMoneyVal(id, num) {
+      document.getElementById(id).value = num > 0 ? formatNum(num) : '';
+    }
+
+    function formatNum(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function onMoneyInput(el) {
+      const digits = el.value.replace(/\D/g, '');
+      el.value = digits ? formatNum(parseInt(digits, 10)) : '';
+      calc();
+    }
+
+    function appendThousands(id) {
+      const cur = moneyVal(id);
+      if (cur > 0) {
+        setMoneyVal(id, cur * 1000);
+        calc();
+      }
     }
 
     function addPack(id, amount) {
@@ -888,6 +1228,212 @@
       return n > 0 ? `+${n}` : `${n}`;
     }
 
+    /* Render danh sách tờ tiền */
+    function renderBillRows() {
+      const list = document.getElementById('billList');
+      const order = billSortDesc ? DENOMS_DESC : [...DENOMS_DESC].reverse();
+      document.getElementById('sortBtn').textContent = billSortDesc ? '500k → 1k' : '1k → 500k';
+
+      list.innerHTML = order.map(d => {
+        const label = (d / 1000) + 'k';
+        const qty = billCounts[d] || 0;
+        const sub = qty * d;
+        return `
+          <div class="bill-item">
+            <div class="bill-top">
+              <div class="bill-denom num">${label}</div>
+              <div class="bill-main-ctrl">
+                <button class="btn-pm" type="button" onclick="stepBill(${d}, -1)">-1</button>
+                <input type="number" class="bill-qty" id="bill_${d}" inputmode="numeric"
+                  value="${qty > 0 ? qty : ''}" placeholder="0"
+                  onfocus="this.select()" oninput="inputBill(${d}, this.value)" />
+                <button class="btn-pm" type="button" onclick="stepBill(${d}, 1)">+1</button>
+              </div>
+              <div class="bill-sub num ${sub === 0 ? 'zero' : ''}" id="billSub_${d}">
+                ${sub > 0 ? formatNum(sub) : '0'}
+              </div>
+            </div>
+            <div class="bill-quick-row">
+              <button class="btn-delta neg" type="button" onclick="stepBill(${d}, -10)">-10</button>
+              <button class="btn-delta neg" type="button" onclick="stepBill(${d}, -2)">-2</button>
+              <button class="btn-delta pos" type="button" onclick="stepBill(${d}, 2)">+2</button>
+              <button class="btn-delta pos" type="button" onclick="stepBill(${d}, 10)">+10</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleBillSort() {
+      billSortDesc = !billSortDesc;
+      renderBillRows();
+      saveState();
+    }
+
+    function stepBill(denom, delta) {
+      const next = Math.max(0, (billCounts[denom] || 0) + delta);
+      billCounts[denom] = next;
+      const input = document.getElementById('bill_' + denom);
+      if (input) input.value = next > 0 ? next : '';
+      updateBillRowSub(denom);
+      calc();
+    }
+
+    function inputBill(denom, raw) {
+      const n = Math.max(0, parseInt(raw, 10) || 0);
+      billCounts[denom] = n;
+      updateBillRowSub(denom);
+      calc();
+    }
+
+    function updateBillRowSub(denom) {
+      const subEl = document.getElementById('billSub_' + denom);
+      if (!subEl) return;
+      const sub = (billCounts[denom] || 0) * denom;
+      subEl.textContent = sub > 0 ? formatNum(sub) : '0';
+      subEl.classList.toggle('zero', sub === 0);
+    }
+
+    function clearCashCounts() {
+      if (!confirm('Xóa toàn bộ số tờ tiền đã đếm?')) return;
+      DENOMS_DESC.forEach(d => billCounts[d] = 0);
+      renderBillRows();
+      calc();
+      showToast('Đã xóa số tờ tiền');
+    }
+
+    /* Gợi ý các phương án đổi đơn chuyển khoản */
+    function formatK(vnd) {
+      if (vnd % 1000 === 0) return (vnd / 1000) + 'k';
+      return formatNum(vnd) + 'đ';
+    }
+
+    function findMatchingSubsets(nums, target) {
+      const sorted = [...nums].sort((a, b) => a - b);
+      const results = [];
+      const seen = new Set();
+
+      function dfs(start, sum, path) {
+        if (sum === target && path.length > 0) {
+          const key = path.join('+');
+          if (!seen.has(key)) {
+            seen.add(key);
+            results.push([...path]);
+          }
+          return;
+        }
+        if (sum > target || path.length >= 4 || results.length >= 20) return;
+        for (let i = start; i < sorted.length; i++) {
+          if (sum + sorted[i] > target) break;
+          path.push(sorted[i]);
+          dfs(i + 1, sum + sorted[i], path);
+          path.pop();
+        }
+      }
+
+      dfs(0, 0, []);
+      return results.sort((a, b) => a.length - b.length).slice(0, 8);
+    }
+
+    function renderCkSuggestions(absDiff) {
+      const container = document.getElementById('ckSuggestionsList');
+      const rawCandidates = (document.getElementById('ckOrderCandidates').value || '').trim();
+      let html = '';
+
+      if (rawCandidates) {
+        const nums = rawCandidates
+          .split(/[^0-9]+/)
+          .filter(Boolean)
+          .map(s => parseInt(s, 10))
+          .filter(n => n > 0)
+          .map(n => n < 1000 ? n * 1000 : n)
+          .slice(0, 25);
+
+        const matches = findMatchingSubsets(nums, absDiff);
+        html += `<div class="suggest-label">Khớp chính xác từ các đơn bạn vừa nhập</div>`;
+        if (matches.length > 0) {
+          html += `<div class="chip-wrap">` +
+            matches.map(m => `<span class="suggest-chip exact num">${m.map(formatK).join(' + ')}</span>`).join('') +
+            `</div>`;
+        } else {
+          html += `<div style="font-size:12.5px; color:var(--warn-text);">Chưa tìm thấy tổ hợp nào cộng lại đúng ${formatK(absDiff)} trong danh sách vừa nhập.</div>`;
+        }
+      }
+
+      if (absDiff % 1000 === 0) {
+        const k = absDiff / 1000;
+
+        if (k >= 10 && k <= 500) {
+          html += `<div class="suggest-label">Gợi ý 1 đơn</div>
+            <div class="chip-wrap"><span class="suggest-chip num">1 đơn ${k}k</span></div>`;
+        }
+
+        const twoEven = [];
+        if (k >= 30 && k % 2 === 0) {
+          twoEven.push(`2 đơn ${k / 2}k`);
+        }
+        const roundPairs = [];
+        for (let a = 15; a <= Math.floor(k / 2); a += 5) {
+          const b = k - a;
+          if (b >= 15 && a !== b) {
+            roundPairs.push([a, b, (a % 10 === 0 && b % 10 === 0) ? 0 : 1]);
+          }
+        }
+        roundPairs.sort((x, y) => x[2] - y[2]);
+        const pickedRound = roundPairs.slice(0, 6).map(p => `${p[0]}k + ${p[1]}k`);
+        const allTwoRound = [...twoEven, ...pickedRound];
+
+        if (allTwoRound.length > 0) {
+          html += `<div class="suggest-label">Gợi ý 2 đơn chẵn</div><div class="chip-wrap">` +
+            allTwoRound.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') +
+            `</div>`;
+        }
+
+        if (k >= 32) {
+          const oddPairs = [];
+          const mid = Math.floor(k / 2);
+          const offsets = [1, 2, 3, 4, 6, 7, 8, 9, 11, 12];
+          for (const off of offsets) {
+            const a = mid - off;
+            const b = k - a;
+            if (a >= 16 && b >= 16 && a % 5 !== 0 && b % 5 !== 0) {
+              oddPairs.push(`${a}k + ${b}k`);
+              if (oddPairs.length >= 5) break;
+            }
+          }
+          if (oddPairs.length > 0) {
+            html += `<div class="suggest-label">Gợi ý 2 đơn có số lẻ (thêm topping)</div><div class="chip-wrap">` +
+              oddPairs.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') +
+              `</div>`;
+          }
+        }
+
+        if (k >= 48) {
+          const threeList = [];
+          if (k % 3 === 0 && k / 3 >= 16) {
+            threeList.push(`3 đơn ${k / 3}k`);
+          }
+          const base = Math.floor(k / 3 / 5) * 5;
+          for (let a = Math.max(15, base - 5); a <= base + 5; a += 5) {
+            for (let b = a; b <= base + 10; b += 5) {
+              const c = k - a - b;
+              if (c >= b && c >= 15 && threeList.length < 4) {
+                const str = (a === b && b === c) ? `3 đơn ${a}k` : `${a}k + ${b}k + ${c}k`;
+                if (!threeList.includes(str)) threeList.push(str);
+              }
+            }
+          }
+          if (threeList.length > 0) {
+            html += `<div class="suggest-label">Gợi ý 3 đơn</div><div class="chip-wrap">` +
+              threeList.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') +
+              `</div>`;
+          }
+        }
+      }
+
+      container.innerHTML = html;
+    }
+
     function calcSize(prefix) {
       const start = val(prefix + 'Start');
       const add = val(prefix + 'Add');
@@ -920,7 +1466,7 @@
             <span class="callout-title">Chưa đủ dữ liệu</span>
             <span class="callout-compare num">--</span>
           </div>
-          <div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để tự động đối chiếu.</div>
+          <div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để đối chiếu.</div>
         `;
         badge.className = 'mini-badge num';
         badge.textContent = '--';
@@ -935,9 +1481,7 @@
             <span class="callout-title">DƯ ${surplus} LY</span>
             <span class="callout-compare num">${realUsed} &lt; ${pos} (App)</span>
           </div>
-          <div class="callout-body">
-            Thực tế còn <b>${countedEnd}</b> ly (dư ${surplus} ly so với định mức App).
-          </div>
+          <div class="callout-body">Thực tế còn <b>${countedEnd}</b> ly (dư ${surplus} ly so với App).</div>
           <div class="callout-book">
             <span>Tồn ghi sổ hôm nay (${totalHave} - ${pos})</span>
             <strong class="num">${bookEnd} ly</strong>
@@ -955,9 +1499,7 @@
             <span class="callout-title">KHỚP 100%</span>
             <span class="callout-compare num">${realUsed} = ${pos} (App)</span>
           </div>
-          <div class="callout-body">
-            Số ly đếm thực tế khớp hoàn toàn với số bán trên App.
-          </div>
+          <div class="callout-body">Số ly đếm thực tế khớp với App.</div>
           <div class="callout-book">
             <span>Tồn ghi sổ hôm nay</span>
             <strong class="num">${bookEnd} ly</strong>
@@ -976,9 +1518,7 @@
             <span class="callout-title">THIẾU ${missing} LY</span>
             <span class="callout-compare num">${realUsed} &gt; ${pos} (App)</span>
           </div>
-          <div class="callout-body">
-            Kiểm tra lại ly hư chưa ghi, lấy ly đong bình khách, hoặc sót đơn chưa bấm App.
-          </div>
+          <div class="callout-body">Kiểm tra lại ly hư, ly đong bình khách, hoặc đơn chưa bấm App.</div>
           <div class="callout-book">
             <span>Tồn thực tế hiện còn</span>
             <strong class="num">${bookEnd} ly</strong>
@@ -1009,14 +1549,11 @@
       const redeem = val('redeemCount');
       const actual = dapK - damaged - promo - redeem;
 
-      document.getElementById('step2Total').textContent = dapK;
-      document.getElementById('step2Actual').textContent = `${actual} ly`;
-
+      document.getElementById('step1Actual').textContent = actual;
       document.getElementById('sumPos').textContent = sumPos;
       document.getElementById('sumDapK').textContent = dapK;
       document.getElementById('sumActual').textContent = actual;
 
-      // Bảng ghi sổ
       document.getElementById('tblNTotal').textContent = n.totalHave;
       document.getElementById('tblNBook').textContent = n.bookEnd;
       document.getElementById('tblNRealEnd').textContent = n.countedEnd;
@@ -1027,57 +1564,216 @@
       document.getElementById('tblLRealEnd').textContent = l.countedEnd;
       document.getElementById('tblLStatus').textContent = l.statusShort;
 
-      // Đối soát Dập + K vs App
       const diffPos = dapK - sumPos;
-      const rowPos = document.getElementById('rowComparePos');
-      if (diffPos === 0) {
-        rowPos.className = 'report-row ok';
-        rowPos.innerHTML = `<span>Dập (${sealer}) + Bình khách (${k}K) vs App (${sumPos})</span><strong>Khớp 100%</strong>`;
-      } else {
-        rowPos.className = 'report-row warn';
-        rowPos.innerHTML = `<span>Dập (${sealer}) + Bình khách (${k}K) vs App (${sumPos})</span><strong>Lệch ${formatSign(diffPos)} ly</strong>`;
-      }
+      const posTxt = `Dập (${sealer}) + K (${k}) vs App (${sumPos})`;
+      const posBadge = diffPos === 0 ? 'Khớp 100%' : `Lệch ${formatSign(diffPos)} ly`;
+      const posCls = diffPos === 0 ? 'report-row ok' : 'report-row warn';
 
-      // Đối soát Thực dùng kho vs Máy dập
+      ['fastComparePos', 'rowComparePos'].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = posCls;
+        el.innerHTML = `<span>${posTxt}</span><strong>${posBadge}</strong>`;
+      });
+
       const diffStock = sumRealUsed - sealer;
-      const rowStock = document.getElementById('rowCompareStock');
-      if (diffStock === 0) {
-        rowStock.className = 'report-row ok';
-        rowStock.innerHTML = `<span>Thực dùng kho (${sumRealUsed}) vs Máy dập (${sealer})</span><strong>Khớp 100%</strong>`;
-      } else if (diffStock < 0) {
-        rowStock.className = 'report-row ok';
-        rowStock.innerHTML = `<span>Thực dùng kho (${sumRealUsed}) vs Máy dập (${sealer})</span><strong>Dư ${Math.abs(diffStock)} ly</strong>`;
+      const stkTxt = `Thực dùng kho (${sumRealUsed}) vs Máy dập (${sealer})`;
+      let stkBadge = 'Khớp 100%';
+      let stkCls = 'report-row ok';
+      if (diffStock < 0) stkBadge = `Dư ${Math.abs(diffStock)} ly`;
+      else if (diffStock > 0) { stkBadge = `Hao ${formatSign(diffStock)} ly`; stkCls = 'report-row warn'; }
+
+      ['fastCompareStock', 'rowCompareStock'].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = stkCls;
+        el.innerHTML = `<span>${stkTxt}</span><strong>${stkBadge}</strong>`;
+      });
+
+      /* Tính Tiền Mặt */
+      let totalBills = 0;
+      let countedCash = 0;
+      DENOMS_DESC.forEach(d => {
+        const q = billCounts[d] || 0;
+        totalBills += q;
+        countedCash += q * d;
+      });
+
+      document.getElementById('cashBillTotalCount').textContent = `${totalBills} tờ`;
+      document.getElementById('cashCountedTotal').textContent = `${formatNum(countedCash)} đ`;
+
+      const expectedCash = moneyVal('expectedCashInput');
+      document.getElementById('cashExpectedBanner').textContent = `${formatNum(expectedCash)} đ`;
+
+      const diffPill = document.getElementById('cashDiffBanner');
+      const cashCallout = document.getElementById('cashResultCallout');
+      const sumCashRow = document.getElementById('sumCashDiffRow');
+
+      const cashDiff = countedCash - expectedCash;
+
+      if (countedCash === 0 && expectedCash === 0) {
+        diffPill.className = 'cash-diff-pill neutral';
+        diffPill.textContent = 'Chưa so';
+        cashCallout.className = 'callout';
+        cashCallout.innerHTML = `
+          <div class="callout-head">
+            <span class="callout-title">Chưa có dữ liệu so sánh</span>
+            <span class="callout-compare num">--</span>
+          </div>
+          <div class="callout-body">Đếm tiền mặt ở trên rồi nhập số tiền mặt cần có để kiểm tra âm/dư.</div>
+        `;
+        sumCashRow.className = 'report-row';
+        sumCashRow.innerHTML = `<span>Chênh lệch tiền mặt</span><strong>--</strong>`;
+      } else if (cashDiff === 0) {
+        diffPill.className = 'cash-diff-pill ok';
+        diffPill.textContent = 'Khớp 100%';
+        cashCallout.className = 'callout ok';
+        cashCallout.innerHTML = `
+          <div class="callout-head">
+            <span class="callout-title">TIỀN MẶT KHỚP 100%</span>
+            <span class="callout-compare num">0 đ</span>
+          </div>
+          <div class="callout-body">Số tiền đếm được khớp đúng với tiền mặt cần có.</div>
+        `;
+        sumCashRow.className = 'report-row ok';
+        sumCashRow.innerHTML = `<span>Chênh lệch tiền mặt</span><strong>Khớp 0 đ</strong>`;
+      } else if (cashDiff > 0) {
+        diffPill.className = 'cash-diff-pill ok';
+        diffPill.textContent = `Dư +${formatNum(cashDiff)} đ`;
+        cashCallout.className = 'callout ok';
+        cashCallout.innerHTML = `
+          <div class="callout-head">
+            <span class="callout-title">DƯ +${formatNum(cashDiff)} đ</span>
+            <span class="callout-compare num">Đếm &gt; Cần có</span>
+          </div>
+          <div class="callout-body">Đếm: <b>${formatNum(countedCash)} đ</b> | Cần có: <b>${formatNum(expectedCash)} đ</b>.</div>
+        `;
+        sumCashRow.className = 'report-row ok';
+        sumCashRow.innerHTML = `<span>Chênh lệch tiền mặt</span><strong>Dư +${formatNum(cashDiff)} đ</strong>`;
       } else {
-        rowStock.className = 'report-row warn';
-        rowStock.innerHTML = `<span>Thực dùng kho (${sumRealUsed}) vs Máy dập (${sealer})</span><strong>Hao ${formatSign(diffStock)} ly</strong>`;
+        const lack = Math.abs(cashDiff);
+        diffPill.className = 'cash-diff-pill warn';
+        diffPill.textContent = `Âm -${formatNum(lack)} đ`;
+        cashCallout.className = 'callout warn';
+        cashCallout.innerHTML = `
+          <div class="callout-head">
+            <span class="callout-title">ÂM -${formatNum(lack)} đ</span>
+            <span class="callout-compare num">Đếm &lt; Cần có</span>
+          </div>
+          <div class="callout-body">Đếm: <b>${formatNum(countedCash)} đ</b> | Cần có: <b>${formatNum(expectedCash)} đ</b>. Kiểm tra bên dưới xem có bị quên chỉnh đơn sang Chuyển khoản không.</div>
+        `;
+        sumCashRow.className = 'report-row warn';
+        sumCashRow.innerHTML = `<span>Chênh lệch tiền mặt</span><strong>Âm -${formatNum(lack)} đ</strong>`;
       }
 
-      // Đổi điểm
-      const rowRedeem = document.getElementById('rowRedeemMoney');
-      if (redeem > 0) {
-        rowRedeem.style.display = 'flex';
-        document.getElementById('redeemMoneyVal').textContent = (redeem * 16000).toLocaleString('vi-VN') + 'đ';
+      document.getElementById('sumCountedCash').textContent = `${formatNum(countedCash)} đ`;
+      document.getElementById('sumExpectedCash').textContent = `${formatNum(expectedCash)} đ`;
+
+      /* Kiểm tra Chuyển khoản (CK) & Gợi ý đơn */
+      const ckBank = moneyVal('ckBank');
+      const ckApp = moneyVal('ckApp');
+      const ckDiff = ckBank - ckApp;
+      const ckBox = document.getElementById('ckResultBox');
+      const ckSuggestArea = document.getElementById('ckSuggestArea');
+      const ckMatchBanner = document.getElementById('ckMatchCashBanner');
+      const sumCkRow = document.getElementById('sumCkDiffRow');
+
+      ckMatchBanner.style.display = 'none';
+
+      if (ckBank === 0 && ckApp === 0) {
+        ckBox.className = 'callout';
+        ckBox.innerHTML = `
+          <div class="callout-head">
+            <span class="callout-title">Kiểm tra chuyển khoản</span>
+            <span class="callout-compare num">--</span>
+          </div>
+          <div class="callout-body">Nhập số tiền trong TK ngân hàng và số CK trên App. Nếu lệch, web sẽ gợi ý các đơn cần chuyển đổi.</div>
+        `;
+        ckSuggestArea.style.display = 'none';
+        sumCkRow.className = 'report-row';
+        sumCkRow.innerHTML = `<span>Chuyển khoản (TK vs App)</span><strong>--</strong>`;
+      } else if (ckDiff === 0) {
+        ckBox.className = 'callout ok';
+        ckBox.innerHTML = `
+          <div class="callout-head">
+            <span class="callout-title">CHUYỂN KHOẢN KHỚP 100%</span>
+            <span class="callout-compare num">${formatNum(ckBank)} đ</span>
+          </div>
+          <div class="callout-body">Tiền trong tài khoản khớp hoàn toàn với App.</div>
+        `;
+        ckSuggestArea.style.display = 'none';
+        sumCkRow.className = 'report-row ok';
+        sumCkRow.innerHTML = `<span>Chuyển khoản (TK vs App)</span><strong>Khớp (${formatNum(ckBank)} đ)</strong>`;
+      } else if (ckDiff > 0) {
+        ckBox.className = 'callout warn';
+        ckBox.innerHTML = `
+          <div class="callout-head">
+            <span class="callout-title">APP THIẾU ${formatNum(ckDiff)} đ CK</span>
+            <span class="callout-compare num">TK ${formatNum(ckBank)} &gt; App ${formatNum(ckApp)}</span>
+          </div>
+          <div class="callout-body">
+            Cần tìm đơn tổng <b>${formatNum(ckDiff)} đ</b> đang để <b>Tiền mặt</b> trên App để đổi sang <b>Chuyển khoản</b>.
+          </div>
+        `;
+        if (cashDiff < 0 && Math.abs(cashDiff) === ckDiff) {
+          ckMatchBanner.style.display = 'block';
+          ckMatchBanner.innerHTML = `
+            <div class="callout-head">
+              <span class="callout-title">Khớp nguyên nhân âm tiền mặt</span>
+            </div>
+            <div class="callout-body">
+              Tiền mặt đang âm <b>-${formatNum(ckDiff)} đ</b> bằng đúng số CK bị thiếu trên App. Chắc chắn do quên chuyển đơn sang Chuyển khoản.
+            </div>
+          `;
+        }
+        ckSuggestArea.style.display = 'block';
+        renderCkSuggestions(ckDiff);
+        sumCkRow.className = 'report-row warn';
+        sumCkRow.innerHTML = `<span>Chuyển khoản (TK vs App)</span><strong>Thiếu CK ${formatNum(ckDiff)} đ</strong>`;
       } else {
-        rowRedeem.style.display = 'none';
+        const overCk = Math.abs(ckDiff);
+        ckBox.className = 'callout warn';
+        ckBox.innerHTML = `
+          <div class="callout-head">
+            <span class="callout-title">APP THỪA ${formatNum(overCk)} đ CK</span>
+            <span class="callout-compare num">TK ${formatNum(ckBank)} &lt; App ${formatNum(ckApp)}</span>
+          </div>
+          <div class="callout-body">
+            Trên App đang thừa <b>${formatNum(overCk)} đ</b> chuyển khoản (khả năng bấm nhầm đơn Tiền mặt thành CK). Cần đổi ngược lại <b>Tiền mặt</b>.
+          </div>
+        `;
+        ckSuggestArea.style.display = 'block';
+        renderCkSuggestions(overCk);
+        sumCkRow.className = 'report-row warn';
+        sumCkRow.innerHTML = `<span>Chuyển khoản (TK vs App)</span><strong>App thừa CK ${formatNum(overCk)} đ</strong>`;
       }
 
       saveState();
     }
 
     function saveState() {
-      const data = {};
-      FIELDS.forEach(id => data[id] = document.getElementById(id).value);
-      localStorage.setItem('cup_counter_v4', JSON.stringify(data));
+      const cups = {};
+      CUP_FIELDS.forEach(id => cups[id] = document.getElementById(id).value);
+      const money = {};
+      MONEY_FIELDS.forEach(id => money[id] = document.getElementById(id).value);
+      const ckOrderCandidates = document.getElementById('ckOrderCandidates').value;
+      localStorage.setItem('cup_cash_v6', JSON.stringify({
+        cups, money, billCounts, billSortDesc, ckOrderCandidates
+      }));
     }
 
     function loadState() {
-      const raw = localStorage.getItem('cup_counter_v4');
+      const raw = localStorage.getItem('cup_cash_v6');
       if (!raw) return;
       try {
         const data = JSON.parse(raw);
-        FIELDS.forEach(id => {
-          if (data[id] !== undefined) document.getElementById(id).value = data[id];
+        if (data.cups) CUP_FIELDS.forEach(id => {
+          if (data.cups[id] !== undefined) document.getElementById(id).value = data.cups[id];
         });
+        if (data.money) MONEY_FIELDS.forEach(id => {
+          if (data.money[id] !== undefined) document.getElementById(id).value = data.money[id];
+        });
+        if (data.billCounts) billCounts = data.billCounts;
+        if (typeof data.billSortDesc === 'boolean') billSortDesc = data.billSortDesc;
+        if (data.ckOrderCandidates) document.getElementById('ckOrderCandidates').value = data.ckOrderCandidates;
       } catch (e) {}
     }
 
@@ -1096,31 +1792,51 @@
       setVal('promoCount', 0);
       setVal('redeemCount', 3);
 
+      setMoneyVal('expectedCashInput', 6414000);
+      billCounts = {
+        500000: 6, 200000: 8, 100000: 12,
+        50000: 7,  20000: 6,  10000: 5,
+        5000: 2,   2000: 2,   1000: 0
+      };
+      setMoneyVal('ckBank', 200000);
+      setMoneyVal('ckApp', 120000);
+      document.getElementById('ckOrderCandidates').value = '24, 31, 49, 55, 18';
+
+      renderBillRows();
       calc();
-      showToast('Đã nạp dữ liệu mẫu');
+      showToast('Đã nạp mẫu ly & ví dụ lệch 80k CK');
     }
 
     function resetAll() {
-      if (!confirm('Xóa toàn bộ số đang nhập?')) return;
-      FIELDS.forEach(id => {
+      if (!confirm('Xóa toàn bộ số liệu ly và tiền đang nhập?')) return;
+      CUP_FIELDS.forEach(id => {
         if (id === 'nPerPack' || id === 'lPerPack') setVal(id, 25);
         else setVal(id, '');
       });
+      MONEY_FIELDS.forEach(id => setMoneyVal(id, 0));
+      document.getElementById('ckOrderCandidates').value = '';
+      DENOMS_DESC.forEach(d => billCounts[d] = 0);
+      renderBillRows();
       calc();
       showToast('Đã làm mới');
     }
 
     function rolloverNextDay() {
-      if (!confirm(`Chốt tồn ghi sổ sang ngày mai:\n- Ly Vừa (N): ${stateBookN}\n- Ly Lớn (L): ${stateBookL}\nXóa các số của ca hôm nay?`)) return;
-      FIELDS.forEach(id => {
+      if (!confirm(`Chốt tồn ly ghi sổ sang ngày mai:\n- Ly Vừa (N): ${stateBookN}\n- Ly Lớn (L): ${stateBookL}\nXóa số liệu bán & tiền hôm nay?`)) return;
+      CUP_FIELDS.forEach(id => {
         if (id === 'nPerPack' || id === 'lPerPack') setVal(id, 25);
         else setVal(id, '');
       });
+      MONEY_FIELDS.forEach(id => setMoneyVal(id, 0));
+      document.getElementById('ckOrderCandidates').value = '';
+      DENOMS_DESC.forEach(d => billCounts[d] = 0);
+
       setVal('nStart', stateBookN);
       setVal('lStart', stateBookL);
+      renderBillRows();
       calc();
       switchStep(1);
-      showToast('Đã chuyển tồn sang ngày mới');
+      showToast('Đã chốt tồn sang ngày mới');
     }
 
     function copyReport() {
@@ -1141,17 +1857,35 @@
       const promo = val('promoCount');
       const redeem = val('redeemCount');
       const actual = document.getElementById('sumActual').textContent;
-      const dateStr = document.getElementById('todayLabel').textContent;
 
-      const text = [
-        `BÁO CÁO LY - ${dateStr.toUpperCase()}`,
+      const now = new Date();
+      const dateShort = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+      const countedCashTxt = document.getElementById('sumCountedCash').textContent;
+      const expectedCashTxt = document.getElementById('sumExpectedCash').textContent;
+      const diffTxt = document.getElementById('cashDiffBanner').textContent;
+      const ckBank = moneyVal('ckBank');
+      const ckApp = moneyVal('ckApp');
+
+      const lines = [
+        `BÁO CÁO CUỐI NGÀY ${dateShort} (Phát)`,
+        `[LY]`,
         `- Ly Lớn (L): ${lTotal} - ${stateBookL} = ${lBookUsed} ly (App: ${val('posL')} | Đếm: ${lRealEnd} | ${lStatus})`,
         `- Ly Vừa (N): ${nTotal} - ${stateBookN} = ${nBookUsed} ly (App: ${val('posN')} | Đếm: ${nRealEnd} | ${nStatus})`,
         `- Dán miệng: ${sealer}${k ? ' + (' + k + 'K)' : ''} = ${sealer + k}`,
         `- Hư: ${damaged} | Mua 5 tặng 1: ${promo} | Đổi điểm: ${redeem}`,
-        `=> Số ly thực tế: ${actual} ly`
-      ].join('\n');
+        `=> Số ly thực tế: ${actual} ly`,
+        ``,
+        `[TIỀN]`,
+        `- Tiền mặt cần có: ${expectedCashTxt}`,
+        `- Tiền mặt đếm được: ${countedCashTxt} (${diffTxt})`
+      ];
 
+      if (ckBank > 0 || ckApp > 0) {
+        lines.push(`- CK ngân hàng: ${formatNum(ckBank)} đ | CK App: ${formatNum(ckApp)} đ`);
+      }
+
+      const text = lines.join('\n');
       navigator.clipboard.writeText(text).then(() => {
         showToast('Đã copy báo cáo');
       }).catch(() => {
@@ -1161,8 +1895,10 @@
 
     const now = new Date();
     document.getElementById('todayLabel').textContent =
-      `Ngày ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}`;
+      `Ngày ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')} · Bản quyền Phát`;
+    loadLogo();
     loadState();
+    renderBillRows();
     calc();
   </script>
 </body>
