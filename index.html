@@ -1,2066 +1,287 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="author" content="Phát" />
-  <meta name="copyright" content="© 2026 Phát" />
-  <title>Chốt Ca - Phát</title>
-  <style>
-    :root {
-      --bg: #F6F5F2;
-      --surface: #FFFFFF;
-      --surface-sub: #FAFAF9;
-      --text: #1C1917;
-      --text-sub: #78716C;
-      --border: #E7E5E4;
-      --border-focus: #C25E18;
-
-      --accent: #C25E18;
-      --accent-soft: #FFF7ED;
-      --accent-border: #FED7AA;
-
-      --ok-bg: #F0FDF4;
-      --ok-text: #166534;
-      --ok-border: #BBF7D0;
-
-      --warn-bg: #FEF2F2;
-      --warn-text: #991B1B;
-      --warn-border: #FECACA;
-
-      --info-bg: #EFF6FF;
-      --info-text: #1E40AF;
-      --info-border: #BFDBFE;
-
-      --size-n: #D97706;
-      --size-l: #2563EB;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-      line-height: 1.45;
-      padding-bottom: 84px;
-    }
-
-    .num { font-variant-numeric: tabular-nums; }
-
-    /* Header - cố định gọn không bị đè chữ */
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-
-    .topbar-row {
-      max-width: 580px;
-      margin: 0 auto;
-      padding: 10px 14px 9px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .brand-logo-btn {
-      width: 38px; height: 38px;
-      border-radius: 10px;
-      border: 1.5px solid var(--accent-border);
-      background: var(--accent);
-      color: #fff;
-      padding: 0;
-      overflow: hidden;
-      cursor: pointer;
-      display: grid; place-items: center;
-      flex-shrink: 0;
-    }
-    .brand-logo-btn:active { transform: scale(0.96); }
-    .brand-logo-btn img { width: 100%; height: 100%; object-fit: cover; display: none; }
-
-    .brand-text { min-width: 0; flex: 1; }
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: nowrap;
-    }
-    .brand-text h1 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .owner-pill {
-      font-size: 10.5px; font-weight: 700;
-      padding: 1px 6px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent);
-      border: 1px solid var(--accent-border);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .brand-text span.sub {
-      display: block;
-      font-size: 11px;
-      color: var(--text-sub);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .top-actions { display: flex; gap: 5px; flex-shrink: 0; }
-    .btn-ghost {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 6px 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-ghost:active { background: var(--bg); }
-
-    /* 4 Tabs */
-    .steps-nav {
-      max-width: 580px;
-      margin: 0 auto;
-      padding: 0 14px 9px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-    }
-    .step-tab {
-      border: 1px solid var(--border);
-      background: var(--surface-sub);
-      color: var(--text-sub);
-      padding: 7px 3px;
-      border-radius: 9px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .step-tab.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-
-    .container {
-      max-width: 580px;
-      margin: 0 auto;
-      padding: 12px 14px 8px;
-    }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    /* Size Switcher */
-    .size-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .size-pill {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      cursor: pointer;
-      text-align: left;
-    }
-    .size-pill.active { border-color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-    .size-pill-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
-    .size-name { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .dot-n { background: var(--size-n); }
-    .dot-l { background: var(--size-l); }
-
-    .mini-badge {
-      font-size: 11px; font-weight: 700;
-      padding: 2px 7px; border-radius: 999px;
-      background: var(--bg); color: var(--text-sub);
-    }
-    .mini-badge.ok { background: var(--ok-bg); color: var(--ok-text); }
-    .mini-badge.warn { background: var(--warn-bg); color: var(--warn-text); }
-    .size-pill-sub { font-size: 12px; color: var(--text-sub); }
-
-    /* Card */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 12px;
-    }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-    .card-title { font-size: 14px; font-weight: 700; margin: 0; }
-    .card-meta { font-size: 12.5px; color: var(--text-sub); font-weight: 600; }
-    .card-meta strong { color: var(--text); }
-
-    .section-divider { height: 1px; background: var(--border); margin: 12px 0; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-      margin-bottom: 5px;
-    }
-
-    .input-group { display: flex; gap: 6px; }
-
-    input[type="number"],
-    input.money-input,
-    input.text-input {
-      width: 100%;
-      height: 42px;
-      padding: 0 10px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      background: var(--surface);
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-      -moz-appearance: textfield;
-    }
-    input.money-input { text-align: right; padding-right: 10px; font-size: 15.5px; }
-    input.text-input { text-align: left; font-size: 14px; font-weight: 600; }
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-    input:focus {
-      outline: none;
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(194, 94, 24, 0.12);
-    }
-
-    .btn-quick {
-      height: 42px;
-      padding: 0 10px;
-      border: 1.5px solid var(--accent-border);
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .metric-strip {
-      margin-top: 10px;
-      background: var(--surface-sub);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      color: var(--text-sub);
-    }
-    .metric-strip strong { color: var(--text); font-size: 15px; }
-
-    /* Callouts */
-    .callout {
-      margin-top: 10px;
-      border-radius: 12px;
-      padding: 12px 13px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-sub);
-    }
-    .callout.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
-    .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
-    .callout.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
-
-    .callout-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; gap: 8px; }
-    .callout-title { font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
-    .callout-compare { font-size: 12.5px; font-weight: 700; opacity: 0.9; }
-    .callout-body { font-size: 12.5px; line-height: 1.45; }
-    .callout-book {
-      margin-top: 9px; padding-top: 9px;
-      border-top: 1px dashed currentColor;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 13px; font-weight: 600;
-    }
-    .callout-book strong { font-size: 17px; font-weight: 800; }
-
-    /* Compact Sticky Cash Summary */
-    .cash-sticky {
-      position: sticky;
-      top: 98px;
-      z-index: 20;
-      background: var(--text);
-      color: #fff;
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    }
-    .cash-sticky-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .cash-sticky-val {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-    }
-    .cash-sticky-sub {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255,255,255,0.14);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: #D6D3D1;
-    }
-    .cash-diff-pill { padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 12px; }
-    .cash-diff-pill.ok { background: #166534; color: #DCFCE7; }
-    .cash-diff-pill.warn { background: #991B1B; color: #FEE2E2; }
-    .cash-diff-pill.neutral { background: rgba(255,255,255,0.16); color: #fff; }
-
-    /* Thanh chọn bước bấm ±1 / ±2 / ±10 */
-    .step-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--bg);
-      padding: 6px 8px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-    }
-    .step-bar-lbl {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-      white-space: nowrap;
-    }
-    .step-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      flex: 1;
-      max-width: 210px;
-    }
-    .step-pill-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      height: 30px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .step-pill-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    /* Bảng đếm tiền 1 dòng gọn gàng */
-    .bill-table {
-      display: flex;
-      flex-direction: column;
-    }
-    .bill-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .bill-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .bill-row:first-child { padding-top: 2px; }
-
-    .bill-denom {
-      width: 44px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-      flex-shrink: 0;
-    }
-    .bill-ctrl {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .btn-pm {
-      width: 44px;
-      height: 36px;
-      border: 1px solid var(--border);
-      background: var(--surface-sub);
-      color: var(--text);
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-pm.plus {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-    .btn-pm:active { transform: scale(0.96); }
-
-    .bill-qty {
-      width: 48px !important;
-      height: 36px !important;
-      padding: 0 4px !important;
-      font-size: 15px !important;
-      border-radius: 8px !important;
-    }
-    .bill-sub {
-      flex: 1;
-      text-align: right;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .bill-sub.zero { color: #A8A29E; font-weight: 500; }
-
-    /* CK Suggestions */
-    .suggest-group { margin-top: 10px; }
-    .suggest-label {
-      font-size: 11.5px; font-weight: 700; color: var(--text-sub);
-      text-transform: uppercase; letter-spacing: 0.3px; margin: 10px 0 6px;
-    }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-    .suggest-chip {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 6px 10px; font-size: 13px; font-weight: 700; color: var(--text);
-    }
-    .suggest-chip.exact { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
-
-    /* Topping Timer Tab */
-    .top-item {
-      border: 1px solid var(--border); border-radius: 12px;
-      padding: 11px; background: var(--surface-sub); margin-bottom: 10px;
-      transition: opacity 0.15s;
-    }
-    .top-item.inactive { opacity: 0.55; }
-    .top-item:last-child { margin-bottom: 0; }
-    .top-item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
-    .top-left { display: flex; align-items: center; gap: 8px; }
-    .top-toggle { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
-    .top-code { font-size: 15px; font-weight: 800; color: var(--text); }
-    .top-rule-badge {
-      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-      background: var(--bg); color: var(--text-sub); border: 1px solid var(--border);
-    }
-    .top-calc-preview { font-size: 12.5px; font-weight: 700; color: var(--accent); text-align: right; }
-    .top-calc-preview.empty { color: var(--text-sub); font-weight: 500; }
-    .top-inputs { display: grid; grid-template-columns: 1fr 1.25fr auto auto; gap: 6px; align-items: center; }
-    .top-input-sm { height: 38px !important; font-size: 14px !important; padding: 0 6px !important; }
-    .btn-now {
-      height: 38px; padding: 0 9px; border-radius: 9px;
-      border: 1px solid var(--accent-border); background: var(--accent-soft);
-      color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .btn-clear-row {
-      width: 34px; height: 38px; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--text-sub); font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .preview-box {
-      background: var(--text); color: #fff; border-radius: 12px;
-      padding: 13px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; min-height: 76px;
-    }
-    .preview-empty { color: #A8A29E; font-family: inherit; font-size: 13px; }
-    .btn-full-copy {
-      width: 100%; height: 44px; margin-top: 10px; border: none; border-radius: 10px;
-      background: var(--accent); color: #fff; font-size: 14px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-
-    /* Summary & Report */
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi-box {
-      background: var(--surface-sub); border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px 6px; text-align: center;
-    }
-    .kpi-box.primary { background: var(--accent-soft); border-color: var(--accent-border); }
-    .kpi-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-sub); }
-    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 2px; color: var(--text); }
-    .kpi-box.primary .kpi-val { color: var(--accent); }
-
-    .report-list { display: flex; flex-direction: column; gap: 8px; }
-    .report-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface-sub);
-      font-size: 13px; gap: 10px;
-    }
-    .report-row.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
-    .report-row.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
-    .report-row strong { font-weight: 700; text-align: right; }
-
-    .book-summary { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .book-summary th {
-      text-align: left; font-size: 11.5px; font-weight: 600; color: var(--text-sub);
-      padding: 0 4px 8px; border-bottom: 1px solid var(--border);
-    }
-    .book-summary th:not(:first-child),
-    .book-summary td:not(:first-child) { text-align: right; }
-    .book-summary td { padding: 9px 4px; border-bottom: 1px solid var(--border); font-weight: 600; }
-    .book-summary tr:last-child td { border-bottom: none; }
-
-    /* Copyright Footer */
-    .copyright-footer {
-      max-width: 580px; margin: 4px auto 14px;
-      padding: 10px 14px 4px; text-align: center;
-      font-size: 12px; color: var(--text-sub);
-    }
-    .copyright-line { font-weight: 600; color: var(--text); margin-bottom: 4px; }
-    .copyright-actions { display: flex; justify-content: center; gap: 12px; font-size: 11.5px; }
-    .link-btn {
-      border: none; background: none; padding: 2px 4px;
-      color: var(--accent); font-weight: 600; font-size: 11.5px;
-      cursor: pointer; text-decoration: underline;
-    }
-
-    /* Bottom Bar */
-    .bottom-bar {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--surface); border-top: 1px solid var(--border);
-      padding: 10px 14px; z-index: 30;
-    }
-    .bottom-inner { max-width: 580px; margin: 0 auto; display: flex; gap: 8px; }
-    .btn-primary {
-      flex: 1.2; height: 44px; border: none; border-radius: 10px;
-      background: var(--accent); color: #fff; font-size: 14px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-secondary {
-      flex: 1; height: 44px; border: 1px solid var(--border); border-radius: 10px;
-      background: var(--text); color: #fff; font-size: 14px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-primary:active, .btn-secondary:active { opacity: 0.9; transform: scale(0.99); }
-
-    .toast {
-      position: fixed; top: 66px; left: 50%; transform: translateX(-50%);
-      background: var(--text); color: #fff; padding: 8px 16px;
-      border-radius: 999px; font-size: 13px; font-weight: 600;
-      opacity: 0; pointer-events: none; transition: opacity 0.2s;
-      z-index: 50; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-    .toast.show { opacity: 1; }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
+<meta name="author" content="Phát"/><meta name="copyright" content="© 2026 Phát"/>
+<title>Chốt Ca - Phát</title>
+<style>
+:root{--bg:#F6F5F2;--surface:#FFF;--surface-sub:#FAFAF9;--text:#1C1917;--text-sub:#78716C;--border:#E7E5E4;--border-focus:#C25E18;--accent:#C25E18;--accent-soft:#FFF7ED;--accent-border:#FED7AA;--ok-bg:#F0FDF4;--ok-text:#166534;--ok-border:#BBF7D0;--warn-bg:#FEF2F2;--warn-text:#991B1B;--warn-border:#FECACA;--info-bg:#EFF6FF;--info-text:#1E40AF;--info-border:#BFDBFE;--size-n:#D97706;--size-l:#2563EB}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;padding-bottom:84px;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body.screen-locked *{touch-action:pan-y}body.screen-locked button,body.screen-locked input{touch-action:manipulation}
+.num{font-variant-numeric:tabular-nums}.topbar{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
+.topbar-row{max-width:580px;margin:0 auto;padding:10px 12px 9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;flex:1;min-width:0}.brand-logo-btn{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--accent-border);background:var(--accent);color:#fff;padding:0;overflow:hidden;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.brand-logo-btn:active{transform:scale(.96)}.brand-logo-btn img{width:100%;height:100%;object-fit:cover;display:none}
+.brand-text{min-width:0;flex:1}.brand-title-row{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}.brand-text h1{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.owner-pill{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);white-space:nowrap;flex-shrink:0}
+.brand-text span.sub{display:block;font-size:11px;color:var(--text-sub);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:5px;flex-shrink:0}.btn-ghost{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 8px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.btn-ghost:active{background:var(--bg)}.btn-ghost.lock-active{background:var(--text);color:#fff;border-color:var(--text)}body.screen-locked .lock-guard{opacity:.4;pointer-events:none}
+.steps-nav{max-width:580px;margin:0 auto;padding:0 12px 9px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.step-tab{border:1px solid var(--border);background:var(--surface-sub);color:var(--text-sub);padding:7px 3px;border-radius:9px;font-size:11.5px;font-weight:600;cursor:pointer;text-align:center;white-space:nowrap}
+.step-tab.active{background:var(--text);color:#fff;border-color:var(--text)}.container{max-width:580px;margin:0 auto;padding:12px 12px 8px}
+.panel{display:none}.panel.active{display:block}.size-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.size-pill{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left}.size-pill.active{border-color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.size-pill-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}.size-name{font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.dot-n{background:var(--size-n)}.dot-l{background:var(--size-l)}
+.mini-badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--bg);color:var(--text-sub)}.mini-badge.ok{background:var(--ok-bg);color:var(--ok-text)}.mini-badge.warn{background:var(--warn-bg);color:var(--warn-text)}
+.size-pill-sub{font-size:12px;color:var(--text-sub)}.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:12px}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}.card-title{font-size:14px;font-weight:700;margin:0}
+.card-meta{font-size:12.5px;color:var(--text-sub);font-weight:600}.card-meta strong{color:var(--text)}.section-divider{height:1px;background:var(--border);margin:12px 0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--text-sub);margin-bottom:5px}.input-group{display:flex;gap:5px}
+input,input[type="number"],input.money-input,input.text-input{width:100%;height:44px;padding:0 8px;border:1.5px solid var(--border);border-radius:10px;font-size:18px!important;font-weight:700;color:var(--text);background:var(--surface);text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+input.money-input{text-align:right;padding-right:8px}input.text-input{text-align:left;font-size:17px!important;font-weight:600}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input:focus{outline:none;border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(194,94,24,.12)}
+.btn-quick{height:44px;padding:0 9px;border:1.5px solid var(--accent-border);background:var(--accent-soft);color:var(--accent);border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.metric-strip{margin-top:10px;background:var(--surface-sub);border:1px solid var(--border);border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-sub)}.metric-strip strong{color:var(--text);font-size:15px}
+.callout{margin-top:10px;border-radius:12px;padding:12px 13px;border:1.5px solid var(--border);background:var(--surface-sub)}.callout.ok{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text)}.callout.warn{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text)}.callout.info{background:var(--info-bg);border-color:var(--info-border);color:var(--info-text)}
+.callout-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px;gap:8px}.callout-title{font-size:15px;font-weight:800;letter-spacing:-.2px}.callout-compare{font-size:12.5px;font-weight:700;opacity:.9}.callout-body{font-size:12.5px;line-height:1.45}
+.callout-book{margin-top:9px;padding-top:9px;border-top:1px dashed currentColor;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}.callout-book strong{font-size:17px;font-weight:800}
+.cash-sticky{position:sticky;top:93px;z-index:20;background:var(--text);color:#fff;border-radius:12px;padding:10px 13px;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.cash-sticky-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.cash-sticky-label{font-size:11px;color:#A8A29E;display:block}.cash-sticky-val{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.cash-sticky-right{display:flex;align-items:center;gap:6px}.btn-change-modal{border:1px solid rgba(255,255,255,.28);background:var(--accent);color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.btn-change-modal:active{transform:scale(.96)}
+.cash-sticky-sub{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#D6D3D1;gap:6px}
+.cash-diff-pill{padding:3px 9px;border-radius:999px;font-weight:700;font-size:12px;white-space:nowrap}.cash-diff-pill.ok{background:#166534;color:#DCFCE7}.cash-diff-pill.warn{background:#991B1B;color:#FEE2E2}.cash-diff-pill.neutral{background:rgba(255,255,255,.16);color:#fff}
+.step-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--bg);padding:6px 8px;border-radius:10px;margin-bottom:10px}.step-bar-lbl{font-size:11.5px;font-weight:600;color:var(--text-sub);white-space:nowrap}
+.step-pills{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;flex:1}.step-pill-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);height:30px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;padding:0}.step-pill-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bill-table{display:flex;flex-direction:column}.bill-row{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--border)}.bill-row:last-child{border-bottom:none;padding-bottom:0}.bill-row:first-child{padding-top:2px}
+.bill-denom{width:44px;font-size:14px;font-weight:800;color:var(--text);flex-shrink:0}.bill-ctrl{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.btn-pm{width:44px;height:36px;border:1px solid var(--border);background:var(--surface-sub);color:var(--text);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}.btn-pm.plus{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}.btn-pm:active{transform:scale(.96)}
+.bill-qty{width:52px!important;height:36px!important;padding:0 4px!important;border-radius:8px!important}.bill-sub{flex:1;text-align:right;font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bill-sub.zero{color:#A8A29E;font-weight:500}
+.extra-cash-row{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.extra-lbl{font-size:12.5px;font-weight:700;color:var(--text-sub)}.extra-btns{display:flex;gap:4px;align-items:center}
+.btn-k{height:32px;padding:0 8px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--border);background:var(--surface-sub);color:var(--text)}.btn-k.pos{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}.btn-k.neg{background:#FFF8F8;border-color:#FECACA;color:var(--warn-text)}
+.extra-val{font-size:13px;font-weight:800;min-width:66px;text-align:right;cursor:pointer}
+.change-log-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}.change-log-item{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:7px 10px;border-radius:8px;background:var(--surface-sub);border:1px solid var(--border)}
+.suggest-group{margin-top:10px}.suggest-label{font-size:11.5px;font-weight:700;color:var(--text-sub);text-transform:uppercase;letter-spacing:.3px;margin:10px 0 6px}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:6px}.suggest-chip{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;color:var(--text)}.suggest-chip.exact{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text)}
+.top-item{border:1px solid var(--border);border-radius:12px;padding:11px;background:var(--surface-sub);margin-bottom:10px;transition:opacity .15s}.top-item.inactive{opacity:.55}.top-item:last-child{margin-bottom:0}
+.top-item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}.top-left{display:flex;align-items:center;gap:8px}.top-toggle{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}
+.top-code{font-size:15px;font-weight:800;color:var(--text)}.top-rule-badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--bg);color:var(--text-sub);border:1px solid var(--border)}
+.top-calc-preview{font-size:12.5px;font-weight:700;color:var(--accent);text-align:right}.top-calc-preview.empty{color:var(--text-sub);font-weight:500}
+.top-inputs{display:grid;grid-template-columns:1fr 1.25fr auto auto;gap:6px;align-items:center}.top-input-sm{height:38px!important;padding:0 6px!important}
+.btn-now{height:38px;padding:0 9px;border-radius:9px;border:1px solid var(--accent-border);background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn-clear-row{width:34px;height:38px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text-sub);font-size:13px;font-weight:700;cursor:pointer}
+.preview-box{background:var(--text);color:#fff;border-radius:12px;padding:13px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;min-height:76px}
+.preview-empty{color:#A8A29E;font-family:inherit;font-size:13px}.btn-full-copy{width:100%;height:44px;margin-top:10px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.kpi-box{background:var(--surface-sub);border:1px solid var(--border);border-radius:12px;padding:11px 6px;text-align:center}.kpi-box.primary{background:var(--accent-soft);border-color:var(--accent-border)}
+.kpi-lbl{font-size:11.5px;font-weight:600;color:var(--text-sub)}.kpi-val{font-size:20px;font-weight:800;margin-top:2px;color:var(--text)}.kpi-box.primary .kpi-val{color:var(--accent)}
+.report-list{display:flex;flex-direction:column;gap:8px}.report-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-sub);font-size:13px;gap:10px}
+.report-row.ok{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text)}.report-row.warn{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text)}.report-row strong{font-weight:700;text-align:right}
+.book-summary{width:100%;border-collapse:collapse;font-size:13px}.book-summary th{text-align:left;font-size:11.5px;font-weight:600;color:var(--text-sub);padding:0 4px 8px;border-bottom:1px solid var(--border)}
+.book-summary th:not(:first-child),.book-summary td:not(:first-child){text-align:right}.book-summary td{padding:9px 4px;border-bottom:1px solid var(--border);font-weight:600}.book-summary tr:last-child td{border-bottom:none}
+.modal-backdrop{position:fixed;inset:0;background:rgba(28,25,23,.52);z-index:60;display:none;align-items:flex-end;justify-content:center}.modal-backdrop.open{display:flex}
+.modal-sheet{width:100%;max-width:580px;background:var(--surface);border-radius:18px 18px 0 0;padding:16px 14px 20px;max-height:90vh;overflow-y:auto;box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}.modal-head h3{margin:0;font-size:16px;font-weight:800}
+.btn-close{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--surface-sub);font-size:15px;font-weight:700;cursor:pointer}
+.quick-bills{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}.btn-bill-pick{height:36px;border-radius:8px;border:1px solid var(--border);background:var(--surface-sub);font-size:13px;font-weight:700;cursor:pointer}.btn-bill-pick.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.change-box{margin-top:12px;padding:12px;border-radius:12px;background:var(--accent-soft);border:1.5px solid var(--accent-border)}.change-amount-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.change-amount-row span{font-size:13px;font-weight:700;color:var(--accent)}.change-amount-row strong{font-size:24px;font-weight:800;color:var(--text)}.change-bills-suggest{font-size:13px;color:var(--text);line-height:1.5}
+.check-row{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:13px;color:var(--text);cursor:pointer}.check-row input{width:18px!important;height:18px!important;margin-top:2px;flex-shrink:0}
+.numpad-sheet{width:100%;max-width:580px;background:#F2F1EE;border-radius:18px 18px 0 0;padding:12px 12px 18px;box-shadow:0 -6px 24px rgba(0,0,0,.22)}
+.numpad-display{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.numpad-lbl{font-size:12px;font-weight:600;color:var(--text-sub)}.numpad-val{font-size:22px;font-weight:800;color:var(--text)}.numpad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.np-btn{height:48px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:20px;font-weight:700;cursor:pointer}.np-btn:active{background:#E7E5E4}.np-btn.sub{font-size:15px;background:var(--surface-sub)}
+.np-btn.done{background:var(--accent);color:#fff;border-color:var(--accent);grid-column:span 3;font-size:15px;height:44px;margin-top:2px}
+.copyright-footer{max-width:580px;margin:4px auto 14px;padding:10px 14px 4px;text-align:center;font-size:12px;color:var(--text-sub)}.copyright-line{font-weight:600;color:var(--text);margin-bottom:4px}
+.copyright-actions{display:flex;justify-content:center;gap:12px;font-size:11.5px}.link-btn{border:none;background:none;padding:2px 4px;color:var(--accent);font-weight:600;font-size:11.5px;cursor:pointer;text-decoration:underline}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:10px 12px;z-index:30}.bottom-inner{max-width:580px;margin:0 auto;display:flex;gap:8px}
+.btn-primary{flex:1.2;height:44px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-secondary{flex:1;height:44px;border:1px solid var(--border);border-radius:10px;background:var(--text);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80;box-shadow:0 4px 12px rgba(0,0,0,.15)}.toast.show{opacity:1}
+</style>
 </head>
 <body>
-
-  <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
-
-  <header class="topbar">
-    <div class="topbar-row">
-      <div class="brand">
-        <button class="brand-logo-btn" type="button" title="Chạm để gắn ảnh làm logo" onclick="triggerLogoUpload()">
-          <img id="customLogoImg" alt="Logo Phát" />
-          <svg id="defaultLogoSvg" width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M6.5 4.5C6.5 3.4 7.8 2.8 8.7 3.5L10.3 4.8C11.4 4.5 12.6 4.5 13.7 4.8L15.3 3.5C16.2 2.8 17.5 3.4 17.5 4.5V6.6C18.4 7.6 19 8.9 19 10.4V15.2C19 17.8 16.9 20 14.2 20H9.8C7.1 20 5 17.8 5 15.2V10.4C5 8.9 5.6 7.6 6.5 6.6V4.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M10.2 15.8V9.8H12.7C13.9 9.8 14.7 10.5 14.7 11.6C14.7 12.7 13.9 13.4 12.7 13.4H10.2" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-
-        <div class="brand-text">
-          <div class="brand-title-row">
-            <h1>Chốt ca</h1>
-            <span class="owner-pill">Phát</span>
-          </div>
-          <span class="sub" id="todayLabel">Ngày --/-- · Bản quyền Phát</span>
-        </div>
-      </div>
-      <div class="top-actions">
-        <button class="btn-ghost" type="button" onclick="loadSample()">Điền mẫu</button>
-        <button class="btn-ghost" type="button" onclick="resetAll()">Làm mới</button>
-      </div>
-    </div>
-
-    <nav class="steps-nav">
-      <button class="step-tab active" type="button" onclick="switchStep(1)">1. Ly & Dập</button>
-      <button class="step-tab" type="button" onclick="switchStep(2)">2. Đếm tiền</button>
-      <button class="step-tab" type="button" onclick="switchStep(3)">3. Tổng kết</button>
-      <button class="step-tab" type="button" onclick="switchStep(4)">4. Giờ nấu</button>
-    </nav>
-  </header>
-
-  <main class="container">
-
-    <!-- TRANG 1: LY & MÁY DẬP -->
-    <section id="step-1" class="panel active">
-      <div class="size-switch">
-        <button class="size-pill active" id="pill-n" type="button" onclick="switchSize('n')">
-          <div class="size-pill-head">
-            <span class="size-name"><i class="dot dot-n"></i> Vừa 700cc (N)</span>
-            <span class="mini-badge num" id="badge-n">--</span>
-          </div>
-          <div class="size-pill-sub num" id="sub-n">Sổ: 0 | App: 0</div>
-        </button>
-
-        <button class="size-pill" id="pill-l" type="button" onclick="switchSize('l')">
-          <div class="size-pill-head">
-            <span class="size-name"><i class="dot dot-l"></i> Lớn 1000cc (L)</span>
-            <span class="mini-badge num" id="badge-l">--</span>
-          </div>
-          <div class="size-pill-sub num" id="sub-l">Sổ: 0 | App: 0</div>
-        </button>
-      </div>
-
-      <!-- Nhập Ly Vừa -->
-      <div class="card" id="box-n">
-        <div class="card-header">
-          <h2 class="card-title">Ly Vừa 700cc (N)</h2>
-          <span class="card-meta num">Tổng có: <strong id="nTotalHave">0</strong> ly</span>
-        </div>
-
-        <div class="grid-2">
-          <div class="field">
-            <label>Tồn đầu ngày</label>
-            <input type="number" id="nStart" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-          </div>
-          <div class="field">
-            <label>Khui thêm</label>
-            <div class="input-group">
-              <input type="number" id="nAdd" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-              <button class="btn-quick" type="button" onclick="addPack('nAdd', 500)">+500</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-divider"></div>
-
-        <div class="card-header" style="margin-bottom: 8px;">
-          <span class="card-title" style="font-size: 13px;">Đếm tồn thực tế cuối ngày</span>
-          <span class="card-meta num">Tồn đếm: <strong id="nCountedEnd">0</strong> ly</span>
-        </div>
-
-        <div class="grid-3">
-          <div class="field">
-            <label>Số cây ly</label>
-            <input type="number" id="nPacks" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-          </div>
-          <div class="field">
-            <label>Ly / 1 cây</label>
-            <input type="number" id="nPerPack" inputmode="numeric" value="25" onfocus="this.select()" oninput="calc()" />
-          </div>
-          <div class="field">
-            <label>Lẻ trên bàn</label>
-            <input type="number" id="nLoose" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-          </div>
-        </div>
-
-        <div class="metric-strip num">
-          <span>Thực tế đã dùng (<span id="nCalcText">0 - 0</span>)</span>
-          <strong><span id="nRealUsed">0</span> ly</strong>
-        </div>
-
-        <div class="section-divider"></div>
-
-        <div class="field">
-          <label>Số ly Vừa 700cc trên App (POS)</label>
-          <input type="number" id="posN" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-        </div>
-
-        <div id="nResultBox" class="callout">
-          <div class="callout-head">
-            <span class="callout-title">Chưa đủ dữ liệu</span>
-            <span class="callout-compare num">--</span>
-          </div>
-          <div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để đối chiếu.</div>
-        </div>
-      </div>
-
-      <!-- Nhập Ly Lớn -->
-      <div class="card" id="box-l" style="display:none;">
-        <div class="card-header">
-          <h2 class="card-title">Ly Lớn 1000cc (L)</h2>
-          <span class="card-meta num">Tổng có: <strong id="lTotalHave">0</strong> ly</span>
-        </div>
-
-        <div class="grid-2">
-          <div class="field">
-            <label>Tồn đầu ngày</label>
-            <input type="number" id="lStart" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-          </div>
-          <div class="field">
-            <label>Khui thêm</label>
-            <div class="input-group">
-              <input type="number" id="lAdd" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-              <button class="btn-quick" type="button" onclick="addPack('lAdd', 500)">+500</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-divider"></div>
-
-        <div class="card-header" style="margin-bottom: 8px;">
-          <span class="card-title" style="font-size: 13px;">Đếm tồn thực tế cuối ngày</span>
-          <span class="card-meta num">Tồn đếm: <strong id="lCountedEnd">0</strong> ly</span>
-        </div>
-
-        <div class="grid-3">
-          <div class="field">
-            <label>Số cây ly</label>
-            <input type="number" id="lPacks" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-          </div>
-          <div class="field">
-            <label>Ly / 1 cây</label>
-            <input type="number" id="lPerPack" inputmode="numeric" value="25" onfocus="this.select()" oninput="calc()" />
-          </div>
-          <div class="field">
-            <label>Lẻ trên bàn</label>
-            <input type="number" id="lLoose" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-          </div>
-        </div>
-
-        <div class="metric-strip num">
-          <span>Thực tế đã dùng (<span id="lCalcText">0 - 0</span>)</span>
-          <strong><span id="lRealUsed">0</span> ly</strong>
-        </div>
-
-        <div class="section-divider"></div>
-
-        <div class="field">
-          <label>Số ly Lớn 1000cc trên App (POS)</label>
-          <input type="number" id="posL" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-        </div>
-
-        <div id="lResultBox" class="callout">
-          <div class="callout-head">
-            <span class="callout-title">Chưa đủ dữ liệu</span>
-            <span class="callout-compare num">--</span>
-          </div>
-          <div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để đối chiếu.</div>
-        </div>
-      </div>
-
-      <!-- Máy dập & Ngoại lệ -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Máy dập nắp & Bình khách</h2>
-          <span class="card-meta num">Ly thực tế: <strong id="step1Actual">0</strong> ly</span>
-        </div>
-
-        <div class="grid-2" style="margin-bottom: 10px;">
-          <div class="field">
-            <label>Máy dập (Counter)</label>
-            <input type="number" id="sealerCount" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-          </div>
-          <div class="field">
-            <label>Bình khách (K - không ly)</label>
-            <input type="number" id="kCount" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div class="field">
-            <label>Ly hư</label>
-            <input type="number" id="damagedCount" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-          </div>
-          <div class="field">
-            <label>Mua 5 tặng 1</label>
-            <input type="number" id="promoCount" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-          </div>
-          <div class="field">
-            <label>Đổi điểm</label>
-            <input type="number" id="redeemCount" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()" />
-          </div>
-        </div>
-
-        <div class="report-list num" style="margin-top: 12px;">
-          <div id="fastComparePos" class="report-row">
-            <span>Dập + K vs App</span>
-            <strong>--</strong>
-          </div>
-          <div id="fastCompareStock" class="report-row">
-            <span>Thực dùng kho vs Máy dập</span>
-            <strong>--</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRANG 2: ĐẾM TIỀN GỌN GÀNG & SO CK -->
-    <section id="step-2" class="panel">
-      <!-- Thanh tổng tiền ghim gọn -->
-      <div class="cash-sticky">
-        <div class="cash-sticky-top">
-          <span class="cash-sticky-val num" id="cashCountedTotal">0 đ</span>
-          <span class="cash-diff-pill neutral num" id="cashDiffBanner">Chưa so</span>
-        </div>
-        <div class="cash-sticky-sub num">
-          <span>Đã đếm: <strong id="cashBillTotalCount">0 tờ</strong></span>
-          <span>Cần có: <strong id="cashExpectedBanner">0 đ</strong></span>
-        </div>
-      </div>
-
-      <!-- Bảng đếm tiền 1 dòng cực gọn -->
-      <div class="card">
-        <div class="card-header" style="margin-bottom: 8px;">
-          <h2 class="card-title">Đếm tờ tiền mặt</h2>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-ghost" type="button" id="sortBtn" onclick="toggleBillSort()">500k → 1k</button>
-            <button class="btn-ghost" type="button" onclick="clearCashCounts()">Xóa tờ</button>
-          </div>
-        </div>
-
-        <div class="step-bar">
-          <span class="step-bar-lbl">Bước bấm nhanh:</span>
-          <div class="step-pills">
-            <button class="step-pill-btn active" id="stepPill_1" type="button" onclick="setBillStep(1)">±1</button>
-            <button class="step-pill-btn" id="stepPill_2" type="button" onclick="setBillStep(2)">±2</button>
-            <button class="step-pill-btn" id="stepPill_10" type="button" onclick="setBillStep(10)">±10</button>
-          </div>
-        </div>
-
-        <div class="bill-table" id="billList"></div>
-      </div>
-
-      <!-- So với tiền mặt hôm nay -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">So với tiền mặt hôm nay</h2>
-        </div>
-
-        <div class="field">
-          <label>Tiền mặt cần có hôm nay (trên App / Báo cáo)</label>
-          <div class="input-group">
-            <input type="text" class="money-input" id="expectedCashInput" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="onMoneyInput(this)" />
-            <button class="btn-quick" type="button" onclick="appendThousands('expectedCashInput')">000</button>
-          </div>
-        </div>
-
-        <div id="cashResultCallout" class="callout">
-          <div class="callout-head">
-            <span class="callout-title">Chưa có dữ liệu so sánh</span>
-            <span class="callout-compare num">--</span>
-          </div>
-          <div class="callout-body">Đếm tờ tiền ở trên rồi nhập số tiền mặt cần có để kiểm tra âm/dư.</div>
-        </div>
-      </div>
-
-      <!-- Kiểm tra lệch Chuyển khoản & Gợi ý đổi đơn -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">So lệch Chuyển khoản (gợi ý đổi đơn)</h2>
-        </div>
-
-        <div class="grid-2">
-          <div class="field">
-            <label>Trong TK ngân hàng</label>
-            <div class="input-group">
-              <input type="text" class="money-input" id="ckBank" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="onMoneyInput(this)" />
-              <button class="btn-quick" type="button" onclick="appendThousands('ckBank')">000</button>
-            </div>
-          </div>
-          <div class="field">
-            <label>CK trên App (POS)</label>
-            <div class="input-group">
-              <input type="text" class="money-input" id="ckApp" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="onMoneyInput(this)" />
-              <button class="btn-quick" type="button" onclick="appendThousands('ckApp')">000</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="ckMatchCashBanner" class="callout info" style="display:none;"></div>
-
-        <div id="ckResultBox" class="callout">
-          <div class="callout-head">
-            <span class="callout-title">Kiểm tra chuyển khoản</span>
-            <span class="callout-compare num">--</span>
-          </div>
-          <div class="callout-body">Nhập số tiền trong TK và số CK trên App. Nếu lệch, web sẽ gợi ý các đơn cần chuyển đổi.</div>
-        </div>
-
-        <div id="ckSuggestArea" style="display:none;">
-          <div class="section-divider"></div>
-          <div class="field">
-            <label>Lọc chính xác theo đơn Tiền mặt trên App (tùy chọn, VD: 31, 49, 25)</label>
-            <input type="text" class="text-input" id="ckOrderCandidates" placeholder="VD: 31, 49, 25, 55..." oninput="calc()" />
-          </div>
-          <div id="ckSuggestionsList" class="suggest-group"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRANG 3: TỔNG KẾT BÁO CÁO -->
-    <section id="step-3" class="panel">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Tổng kết ly cuối ngày</h2>
-        </div>
-
-        <div class="kpi-grid num">
-          <div class="kpi-box">
-            <div class="kpi-lbl">Tổng App</div>
-            <div class="kpi-val" id="sumPos">0</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-lbl">Dập + K</div>
-            <div class="kpi-val" id="sumDapK">0</div>
-          </div>
-          <div class="kpi-box primary">
-            <div class="kpi-lbl">Ly thực tế</div>
-            <div class="kpi-val" id="sumActual">0</div>
-          </div>
-        </div>
-
-        <div class="report-list num">
-          <div id="rowComparePos" class="report-row">
-            <span>Dập + Bình khách (K) vs App</span>
-            <strong>--</strong>
-          </div>
-          <div id="rowCompareStock" class="report-row">
-            <span>Thực dùng kho vs Máy dập</span>
-            <strong>--</strong>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Số liệu ghi sổ ly</h2>
-        </div>
-
-        <table class="book-summary num">
-          <thead>
-            <tr>
-              <th>Loại ly</th>
-              <th>Tổng đầu</th>
-              <th>Ghi sổ cuối</th>
-              <th>Đếm thực</th>
-              <th>Trạng thái</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Vừa (N)</td>
-              <td id="tblNTotal">0</td>
-              <td id="tblNBook">0</td>
-              <td id="tblNRealEnd">0</td>
-              <td id="tblNStatus">--</td>
-            </tr>
-            <tr>
-              <td>Lớn (L)</td>
-              <td id="tblLTotal">0</td>
-              <td id="tblLBook">0</td>
-              <td id="tblLRealEnd">0</td>
-              <td id="tblLStatus">--</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Tổng kết tiền mặt & CK</h2>
-        </div>
-        <div class="report-list num">
-          <div class="report-row">
-            <span>Tiền mặt đếm được</span>
-            <strong id="sumCountedCash">0 đ</strong>
-          </div>
-          <div class="report-row">
-            <span>Tiền mặt cần có</span>
-            <strong id="sumExpectedCash">0 đ</strong>
-          </div>
-          <div id="sumCashDiffRow" class="report-row">
-            <span>Chênh lệch tiền mặt</span>
-            <strong>--</strong>
-          </div>
-          <div id="sumCkDiffRow" class="report-row">
-            <span>Chuyển khoản (TK vs App)</span>
-            <strong>--</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRANG 4: TÍNH NĂNG PHỤ - GIỜ NẤU TOPPING (ĐỘC LẬP) -->
-    <section id="step-4" class="panel">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Tính giờ nấu & hết hạn topping</h2>
-            <span style="font-size:11.5px; color:var(--text-sub);">Mục riêng (không dính báo cáo cuối ca)</span>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-ghost" type="button" onclick="loadToppingSample()">Mẫu ảnh</button>
-            <button class="btn-ghost" type="button" onclick="clearToppingTimes()">Xóa giờ</button>
-          </div>
-        </div>
-
-        <div id="toppingList"></div>
-
-        <div style="margin-top:10px; display:flex; gap:8px;">
-          <input type="text" class="text-input" id="newToppingCode" placeholder="Thêm tên món khác (VD: TC, BN...)" style="height:38px; font-size:13px;" />
-          <button class="btn-quick" type="button" style="height:38px;" onclick="addCustomTopping()">+ Thêm</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Mẫu tin nhắn báo giờ</h2>
-          <span class="card-meta">Chỉ lấy món có giờ ra</span>
-        </div>
-
-        <div id="toppingPreview" class="preview-box">
-          <span class="preview-empty">Nhập giờ ra (VD: 930, 8h35, 9h...) ở trên để tự tạo mẫu copy.</span>
-        </div>
-
-        <button class="btn-full-copy" type="button" onclick="copyToppingText()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy giờ nấu gửi Zalo
-        </button>
-      </div>
-    </section>
-
-  </main>
-
-  <div class="copyright-footer">
-    <div class="copyright-line">&copy; 2026 Phát &middot; Bản quyền thuộc về Phát</div>
-    <div class="copyright-actions">
-      <button class="link-btn" type="button" onclick="triggerLogoUpload()">Chọn ảnh làm logo</button>
-      <button class="link-btn" id="resetLogoBtn" type="button" style="display:none;" onclick="resetCustomLogo()">Dùng logo mặc định</button>
-    </div>
-  </div>
-
-  <footer class="bottom-bar" id="reportBottomBar">
-    <div class="bottom-inner">
-      <button class="btn-primary" type="button" onclick="copyReport()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-        Copy báo cáo
-      </button>
-      <button class="btn-secondary" type="button" onclick="rolloverNextDay()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        Chốt sang mai
-      </button>
-    </div>
-  </footer>
-
-  <div id="toast" class="toast">Đã lưu</div>
-
-  <script>
-    const CUP_FIELDS = [
-      'nStart', 'nAdd', 'nPacks', 'nPerPack', 'nLoose', 'posN',
-      'lStart', 'lAdd', 'lPacks', 'lPerPack', 'lLoose', 'posL',
-      'sealerCount', 'kCount', 'damagedCount', 'promoCount', 'redeemCount'
-    ];
-
-    const MONEY_FIELDS = ['expectedCashInput', 'ckBank', 'ckApp'];
-    const DENOMS_DESC = [500000, 200000, 100000, 50000, 20000, 10000, 5000, 2000, 1000];
-    const LOGO_STORAGE_KEY = 'phat_custom_logo_v1';
-
-    let billSortDesc = true;
-    let billStep = 1; // 1 | 2 | 10
-    let billCounts = {};
-    DENOMS_DESC.forEach(d => billCounts[d] = 0);
-
-    let stateBookN = 0;
-    let stateBookL = 0;
-
-    const DEFAULT_TOPPINGS = [
-      { id: 'tcdd', code: 'TCDD', offsetMin: 60, weight: '1000', timeOut: '', enabled: true, custom: false },
-      { id: 'ns',   code: 'NS',   offsetMin: 30, weight: '300',  timeOut: '', enabled: true, custom: false },
-      { id: 'km',   code: 'KM',   offsetMin: 15, weight: '500',  timeOut: '', enabled: true, custom: false },
-      { id: 'bv',   code: 'BV',   offsetMin: 15, weight: '300',  timeOut: '', enabled: true, custom: false },
-      { id: 'cn',   code: 'CN',   offsetMin: 15, weight: '300',  timeOut: '', enabled: true, custom: false }
-    ];
-    let toppings = JSON.parse(JSON.stringify(DEFAULT_TOPPINGS));
-
-    /* Logo cá nhân của Phát */
-    function triggerLogoUpload() { document.getElementById('logoFileInput').click(); }
-
-    function applyLogoView(dataUrl) {
-      const img = document.getElementById('customLogoImg');
-      const svg = document.getElementById('defaultLogoSvg');
-      const resetBtn = document.getElementById('resetLogoBtn');
-
-      if (dataUrl) {
-        img.src = dataUrl;
-        img.style.display = 'block';
-        svg.style.display = 'none';
-        resetBtn.style.display = 'inline-block';
-      } else {
-        img.src = '';
-        img.style.display = 'none';
-        svg.style.display = 'block';
-        resetBtn.style.display = 'none';
-      }
-    }
-
-    function handleLogoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const image = new Image();
-        image.onload = function() {
-          const size = 160;
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-
-          const minSide = Math.min(image.width, image.height);
-          const sx = (image.width - minSide) / 2;
-          const sy = Math.max(0, (image.height - minSide) * 0.25);
-
-          ctx.drawImage(image, sx, sy, minSide, minSide, 0, 0, size, size);
-          const compressed = canvas.toDataURL('image/jpeg', 0.86);
-          localStorage.setItem(LOGO_STORAGE_KEY, compressed);
-          applyLogoView(compressed);
-          showToast('Đã gắn ảnh làm logo của Phát');
-        };
-        image.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    function resetCustomLogo() {
-      localStorage.removeItem(LOGO_STORAGE_KEY);
-      applyLogoView(null);
-      showToast('Đã quay lại logo mặc định');
-    }
-
-    function loadLogo() {
-      const saved = localStorage.getItem(LOGO_STORAGE_KEY);
-      if (saved) {
-        applyLogoView(saved);
-        return;
-      }
-      const img = document.getElementById('customLogoImg');
-      img.onerror = () => applyLogoView(null);
-      img.onload = () => {
-        img.style.display = 'block';
-        document.getElementById('defaultLogoSvg').style.display = 'none';
-      };
-      img.src = 'logo.jpg';
-    }
-
-    /* Helpers */
-    function val(id) { return parseInt(document.getElementById(id).value, 10) || 0; }
-    function setVal(id, v) { document.getElementById(id).value = (v === '' || v === null || v === undefined) ? '' : v; }
-
-    function moneyVal(id) {
-      const raw = (document.getElementById(id).value || '').replace(/\D/g, '');
-      return parseInt(raw, 10) || 0;
-    }
-    function setMoneyVal(id, num) { document.getElementById(id).value = num > 0 ? formatNum(num) : ''; }
-    function formatNum(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
-
-    function onMoneyInput(el) {
-      const digits = el.value.replace(/\D/g, '');
-      el.value = digits ? formatNum(parseInt(digits, 10)) : '';
-      calc();
-    }
-
-    function appendThousands(id) {
-      const cur = moneyVal(id);
-      if (cur > 0) {
-        setMoneyVal(id, cur * 1000);
-        calc();
-      }
-    }
-
-    function addPack(id, amount) {
-      setVal(id, val(id) + amount);
-      calc();
-    }
-
-    function switchStep(step) {
-      document.querySelectorAll('.step-tab').forEach((el, idx) => {
-        el.classList.toggle('active', idx + 1 === step);
-      });
-      document.querySelectorAll('.panel').forEach((el, idx) => {
-        el.classList.toggle('active', idx + 1 === step);
-      });
-      document.getElementById('reportBottomBar').style.display = (step === 4) ? 'none' : 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function switchSize(size) {
-      document.getElementById('pill-n').classList.toggle('active', size === 'n');
-      document.getElementById('pill-l').classList.toggle('active', size === 'l');
-      document.getElementById('box-n').style.display = size === 'n' ? 'block' : 'none';
-      document.getElementById('box-l').style.display = size === 'l' ? 'block' : 'none';
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2000);
-    }
-
-    function formatSign(n) { return n > 0 ? `+${n}` : `${n}`; }
-
-    /* =========================================
-       PHẦN 4: GIỜ NẤU TOPPING
-       ========================================= */
-    function parseTimeStr(str) {
-      if (!str) return null;
-      const clean = str.trim().toLowerCase().replace(/\s+/g, '');
-      if (!clean) return null;
-
-      let h = 0, m = 0;
-      const sepMatch = clean.match(/^(\d{1,2})[h:.](\d{0,2})$/);
-      if (sepMatch) {
-        h = parseInt(sepMatch[1], 10);
-        m = sepMatch[2] ? parseInt(sepMatch[2], 10) : 0;
-      } else if (/^\d{1,4}$/.test(clean)) {
-        if (clean.length <= 2) { h = parseInt(clean, 10); m = 0; }
-        else if (clean.length === 3) { h = parseInt(clean.slice(0, 1), 10); m = parseInt(clean.slice(1), 10); }
-        else { h = parseInt(clean.slice(0, 2), 10); m = parseInt(clean.slice(2), 10); }
-      } else {
-        return null;
-      }
-      if (h < 0 || h > 23 || m < 0 || m > 59) return null;
-      return h * 60 + m;
-    }
-
-    function formatTimeH(totalMinutes) {
-      const wrapped = ((totalMinutes % 1440) + 1440) % 1440;
-      const h = Math.floor(wrapped / 60);
-      const m = wrapped % 60;
-      return m === 0 ? `${h}h` : `${h}h${String(m).padStart(2, '0')}`;
-    }
-
-    function formatWeightStr(raw) {
-      const s = (raw || '').trim().toLowerCase();
-      if (!s) return '';
-      if (/^\d+$/.test(s)) {
-        const n = parseInt(s, 10);
-        if (n <= 0) return '';
-        if (n >= 1000) {
-          const kg = n / 1000;
-          return (Number.isInteger(kg) ? kg : parseFloat(kg.toFixed(2))) + 'kg';
-        }
-        return n + 'g';
-      }
-      return s;
-    }
-
-    function buildToppingLine(item) {
-      if (!item.enabled) return null;
-      const outMin = parseTimeStr(item.timeOut);
-      if (outMin === null) return null;
-
-      const cookMin = outMin - item.offsetMin;
-      const expMin = outMin + 300;
-      const w = formatWeightStr(item.weight);
-      const wPart = w ? `(${w})` : '';
-      return `${item.code} ${formatTimeH(cookMin)}${wPart}: ${formatTimeH(outMin)}-${formatTimeH(expMin)}`;
-    }
-
-    function renderToppingList() {
-      const list = document.getElementById('toppingList');
-      list.innerHTML = toppings.map((t, idx) => {
-        const ruleTxt = t.offsetMin === 60 ? '-1h nấu' : `-${t.offsetMin}p nấu`;
-        const line = buildToppingLine(t);
-        return `
-          <div class="top-item ${t.enabled ? '' : 'inactive'}" id="topRow_${idx}">
-            <div class="top-item-head">
-              <div class="top-left">
-                <input type="checkbox" class="top-toggle" ${t.enabled ? 'checked' : ''} onchange="toggleTopping(${idx}, this.checked)" />
-                <span class="top-code">${t.code}</span>
-                <span class="top-rule-badge">${ruleTxt} | +5h</span>
-              </div>
-              <div class="top-calc-preview num ${line ? '' : 'empty'}" id="topPrev_${idx}">
-                ${line || 'Chưa nhập giờ ra'}
-              </div>
-            </div>
-            <div class="top-inputs">
-              <input type="text" class="text-input top-input-sm" inputmode="text"
-                value="${t.weight}" placeholder="gr (VD: 300)"
-                onfocus="this.select()" oninput="updateToppingField(${idx}, 'weight', this.value)" />
-              <input type="text" class="text-input top-input-sm" inputmode="text"
-                id="topTimeInput_${idx}"
-                value="${t.timeOut}" placeholder="Giờ ra (VD: 9h30)"
-                onfocus="this.select()" oninput="updateToppingField(${idx}, 'timeOut', this.value)" />
-              <button class="btn-now" type="button" onclick="setToppingNow(${idx})">Bây giờ</button>
-              <button class="btn-clear-row" type="button" title="Xóa giờ" onclick="clearToppingRow(${idx})">✕</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      updateToppingPreview();
-    }
-
-    function toggleTopping(idx, checked) {
-      toppings[idx].enabled = checked;
-      document.getElementById(`topRow_${idx}`).classList.toggle('inactive', !checked);
-      refreshToppingRowPreview(idx);
-      updateToppingPreview();
-      saveToppings();
-    }
-
-    function updateToppingField(idx, field, value) {
-      toppings[idx][field] = value;
-      if (field === 'timeOut' && value.trim() !== '' && !toppings[idx].enabled) {
-        toppings[idx].enabled = true;
-        const row = document.getElementById(`topRow_${idx}`);
-        row.classList.remove('inactive');
-        row.querySelector('.top-toggle').checked = true;
-      }
-      refreshToppingRowPreview(idx);
-      updateToppingPreview();
-      saveToppings();
-    }
-
-    function setToppingNow(idx) {
-      const d = new Date();
-      const str = formatTimeH(d.getHours() * 60 + d.getMinutes());
-      toppings[idx].timeOut = str;
-      toppings[idx].enabled = true;
-      document.getElementById(`topTimeInput_${idx}`).value = str;
-      const row = document.getElementById(`topRow_${idx}`);
-      row.classList.remove('inactive');
-      row.querySelector('.top-toggle').checked = true;
-      refreshToppingRowPreview(idx);
-      updateToppingPreview();
-      saveToppings();
-    }
-
-    function clearToppingRow(idx) {
-      if (toppings[idx].custom && !toppings[idx].timeOut) {
-        toppings.splice(idx, 1);
-        renderToppingList();
-        saveToppings();
-        return;
-      }
-      toppings[idx].timeOut = '';
-      document.getElementById(`topTimeInput_${idx}`).value = '';
-      refreshToppingRowPreview(idx);
-      updateToppingPreview();
-      saveToppings();
-    }
-
-    function refreshToppingRowPreview(idx) {
-      const prev = document.getElementById(`topPrev_${idx}`);
-      const line = buildToppingLine(toppings[idx]);
-      prev.textContent = line || 'Chưa nhập giờ ra';
-      prev.classList.toggle('empty', !line);
-    }
-
-    function updateToppingPreview() {
-      const lines = toppings.map(buildToppingLine).filter(Boolean);
-      const box = document.getElementById('toppingPreview');
-      if (lines.length === 0) {
-        box.innerHTML = `<span class="preview-empty">Nhập giờ ra (VD: 930, 8h35, 9h...) ở trên để tự tạo mẫu copy.</span>`;
-      } else {
-        box.textContent = lines.join('\n');
-      }
-    }
-
-    function addCustomTopping() {
-      const input = document.getElementById('newToppingCode');
-      const code = input.value.trim().toUpperCase();
-      if (!code) return;
-      toppings.push({
-        id: 'custom_' + Date.now(), code, offsetMin: 15,
-        weight: '300', timeOut: '', enabled: true, custom: true
-      });
-      input.value = '';
-      renderToppingList();
-      saveToppings();
-      showToast(`Đã thêm ${code}`);
-    }
-
-    function clearToppingTimes() {
-      toppings.forEach(t => t.timeOut = '');
-      renderToppingList();
-      saveToppings();
-      showToast('Đã xóa sạch giờ nấu');
-    }
-
-    function loadToppingSample() {
-      toppings = JSON.parse(JSON.stringify(DEFAULT_TOPPINGS));
-      toppings[0].timeOut = '9h30';  toppings[0].weight = '1000';
-      toppings[1].timeOut = '8h35';  toppings[1].weight = '300';
-      toppings[2].timeOut = '8h55';  toppings[2].weight = '500';
-      toppings[3].timeOut = '9h35';  toppings[3].weight = '300';
-      toppings[4].timeOut = '';      toppings[4].enabled = false;
-      renderToppingList();
-      saveToppings();
-      showToast('Đã nạp mẫu theo ảnh');
-    }
-
-    function copyToppingText() {
-      const lines = toppings.map(buildToppingLine).filter(Boolean);
-      if (lines.length === 0) {
-        showToast('Chưa có món nào có giờ ra để copy');
-        return;
-      }
-      const text = lines.join('\n');
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('Đã copy giờ nấu topping');
-      }).catch(() => {
-        alert(text);
-      });
-    }
-
-    function saveToppings() { localStorage.setItem('phat_toppings_v1', JSON.stringify(toppings)); }
-    function loadToppings() {
-      const raw = localStorage.getItem('phat_toppings_v1');
-      if (!raw) return;
-      try {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) toppings = parsed;
-      } catch (e) {}
-    }
-
-    /* =========================================
-       PHẦN 2: ĐẾM TIỀN GỌN GÀNG (1 DÒNG / MỆNH GIÁ)
-       ========================================= */
-    function setBillStep(step) {
-      billStep = step;
-      [1, 2, 10].forEach(s => {
-        document.getElementById('stepPill_' + s).classList.toggle('active', s === step);
-      });
-      renderBillRows();
-      saveState();
-    }
-
-    function renderBillRows() {
-      const list = document.getElementById('billList');
-      const order = billSortDesc ? DENOMS_DESC : [...DENOMS_DESC].reverse();
-      document.getElementById('sortBtn').textContent = billSortDesc ? '500k → 1k' : '1k → 500k';
-
-      list.innerHTML = order.map(d => {
-        const label = (d / 1000) + 'k';
-        const qty = billCounts[d] || 0;
-        const sub = qty * d;
-        return `
-          <div class="bill-row">
-            <div class="bill-denom num">${label}</div>
-            <div class="bill-ctrl">
-              <button class="btn-pm num" type="button" onclick="stepBill(${d}, -${billStep})">-${billStep}</button>
-              <input type="number" class="bill-qty" id="bill_${d}" inputmode="numeric"
-                value="${qty > 0 ? qty : ''}" placeholder="0"
-                onfocus="this.select()" oninput="inputBill(${d}, this.value)" />
-              <button class="btn-pm plus num" type="button" onclick="stepBill(${d}, ${billStep})">+${billStep}</button>
-            </div>
-            <div class="bill-sub num ${sub === 0 ? 'zero' : ''}" id="billSub_${d}">
-              ${sub > 0 ? formatNum(sub) : '0'}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function toggleBillSort() {
-      billSortDesc = !billSortDesc;
-      renderBillRows();
-      saveState();
-    }
-
-    function stepBill(denom, delta) {
-      const next = Math.max(0, (billCounts[denom] || 0) + delta);
-      billCounts[denom] = next;
-      const input = document.getElementById('bill_' + denom);
-      if (input) input.value = next > 0 ? next : '';
-      updateBillRowSub(denom);
-      calc();
-    }
-
-    function inputBill(denom, raw) {
-      const n = Math.max(0, parseInt(raw, 10) || 0);
-      billCounts[denom] = n;
-      updateBillRowSub(denom);
-      calc();
-    }
-
-    function updateBillRowSub(denom) {
-      const subEl = document.getElementById('billSub_' + denom);
-      if (!subEl) return;
-      const sub = (billCounts[denom] || 0) * denom;
-      subEl.textContent = sub > 0 ? formatNum(sub) : '0';
-      subEl.classList.toggle('zero', sub === 0);
-    }
-
-    function clearCashCounts() {
-      if (!confirm('Xóa toàn bộ số tờ tiền đã đếm?')) return;
-      DENOMS_DESC.forEach(d => billCounts[d] = 0);
-      renderBillRows();
-      calc();
-      showToast('Đã xóa số tờ tiền');
-    }
-
-    function formatK(vnd) {
-      if (vnd % 1000 === 0) return (vnd / 1000) + 'k';
-      return formatNum(vnd) + 'đ';
-    }
-
-    function findMatchingSubsets(nums, target) {
-      const sorted = [...nums].sort((a, b) => a - b);
-      const results = [];
-      const seen = new Set();
-
-      function dfs(start, sum, path) {
-        if (sum === target && path.length > 0) {
-          const key = path.join('+');
-          if (!seen.has(key)) { seen.add(key); results.push([...path]); }
-          return;
-        }
-        if (sum > target || path.length >= 4 || results.length >= 20) return;
-        for (let i = start; i < sorted.length; i++) {
-          if (sum + sorted[i] > target) break;
-          path.push(sorted[i]);
-          dfs(i + 1, sum + sorted[i], path);
-          path.pop();
-        }
-      }
-
-      dfs(0, 0, []);
-      return results.sort((a, b) => a.length - b.length).slice(0, 8);
-    }
-
-    function renderCkSuggestions(absDiff) {
-      const container = document.getElementById('ckSuggestionsList');
-      const rawCandidates = (document.getElementById('ckOrderCandidates').value || '').trim();
-      let html = '';
-
-      if (rawCandidates) {
-        const nums = rawCandidates
-          .split(/[^0-9]+/).filter(Boolean)
-          .map(s => parseInt(s, 10)).filter(n => n > 0)
-          .map(n => n < 1000 ? n * 1000 : n).slice(0, 25);
-
-        const matches = findMatchingSubsets(nums, absDiff);
-        html += `<div class="suggest-label">Khớp chính xác từ các đơn bạn vừa nhập</div>`;
-        if (matches.length > 0) {
-          html += `<div class="chip-wrap">` +
-            matches.map(m => `<span class="suggest-chip exact num">${m.map(formatK).join(' + ')}</span>`).join('') + `</div>`;
-        } else {
-          html += `<div style="font-size:12.5px; color:var(--warn-text);">Chưa tìm thấy tổ hợp nào cộng lại đúng ${formatK(absDiff)} trong danh sách vừa nhập.</div>`;
-        }
-      }
-
-      if (absDiff % 1000 === 0) {
-        const k = absDiff / 1000;
-
-        if (k >= 10 && k <= 500) {
-          html += `<div class="suggest-label">Gợi ý 1 đơn</div>
-            <div class="chip-wrap"><span class="suggest-chip num">1 đơn ${k}k</span></div>`;
-        }
-
-        const twoEven = [];
-        if (k >= 30 && k % 2 === 0) twoEven.push(`2 đơn ${k / 2}k`);
-        const roundPairs = [];
-        for (let a = 15; a <= Math.floor(k / 2); a += 5) {
-          const b = k - a;
-          if (b >= 15 && a !== b) roundPairs.push([a, b, (a % 10 === 0 && b % 10 === 0) ? 0 : 1]);
-        }
-        roundPairs.sort((x, y) => x[2] - y[2]);
-        const allTwoRound = [...twoEven, ...roundPairs.slice(0, 6).map(p => `${p[0]}k + ${p[1]}k`)];
-
-        if (allTwoRound.length > 0) {
-          html += `<div class="suggest-label">Gợi ý 2 đơn chẵn</div><div class="chip-wrap">` +
-            allTwoRound.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') + `</div>`;
-        }
-
-        if (k >= 32) {
-          const oddPairs = [];
-          const mid = Math.floor(k / 2);
-          const offsets = [1, 2, 3, 4, 6, 7, 8, 9, 11, 12];
-          for (const off of offsets) {
-            const a = mid - off;
-            const b = k - a;
-            if (a >= 16 && b >= 16 && a % 5 !== 0 && b % 5 !== 0) {
-              oddPairs.push(`${a}k + ${b}k`);
-              if (oddPairs.length >= 5) break;
-            }
-          }
-          if (oddPairs.length > 0) {
-            html += `<div class="suggest-label">Gợi ý 2 đơn có số lẻ (thêm topping)</div><div class="chip-wrap">` +
-              oddPairs.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') + `</div>`;
-          }
-        }
-
-        if (k >= 48) {
-          const threeList = [];
-          if (k % 3 === 0 && k / 3 >= 16) threeList.push(`3 đơn ${k / 3}k`);
-          const base = Math.floor(k / 3 / 5) * 5;
-          for (let a = Math.max(15, base - 5); a <= base + 5; a += 5) {
-            for (let b = a; b <= base + 10; b += 5) {
-              const c = k - a - b;
-              if (c >= b && c >= 15 && threeList.length < 4) {
-                const str = (a === b && b === c) ? `3 đơn ${a}k` : `${a}k + ${b}k + ${c}k`;
-                if (!threeList.includes(str)) threeList.push(str);
-              }
-            }
-          }
-          if (threeList.length > 0) {
-            html += `<div class="suggest-label">Gợi ý 3 đơn</div><div class="chip-wrap">` +
-              threeList.map(txt => `<span class="suggest-chip num">${txt}</span>`).join('') + `</div>`;
-          }
-        }
-      }
-
-      container.innerHTML = html;
-    }
-
-    /* =========================================
-       PHẦN 1 & 3: TÍNH LY & TỔNG KẾT CA
-       ========================================= */
-    function calcSize(prefix) {
-      const start = val(prefix + 'Start');
-      const add = val(prefix + 'Add');
-      const totalHave = start + add;
-
-      const packs = val(prefix + 'Packs');
-      const perPack = val(prefix + 'PerPack') || 25;
-      const loose = val(prefix + 'Loose');
-      const countedEnd = (packs * perPack) + loose;
-
-      const realUsed = totalHave - countedEnd;
-      const pos = val('pos' + prefix.toUpperCase());
-
-      document.getElementById(prefix + 'TotalHave').textContent = totalHave;
-      document.getElementById(prefix + 'CountedEnd').textContent = countedEnd;
-      document.getElementById(prefix + 'CalcText').textContent = `${totalHave} - ${countedEnd}`;
-      document.getElementById(prefix + 'RealUsed').textContent = realUsed;
-
-      const box = document.getElementById(prefix + 'ResultBox');
-      const badge = document.getElementById('badge-' + prefix);
-      const sub = document.getElementById('sub-' + prefix);
-
-      let bookEnd = countedEnd;
-      let statusShort = '--';
-
-      if (totalHave === 0 && countedEnd === 0 && pos === 0) {
-        box.className = 'callout';
-        box.innerHTML = `
-          <div class="callout-head"><span class="callout-title">Chưa đủ dữ liệu</span><span class="callout-compare num">--</span></div>
-          <div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để đối chiếu.</div>
-        `;
-        badge.className = 'mini-badge num';
-        badge.textContent = '--';
-        sub.textContent = 'Sổ: 0 | App: 0';
-      } else if (realUsed < pos) {
-        const surplus = pos - realUsed;
-        bookEnd = totalHave - pos;
-        statusShort = `Dư ${surplus}`;
-        box.className = 'callout ok';
-        box.innerHTML = `
-          <div class="callout-head"><span class="callout-title">DƯ ${surplus} LY</span><span class="callout-compare num">${realUsed} &lt; ${pos} (App)</span></div>
-          <div class="callout-body">Thực tế còn <b>${countedEnd}</b> ly (dư ${surplus} ly so với App).</div>
-          <div class="callout-book"><span>Tồn ghi sổ hôm nay (${totalHave} - ${pos})</span><strong class="num">${bookEnd} ly</strong></div>
-        `;
-        badge.className = 'mini-badge ok num';
-        badge.textContent = `Dư ${surplus}`;
-        sub.textContent = `Ghi sổ: ${bookEnd} | App: ${pos}`;
-      } else if (realUsed === pos) {
-        bookEnd = countedEnd;
-        statusShort = 'Khớp';
-        box.className = 'callout ok';
-        box.innerHTML = `
-          <div class="callout-head"><span class="callout-title">KHỚP 100%</span><span class="callout-compare num">${realUsed} = ${pos} (App)</span></div>
-          <div class="callout-body">Số ly đếm thực tế khớp với App.</div>
-          <div class="callout-book"><span>Tồn ghi sổ hôm nay</span><strong class="num">${bookEnd} ly</strong></div>
-        `;
-        badge.className = 'mini-badge ok num';
-        badge.textContent = 'Khớp';
-        sub.textContent = `Ghi sổ: ${bookEnd} | App: ${pos}`;
-      } else {
-        const missing = realUsed - pos;
-        bookEnd = countedEnd;
-        statusShort = `Thiếu ${missing}`;
-        box.className = 'callout warn';
-        box.innerHTML = `
-          <div class="callout-head"><span class="callout-title">THIẾU ${missing} LY</span><span class="callout-compare num">${realUsed} &gt; ${pos} (App)</span></div>
-          <div class="callout-body">Kiểm tra lại ly hư, ly đong bình khách, hoặc đơn chưa bấm App.</div>
-          <div class="callout-book"><span>Tồn thực tế hiện còn</span><strong class="num">${bookEnd} ly</strong></div>
-        `;
-        badge.className = 'mini-badge warn num';
-        badge.textContent = `Thiếu ${missing}`;
-        sub.textContent = `Thực tế: ${bookEnd} | App: ${pos}`;
-      }
-
-      return { totalHave, countedEnd, realUsed, pos, bookEnd, statusShort };
-    }
-
-    function calc() {
-      const n = calcSize('n');
-      const l = calcSize('l');
-      stateBookN = n.bookEnd;
-      stateBookL = l.bookEnd;
-
-      const sumPos = n.pos + l.pos;
-      const sumRealUsed = n.realUsed + l.realUsed;
-
-      const sealer = val('sealerCount');
-      const k = val('kCount');
-      const dapK = sealer + k;
-      const damaged = val('damagedCount');
-      const promo = val('promoCount');
-      const redeem = val('redeemCount');
-      const actual = dapK - damaged - promo - redeem;
-
-      document.getElementById('step1Actual').textContent = actual;
-      document.getElementById('sumPos').textContent = sumPos;
-      document.getElementById('sumDapK').textContent = dapK;
-      document.getElementById('sumActual').textContent = actual;
-
-      document.getElementById('tblNTotal').textContent = n.totalHave;
-      document.getElementById('tblNBook').textContent = n.bookEnd;
-      document.getElementById('tblNRealEnd').textContent = n.countedEnd;
-      document.getElementById('tblNStatus').textContent = n.statusShort;
-
-      document.getElementById('tblLTotal').textContent = l.totalHave;
-      document.getElementById('tblLBook').textContent = l.bookEnd;
-      document.getElementById('tblLRealEnd').textContent = l.countedEnd;
-      document.getElementById('tblLStatus').textContent = l.statusShort;
-
-      const diffPos = dapK - sumPos;
-      const posTxt = `Dập (${sealer}) + K (${k}) vs App (${sumPos})`;
-      const posBadge = diffPos === 0 ? 'Khớp 100%' : `Lệch ${formatSign(diffPos)} ly`;
-      const posCls = diffPos === 0 ? 'report-row ok' : 'report-row warn';
-
-      ['fastComparePos', 'rowComparePos'].forEach(id => {
-        const el = document.getElementById(id);
-        el.className = posCls;
-        el.innerHTML = `<span>${posTxt}</span><strong>${posBadge}</strong>`;
-      });
-
-      const diffStock = sumRealUsed - sealer;
-      const stkTxt = `Thực dùng kho (${sumRealUsed}) vs Máy dập (${sealer})`;
-      let stkBadge = 'Khớp 100%';
-      let stkCls = 'report-row ok';
-      if (diffStock < 0) stkBadge = `Dư ${Math.abs(diffStock)} ly`;
-      else if (diffStock > 0) { stkBadge = `Hao ${formatSign(diffStock)} ly`; stkCls = 'report-row warn'; }
-
-      ['fastCompareStock', 'rowCompareStock'].forEach(id => {
-        const el = document.getElementById(id);
-        el.className = stkCls;
-        el.innerHTML = `<span>${stkTxt}</span><strong>${stkBadge}</strong>`;
-      });
-
-      let totalBills = 0;
-      let countedCash = 0;
-      DENOMS_DESC.forEach(d => {
-        const q = billCounts[d] || 0;
-        totalBills += q;
-        countedCash += q * d;
-      });
-
-      document.getElementById('cashBillTotalCount').textContent = `${totalBills} tờ`;
-      document.getElementById('cashCountedTotal').textContent = `${formatNum(countedCash)} đ`;
-
-      const expectedCash = moneyVal('expectedCashInput');
-      document.getElementById('cashExpectedBanner').textContent = `${formatNum(expectedCash)} đ`;
-
-      const diffPill = document.getElementById('cashDiffBanner');
-      const cashCallout = document.getElementById('cashResultCallout');
-      const sumCashRow = document.getElementById('sumCashDiffRow');
-      const cashDiff = countedCash - expectedCash;
-
-      if (countedCash === 0 && expectedCash === 0) {
-        diffPill.className = 'cash-diff-pill neutral';
-        diffPill.textContent = 'Chưa so';
-        cashCallout.className = 'callout';
-        cashCallout.innerHTML = `
-          <div class="callout-head"><span class="callout-title">Chưa có dữ liệu so sánh</span><span class="callout-compare num">--</span></div>
-          <div class="callout-body">Đếm tờ tiền ở trên rồi nhập số tiền mặt cần có để kiểm tra âm/dư.</div>
-        `;
-        sumCashRow.className = 'report-row';
-        sumCashRow.innerHTML = `<span>Chênh lệch tiền mặt</span><strong>--</strong>`;
-      } else if (cashDiff === 0) {
-        diffPill.className = 'cash-diff-pill ok';
-        diffPill.textContent = 'Khớp 100%';
-        cashCallout.className = 'callout ok';
-        cashCallout.innerHTML = `
-          <div class="callout-head"><span class="callout-title">TIỀN MẶT KHỚP 100%</span><span class="callout-compare num">0 đ</span></div>
-          <div class="callout-body">Số tiền đếm được khớp đúng với tiền mặt cần có.</div>
-        `;
-        sumCashRow.className = 'report-row ok';
-        sumCashRow.innerHTML = `<span>Chênh lệch tiền mặt</span><strong>Khớp 0 đ</strong>`;
-      } else if (cashDiff > 0) {
-        diffPill.className = 'cash-diff-pill ok';
-        diffPill.textContent = `Dư +${formatNum(cashDiff)} đ`;
-        cashCallout.className = 'callout ok';
-        cashCallout.innerHTML = `
-          <div class="callout-head"><span class="callout-title">DƯ +${formatNum(cashDiff)} đ</span><span class="callout-compare num">Đếm &gt; Cần có</span></div>
-          <div class="callout-body">Đếm: <b>${formatNum(countedCash)} đ</b> | Cần có: <b>${formatNum(expectedCash)} đ</b>.</div>
-        `;
-        sumCashRow.className = 'report-row ok';
-        sumCashRow.innerHTML = `<span>Chênh lệch tiền mặt</span><strong>Dư +${formatNum(cashDiff)} đ</strong>`;
-      } else {
-        const lack = Math.abs(cashDiff);
-        diffPill.className = 'cash-diff-pill warn';
-        diffPill.textContent = `Âm -${formatNum(lack)} đ`;
-        cashCallout.className = 'callout warn';
-        cashCallout.innerHTML = `
-          <div class="callout-head"><span class="callout-title">ÂM -${formatNum(lack)} đ</span><span class="callout-compare num">Đếm &lt; Cần có</span></div>
-          <div class="callout-body">Đếm: <b>${formatNum(countedCash)} đ</b> | Cần có: <b>${formatNum(expectedCash)} đ</b>. Kiểm tra bên dưới xem có quên chỉnh đơn sang Chuyển khoản không.</div>
-        `;
-        sumCashRow.className = 'report-row warn';
-        sumCashRow.innerHTML = `<span>Chênh lệch tiền mặt</span><strong>Âm -${formatNum(lack)} đ</strong>`;
-      }
-
-      document.getElementById('sumCountedCash').textContent = `${formatNum(countedCash)} đ`;
-      document.getElementById('sumExpectedCash').textContent = `${formatNum(expectedCash)} đ`;
-
-      const ckBank = moneyVal('ckBank');
-      const ckApp = moneyVal('ckApp');
-      const ckDiff = ckBank - ckApp;
-      const ckBox = document.getElementById('ckResultBox');
-      const ckSuggestArea = document.getElementById('ckSuggestArea');
-      const ckMatchBanner = document.getElementById('ckMatchCashBanner');
-      const sumCkRow = document.getElementById('sumCkDiffRow');
-
-      ckMatchBanner.style.display = 'none';
-
-      if (ckBank === 0 && ckApp === 0) {
-        ckBox.className = 'callout';
-        ckBox.innerHTML = `
-          <div class="callout-head"><span class="callout-title">Kiểm tra chuyển khoản</span><span class="callout-compare num">--</span></div>
-          <div class="callout-body">Nhập số tiền trong TK và số CK trên App. Nếu lệch, web sẽ gợi ý các đơn cần chuyển đổi.</div>
-        `;
-        ckSuggestArea.style.display = 'none';
-        sumCkRow.className = 'report-row';
-        sumCkRow.innerHTML = `<span>Chuyển khoản (TK vs App)</span><strong>--</strong>`;
-      } else if (ckDiff === 0) {
-        ckBox.className = 'callout ok';
-        ckBox.innerHTML = `
-          <div class="callout-head"><span class="callout-title">CHUYỂN KHOẢN KHỚP 100%</span><span class="callout-compare num">${formatNum(ckBank)} đ</span></div>
-          <div class="callout-body">Tiền trong tài khoản khớp hoàn toàn với App.</div>
-        `;
-        ckSuggestArea.style.display = 'none';
-        sumCkRow.className = 'report-row ok';
-        sumCkRow.innerHTML = `<span>Chuyển khoản (TK vs App)</span><strong>Khớp (${formatNum(ckBank)} đ)</strong>`;
-      } else if (ckDiff > 0) {
-        ckBox.className = 'callout warn';
-        ckBox.innerHTML = `
-          <div class="callout-head"><span class="callout-title">APP THIẾU ${formatNum(ckDiff)} đ CK</span><span class="callout-compare num">TK ${formatNum(ckBank)} &gt; App ${formatNum(ckApp)}</span></div>
-          <div class="callout-body">Cần tìm đơn tổng <b>${formatNum(ckDiff)} đ</b> đang để <b>Tiền mặt</b> trên App để đổi sang <b>Chuyển khoản</b>.</div>
-        `;
-        if (cashDiff < 0 && Math.abs(cashDiff) === ckDiff) {
-          ckMatchBanner.style.display = 'block';
-          ckMatchBanner.innerHTML = `
-            <div class="callout-head"><span class="callout-title">Khớp nguyên nhân âm tiền mặt</span></div>
-            <div class="callout-body">Tiền mặt đang âm <b>-${formatNum(ckDiff)} đ</b> bằng đúng số CK bị thiếu trên App. Chắc chắn do quên chuyển đơn sang Chuyển khoản.</div>
-          `;
-        }
-        ckSuggestArea.style.display = 'block';
-        renderCkSuggestions(ckDiff);
-        sumCkRow.className = 'report-row warn';
-        sumCkRow.innerHTML = `<span>Chuyển khoản (TK vs App)</span><strong>Thiếu CK ${formatNum(ckDiff)} đ</strong>`;
-      } else {
-        const overCk = Math.abs(ckDiff);
-        ckBox.className = 'callout warn';
-        ckBox.innerHTML = `
-          <div class="callout-head"><span class="callout-title">APP THỪA ${formatNum(overCk)} đ CK</span><span class="callout-compare num">TK ${formatNum(ckBank)} &lt; App ${formatNum(ckApp)}</span></div>
-          <div class="callout-body">Trên App đang thừa <b>${formatNum(overCk)} đ</b> chuyển khoản (khả năng bấm nhầm đơn Tiền mặt thành CK). Cần đổi ngược lại <b>Tiền mặt</b>.</div>
-        `;
-        ckSuggestArea.style.display = 'block';
-        renderCkSuggestions(overCk);
-        sumCkRow.className = 'report-row warn';
-        sumCkRow.innerHTML = `<span>Chuyển khoản (TK vs App)</span><strong>App thừa CK ${formatNum(overCk)} đ</strong>`;
-      }
-
-      saveState();
-    }
-
-    function saveState() {
-      const cups = {};
-      CUP_FIELDS.forEach(id => cups[id] = document.getElementById(id).value);
-      const money = {};
-      MONEY_FIELDS.forEach(id => money[id] = document.getElementById(id).value);
-      const ckOrderCandidates = document.getElementById('ckOrderCandidates').value;
-      localStorage.setItem('cup_cash_v6', JSON.stringify({
-        cups, money, billCounts, billSortDesc, billStep, ckOrderCandidates
-      }));
-    }
-
-    function loadState() {
-      const raw = localStorage.getItem('cup_cash_v6');
-      if (!raw) return;
-      try {
-        const data = JSON.parse(raw);
-        if (data.cups) CUP_FIELDS.forEach(id => {
-          if (data.cups[id] !== undefined) document.getElementById(id).value = data.cups[id];
-        });
-        if (data.money) MONEY_FIELDS.forEach(id => {
-          if (data.money[id] !== undefined) document.getElementById(id).value = data.money[id];
-        });
-        if (data.billCounts) billCounts = data.billCounts;
-        if (typeof data.billSortDesc === 'boolean') billSortDesc = data.billSortDesc;
-        if ([1, 2, 10].includes(data.billStep)) billStep = data.billStep;
-        if (data.ckOrderCandidates) document.getElementById('ckOrderCandidates').value = data.ckOrderCandidates;
-      } catch (e) {}
-    }
-
-    function loadSample() {
-      setVal('nStart', 301); setVal('nAdd', 500);
-      setVal('nPacks', 16);  setVal('nPerPack', 25); setVal('nLoose', 40);
-      setVal('posN', 369);
-
-      setVal('lStart', 387); setVal('lAdd', 0);
-      setVal('lPacks', 5);   setVal('lPerPack', 25); setVal('lLoose', 9);
-      setVal('posL', 253);
-
-      setVal('sealerCount', 620);
-      setVal('kCount', 2);
-      setVal('damagedCount', 0);
-      setVal('promoCount', 0);
-      setVal('redeemCount', 3);
-
-      setMoneyVal('expectedCashInput', 6414000);
-      billCounts = {
-        500000: 6, 200000: 8, 100000: 12,
-        50000: 7,  20000: 6,  10000: 5,
-        5000: 2,   2000: 2,   1000: 0
-      };
-      setMoneyVal('ckBank', 200000);
-      setMoneyVal('ckApp', 120000);
-      document.getElementById('ckOrderCandidates').value = '24, 31, 49, 55, 18';
-
-      setBillStep(billStep);
-      calc();
-      showToast('Đã nạp mẫu báo cáo ly & tiền');
-    }
-
-    function resetAll() {
-      if (!confirm('Xóa toàn bộ số liệu ly và tiền báo cáo? (Giờ nấu topping vẫn giữ riêng)')) return;
-      CUP_FIELDS.forEach(id => {
-        if (id === 'nPerPack' || id === 'lPerPack') setVal(id, 25);
-        else setVal(id, '');
-      });
-      MONEY_FIELDS.forEach(id => setMoneyVal(id, 0));
-      document.getElementById('ckOrderCandidates').value = '';
-      DENOMS_DESC.forEach(d => billCounts[d] = 0);
-      renderBillRows();
-      calc();
-      showToast('Đã làm mới báo cáo');
-    }
-
-    function rolloverNextDay() {
-      if (!confirm(`Chốt tồn ly ghi sổ sang ngày mai:\n- Ly Vừa (N): ${stateBookN}\n- Ly Lớn (L): ${stateBookL}\nXóa số liệu bán & tiền hôm nay?`)) return;
-      CUP_FIELDS.forEach(id => {
-        if (id === 'nPerPack' || id === 'lPerPack') setVal(id, 25);
-        else setVal(id, '');
-      });
-      MONEY_FIELDS.forEach(id => setMoneyVal(id, 0));
-      document.getElementById('ckOrderCandidates').value = '';
-      DENOMS_DESC.forEach(d => billCounts[d] = 0);
-
-      setVal('nStart', stateBookN);
-      setVal('lStart', stateBookL);
-      renderBillRows();
-      calc();
-      switchStep(1);
-      showToast('Đã chốt tồn sang ngày mới');
-    }
-
-    function copyReport() {
-      const nTotal = document.getElementById('nTotalHave').textContent;
-      const nRealEnd = document.getElementById('nCountedEnd').textContent;
-      const nStatus = document.getElementById('tblNStatus').textContent;
-
-      const lTotal = document.getElementById('lTotalHave').textContent;
-      const lRealEnd = document.getElementById('lCountedEnd').textContent;
-      const lStatus = document.getElementById('tblLStatus').textContent;
-
-      const nBookUsed = (val('nStart') + val('nAdd')) - stateBookN;
-      const lBookUsed = (val('lStart') + val('lAdd')) - stateBookL;
-
-      const sealer = val('sealerCount');
-      const k = val('kCount');
-      const damaged = val('damagedCount');
-      const promo = val('promoCount');
-      const redeem = val('redeemCount');
-      const actual = document.getElementById('sumActual').textContent;
-
-      const now = new Date();
-      const dateShort = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}`;
-
-      const countedCashTxt = document.getElementById('sumCountedCash').textContent;
-      const expectedCashTxt = document.getElementById('sumExpectedCash').textContent;
-      const diffTxt = document.getElementById('cashDiffBanner').textContent;
-      const ckBank = moneyVal('ckBank');
-      const ckApp = moneyVal('ckApp');
-
-      const lines = [
-        `BÁO CÁO CUỐI NGÀY ${dateShort} (Phát)`,
-        `[LY]`,
-        `- Ly Lớn (L): ${lTotal} - ${stateBookL} = ${lBookUsed} ly (App: ${val('posL')} | Đếm: ${lRealEnd} | ${lStatus})`,
-        `- Ly Vừa (N): ${nTotal} - ${stateBookN} = ${nBookUsed} ly (App: ${val('posN')} | Đếm: ${lRealEnd} | ${nStatus})`,
-        `- Dán miệng: ${sealer}${k ? ' + (' + k + 'K)' : ''} = ${sealer + k}`,
-        `- Hư: ${damaged} | Mua 5 tặng 1: ${promo} | Đổi điểm: ${redeem}`,
-        `=> Số ly thực tế: ${actual} ly`,
-        ``,
-        `[TIỀN]`,
-        `- Tiền mặt cần có: ${expectedCashTxt}`,
-        `- Tiền mặt đếm được: ${countedCashTxt} (${diffTxt})`
-      ];
-
-      if (ckBank > 0 || ckApp > 0) {
-        lines.push(`- CK ngân hàng: ${formatNum(ckBank)} đ | CK App: ${formatNum(ckApp)} đ`);
-      }
-
-      const text = lines.join('\n');
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('Đã copy báo cáo');
-      }).catch(() => {
-        alert(text);
-      });
-    }
-
-    const now = new Date();
-    document.getElementById('todayLabel').textContent =
-      `Ngày ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')} · Bản quyền Phát`;
-    loadLogo();
-    loadState();
-    setBillStep(billStep);
-    calc();
-    loadToppings();
-    renderToppingList();
-  </script>
+<input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)"/>
+<header class="topbar">
+<div class="topbar-row">
+<div class="brand">
+<button class="brand-logo-btn" type="button" onclick="triggerLogoUpload()"><img id="customLogoImg" alt="Logo Phát"/><svg id="defaultLogoSvg" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6.5 4.5C6.5 3.4 7.8 2.8 8.7 3.5L10.3 4.8C11.4 4.5 12.6 4.5 13.7 4.8L15.3 3.5C16.2 2.8 17.5 3.4 17.5 4.5V6.6C18.4 7.6 19 8.9 19 10.4V15.2C19 17.8 16.9 20 14.2 20H9.8C7.1 20 5 17.8 5 15.2V10.4C5 8.9 5.6 7.6 6.5 6.6V4.5Z" stroke="#FFF" stroke-width="1.8" stroke-linejoin="round"/><path d="M10.2 15.8V9.8H12.7C13.9 9.8 14.7 10.5 14.7 11.6C14.7 12.7 13.9 13.4 12.7 13.4H10.2" stroke="#FFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="brand-text"><div class="brand-title-row"><h1>Chốt ca</h1><span class="owner-pill">Phát</span></div><span class="sub" id="todayLabel">Ngày --/-- · Bản quyền Phát</span></div>
+</div>
+<div class="top-actions"><button class="btn-ghost" id="lockScreenBtn" type="button" onclick="toggleScreenLock()">Khóa</button><button class="btn-ghost lock-guard" type="button" onclick="loadSample()">Mẫu</button><button class="btn-ghost lock-guard" type="button" onclick="resetAll()">Mới</button></div>
+</div>
+<nav class="steps-nav"><button class="step-tab active" type="button" onclick="switchStep(1)">1. Ly &amp; Dập</button><button class="step-tab" type="button" onclick="switchStep(2)">2. Đếm tiền</button><button class="step-tab" type="button" onclick="switchStep(3)">3. Tổng kết</button><button class="step-tab" type="button" onclick="switchStep(4)">4. Giờ nấu</button></nav>
+</header>
+<main class="container">
+<section id="step-1" class="panel active">
+<div class="size-switch">
+<button class="size-pill active" id="pill-n" type="button" onclick="switchSize('n')"><div class="size-pill-head"><span class="size-name"><i class="dot dot-n"></i> Vừa 700cc (N)</span><span class="mini-badge num" id="badge-n">--</span></div><div class="size-pill-sub num" id="sub-n">Sổ: 0 | App: 0</div></button>
+<button class="size-pill" id="pill-l" type="button" onclick="switchSize('l')"><div class="size-pill-head"><span class="size-name"><i class="dot dot-l"></i> Lớn 1000cc (L)</span><span class="mini-badge num" id="badge-l">--</span></div><div class="size-pill-sub num" id="sub-l">Sổ: 0 | App: 0</div></button>
+</div>
+<div class="card" id="box-n">
+<div class="card-header"><h2 class="card-title">Ly Vừa 700cc (N)</h2><span class="card-meta num">Tổng có: <strong id="nTotalHave">0</strong> ly</span></div>
+<div class="grid-2"><div class="field"><label>Tồn đầu ngày</label><input type="number" id="nStart" class="num-pad-target" data-label="Ly Vừa - Tồn đầu" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div><div class="field"><label>Khui thêm</label><div class="input-group"><input type="number" id="nAdd" class="num-pad-target" data-label="Ly Vừa - Khui thêm" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/><button class="btn-quick" type="button" onclick="addPack('nAdd',500)">+500</button></div></div></div>
+<div class="section-divider"></div>
+<div class="card-header" style="margin-bottom:8px;"><span class="card-title" style="font-size:13px;">Đếm tồn thực tế cuối ngày</span><span class="card-meta num">Tồn đếm: <strong id="nCountedEnd">0</strong> ly</span></div>
+<div class="grid-3"><div class="field"><label>Số cây ly</label><input type="number" id="nPacks" class="num-pad-target" data-label="Ly Vừa - Số cây" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div><div class="field"><label>Ly / 1 cây</label><input type="number" id="nPerPack" class="num-pad-target" data-label="Ly Vừa - Ly/cây" inputmode="numeric" value="25" onfocus="this.select()" oninput="calc()"/></div><div class="field"><label>Lẻ trên bàn</label><input type="number" id="nLoose" class="num-pad-target" data-label="Ly Vừa - Lẻ bàn" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div></div>
+<div class="metric-strip num"><span>Thực tế đã dùng (<span id="nCalcText">0 - 0</span>)</span><strong><span id="nRealUsed">0</span> ly</strong></div>
+<div class="section-divider"></div>
+<div class="field"><label>Số ly Vừa 700cc trên App (POS)</label><input type="number" id="posN" class="num-pad-target" data-label="Ly Vừa trên App" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div>
+<div id="nResultBox" class="callout"><div class="callout-head"><span class="callout-title">Chưa đủ dữ liệu</span><span class="callout-compare num">--</span></div><div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để đối chiếu.</div></div>
+</div>
+<div class="card" id="box-l" style="display:none;">
+<div class="card-header"><h2 class="card-title">Ly Lớn 1000cc (L)</h2><span class="card-meta num">Tổng có: <strong id="lTotalHave">0</strong> ly</span></div>
+<div class="grid-2"><div class="field"><label>Tồn đầu ngày</label><input type="number" id="lStart" class="num-pad-target" data-label="Ly Lớn - Tồn đầu" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div><div class="field"><label>Khui thêm</label><div class="input-group"><input type="number" id="lAdd" class="num-pad-target" data-label="Ly Lớn - Khui thêm" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/><button class="btn-quick" type="button" onclick="addPack('lAdd',500)">+500</button></div></div></div>
+<div class="section-divider"></div>
+<div class="card-header" style="margin-bottom:8px;"><span class="card-title" style="font-size:13px;">Đếm tồn thực tế cuối ngày</span><span class="card-meta num">Tồn đếm: <strong id="lCountedEnd">0</strong> ly</span></div>
+<div class="grid-3"><div class="field"><label>Số cây ly</label><input type="number" id="lPacks" class="num-pad-target" data-label="Ly Lớn - Số cây" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div><div class="field"><label>Ly / 1 cây</label><input type="number" id="lPerPack" class="num-pad-target" data-label="Ly Lớn - Ly/cây" inputmode="numeric" value="25" onfocus="this.select()" oninput="calc()"/></div><div class="field"><label>Lẻ trên bàn</label><input type="number" id="lLoose" class="num-pad-target" data-label="Ly Lớn - Lẻ bàn" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div></div>
+<div class="metric-strip num"><span>Thực tế đã dùng (<span id="lCalcText">0 - 0</span>)</span><strong><span id="lRealUsed">0</span> ly</strong></div>
+<div class="section-divider"></div>
+<div class="field"><label>Số ly Lớn 1000cc trên App (POS)</label><input type="number" id="posL" class="num-pad-target" data-label="Ly Lớn trên App" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div>
+<div id="lResultBox" class="callout"><div class="callout-head"><span class="callout-title">Chưa đủ dữ liệu</span><span class="callout-compare num">--</span></div><div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để đối chiếu.</div></div>
+</div>
+<div class="card">
+<div class="card-header"><h2 class="card-title">Máy dập nắp &amp; Bình khách</h2><span class="card-meta num">Ly thực tế: <strong id="step1Actual">0</strong> ly</span></div>
+<div class="grid-2" style="margin-bottom:10px;"><div class="field"><label>Máy dập (Counter)</label><input type="number" id="sealerCount" class="num-pad-target" data-label="Counter máy dập" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div><div class="field"><label>Bình khách (K - không ly)</label><input type="number" id="kCount" class="num-pad-target" data-label="Bình khách (K)" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div></div>
+<div class="grid-3"><div class="field"><label>Ly hư</label><input type="number" id="damagedCount" class="num-pad-target" data-label="Ly hư" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div><div class="field"><label>Mua 5 tặng 1</label><input type="number" id="promoCount" class="num-pad-target" data-label="Mua 5 tặng 1" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div><div class="field"><label>Đổi điểm</label><input type="number" id="redeemCount" class="num-pad-target" data-label="Đổi điểm" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="calc()"/></div></div>
+<div class="report-list num" style="margin-top:12px;"><div id="fastComparePos" class="report-row"><span>Dập + K vs App</span><strong>--</strong></div><div id="fastCompareStock" class="report-row"><span>Thực dùng kho vs Máy dập</span><strong>--</strong></div></div>
+</div>
+</section>
+<section id="step-2" class="panel">
+<div class="cash-sticky">
+<div class="cash-sticky-top"><div><span class="cash-sticky-label">Tiền bán thực thu (đã trừ két)</span><span class="cash-sticky-val num" id="cashNetTotal">0 đ</span></div><div class="cash-sticky-right"><span class="cash-diff-pill neutral num" id="cashDiffBanner">Chưa so</span><button class="btn-change-modal" type="button" onclick="openChangeModal()">Thối tiền</button></div></div>
+<div class="cash-sticky-sub num"><span>Đếm: <strong id="cashCountedTotal">0 đ</strong> (<span id="cashBillTotalCount">0 tờ</span>)</span><span>Két: <strong id="cashFloatBanner">1.000.000 đ</strong> | Cần: <strong id="cashExpectedBanner">0 đ</strong></span></div>
+</div>
+<div class="card">
+<div class="card-header" style="margin-bottom:8px;"><h2 class="card-title">Đếm tờ tiền mặt</h2><div style="display:flex;gap:6px;"><button class="btn-ghost" type="button" id="sortBtn" onclick="toggleBillSort()">500k → 1k</button><button class="btn-ghost lock-guard" type="button" onclick="clearCashCounts()">Xóa tờ</button></div></div>
+<div class="step-bar"><span class="step-bar-lbl">Bước bấm:</span><div class="step-pills"><button class="step-pill-btn active" id="stepPill_1" type="button" onclick="setBillStep(1)">±1</button><button class="step-pill-btn" id="stepPill_2" type="button" onclick="setBillStep(2)">±2</button><button class="step-pill-btn" id="stepPill_3" type="button" onclick="setBillStep(3)">±3</button><button class="step-pill-btn" id="stepPill_5" type="button" onclick="setBillStep(5)">±5</button><button class="step-pill-btn" id="stepPill_10" type="button" onclick="setBillStep(10)">±10</button></div></div>
+<div class="bill-table" id="billList"></div>
+<div class="extra-cash-row"><span class="extra-lbl">Lẻ thêm:</span><div class="extra-btns"><button class="btn-k neg" type="button" onclick="addExtraCash(-5000)">-5k</button><button class="btn-k neg" type="button" onclick="addExtraCash(-3000)">-3k</button><button class="btn-k pos" type="button" onclick="addExtraCash(3000)">+3k</button><button class="btn-k pos" type="button" onclick="addExtraCash(5000)">+5k</button></div><span class="extra-val num" id="extraCashDisplay" onclick="resetExtraCash()">0 đ</span></div>
+</div>
+<div class="card" id="changeLogCard" style="display:none;"><div class="card-header" style="margin-bottom:6px;"><h2 class="card-title">Đã thối khách lúc đang đếm</h2><button class="btn-ghost lock-guard" type="button" onclick="clearChangeLogs()">Xóa</button></div><div class="change-log-list num" id="changeLogList"></div></div>
+<div class="card">
+<div class="card-header"><h2 class="card-title">So với tiền mặt hôm nay</h2></div>
+<div class="grid-2"><div class="field"><label>Tiền có sẵn trong két</label><div class="input-group"><input type="text" class="money-input num-pad-target" data-label="Tiền trong két" data-money="1" id="drawerFloatInput" inputmode="numeric" value="1.000.000" placeholder="0" onfocus="this.select()" oninput="onMoneyInput(this)"/><button class="btn-quick" type="button" onclick="setDrawerFloat(1000000)">1tr</button></div></div><div class="field"><label>Tiền cần có (App / Sổ)</label><div class="input-group"><input type="text" class="money-input num-pad-target" data-label="Tiền cần có (App/Sổ)" data-money="1" id="expectedCashInput" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="onMoneyInput(this)"/><button class="btn-quick" type="button" onclick="appendThousands('expectedCashInput')">000</button></div></div></div>
+<div id="cashResultCallout" class="callout"><div class="callout-head"><span class="callout-title">Chưa có dữ liệu so sánh</span><span class="callout-compare num">--</span></div><div class="callout-body">Đếm tiền trong két rồi nhập số tiền cần có hôm nay để tự trừ 1tr két và kiểm tra âm/dư.</div></div>
+</div>
+<div class="card">
+<div class="card-header"><h2 class="card-title">So lệch Chuyển khoản (gợi ý đổi đơn)</h2></div>
+<div class="grid-2"><div class="field"><label>Trong TK ngân hàng</label><div class="input-group"><input type="text" class="money-input num-pad-target" data-label="CK trong TK" data-money="1" id="ckBank" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="onMoneyInput(this)"/><button class="btn-quick" type="button" onclick="appendThousands('ckBank')">000</button></div></div><div class="field"><label>CK trên App (POS)</label><div class="input-group"><input type="text" class="money-input num-pad-target" data-label="CK trên App" data-money="1" id="ckApp" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="onMoneyInput(this)"/><button class="btn-quick" type="button" onclick="appendThousands('ckApp')">000</button></div></div></div>
+<div id="ckMatchCashBanner" class="callout info" style="display:none;"></div>
+<div id="ckResultBox" class="callout"><div class="callout-head"><span class="callout-title">Kiểm tra chuyển khoản</span><span class="callout-compare num">--</span></div><div class="callout-body">Nhập số tiền trong TK và số CK trên App. Nếu lệch, web sẽ gợi ý các đơn cần chuyển đổi.</div></div>
+<div id="ckSuggestArea" style="display:none;"><div class="section-divider"></div><div class="field"><label>Lọc chính xác theo đơn Tiền mặt trên App (tùy chọn, VD: 31, 49, 25)</label><input type="text" class="text-input" id="ckOrderCandidates" placeholder="VD: 31, 49, 25, 55..." oninput="calc()"/></div><div id="ckSuggestionsList" class="suggest-group"></div></div>
+</div>
+</section>
+<section id="step-3" class="panel">
+<div class="card"><div class="card-header"><h2 class="card-title">Tổng kết ly cuối ngày</h2></div><div class="kpi-grid num"><div class="kpi-box"><div class="kpi-lbl">Tổng App</div><div class="kpi-val" id="sumPos">0</div></div><div class="kpi-box"><div class="kpi-lbl">Dập + K</div><div class="kpi-val" id="sumDapK">0</div></div><div class="kpi-box primary"><div class="kpi-lbl">Ly thực tế</div><div class="kpi-val" id="sumActual">0</div></div></div><div class="report-list num"><div id="rowComparePos" class="report-row"><span>Dập + Bình khách (K) vs App</span><strong>--</strong></div><div id="rowCompareStock" class="report-row"><span>Thực dùng kho vs Máy dập</span><strong>--</strong></div></div></div>
+<div class="card"><div class="card-header"><h2 class="card-title">Số liệu ghi sổ ly</h2></div><table class="book-summary num"><thead><tr><th>Loại ly</th><th>Tổng đầu</th><th>Ghi sổ cuối</th><th>Đếm thực</th><th>Trạng thái</th></tr></thead><tbody><tr><td>Vừa (N)</td><td id="tblNTotal">0</td><td id="tblNBook">0</td><td id="tblNRealEnd">0</td><td id="tblNStatus">--</td></tr><tr><td>Lớn (L)</td><td id="tblLTotal">0</td><td id="tblLBook">0</td><td id="tblLRealEnd">0</td><td id="tblLStatus">--</td></tr></tbody></table></div>
+<div class="card"><div class="card-header"><h2 class="card-title">Tổng kết tiền mặt &amp; CK</h2></div><div class="report-list num"><div class="report-row"><span>Tổng đếm trong két</span><strong id="sumRawCash">0 đ</strong></div><div class="report-row"><span>Trừ tiền có sẵn trong két</span><strong id="sumDrawerFloat">-1.000.000 đ</strong></div><div class="report-row"><span>Tiền bán thực thu</span><strong id="sumNetCash">0 đ</strong></div><div class="report-row"><span>Tiền mặt cần có</span><strong id="sumExpectedCash">0 đ</strong></div><div id="sumCashDiffRow" class="report-row"><span>Chênh lệch tiền mặt</span><strong>--</strong></div><div id="sumCkDiffRow" class="report-row"><span>Chuyển khoản (TK vs App)</span><strong>--</strong></div></div></div>
+</section>
+<section id="step-4" class="panel">
+<div class="card"><div class="card-header"><div><h2 class="card-title">Tính giờ nấu &amp; hết hạn topping</h2><span style="font-size:11.5px;color:var(--text-sub);">Mục riêng (không dính báo cáo cuối ca)</span></div><div style="display:flex;gap:6px;"><button class="btn-ghost lock-guard" type="button" onclick="loadToppingSample()">Mẫu ảnh</button><button class="btn-ghost lock-guard" type="button" onclick="clearToppingTimes()">Xóa giờ</button></div></div><div id="toppingList"></div><div style="margin-top:10px;display:flex;gap:8px;"><input type="text" class="text-input" id="newToppingCode" placeholder="Thêm tên món khác (VD: TC, BN...)" style="height:40px;"/><button class="btn-quick" type="button" style="height:40px;" onclick="addCustomTopping()">+ Thêm</button></div></div>
+<div class="card"><div class="card-header"><h2 class="card-title">Mẫu tin nhắn báo giờ</h2><span class="card-meta">Chỉ lấy món có giờ ra</span></div><div id="toppingPreview" class="preview-box"><span class="preview-empty">Nhập giờ ra (VD: 930, 8h35, 9h...) ở trên để tự tạo mẫu copy.</span></div><button class="btn-full-copy" type="button" onclick="copyToppingText()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy giờ nấu gửi Zalo</button></div>
+</section>
+</main>
+<div class="copyright-footer"><div class="copyright-line">&copy; 2026 Phát &middot; Bản quyền thuộc về Phát</div><div class="copyright-actions"><button class="link-btn" type="button" onclick="triggerLogoUpload()">Chọn ảnh làm logo</button><button class="link-btn" id="resetLogoBtn" type="button" style="display:none;" onclick="resetCustomLogo()">Dùng logo mặc định</button></div></div>
+<footer class="bottom-bar" id="reportBottomBar"><div class="bottom-inner"><button class="btn-primary" type="button" onclick="copyReport()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy báo cáo</button><button class="btn-secondary lock-guard" type="button" onclick="rolloverNextDay()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>Chốt sang mai</button></div></footer>
+<div id="changeModal" class="modal-backdrop" onclick="if(event.target===this)closeChangeModal()"><div class="modal-sheet">
+<div class="modal-head"><h3>Thối tiền khách lúc đang đếm</h3><button class="btn-close" type="button" onclick="closeChangeModal()">✕</button></div>
+<div class="field" style="margin-bottom:10px;"><label>Tiền đơn khách mua (để 0 nếu chỉ đổi tiền lẻ)</label><div class="input-group"><input type="text" class="money-input" id="chgOrder" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="onChangeModalMoney(this)"/><button class="btn-quick" type="button" onclick="appendThousandsModal('chgOrder')">000</button></div></div>
+<div class="field"><label>Tiền khách đưa</label><div class="input-group"><input type="text" class="money-input" id="chgPaid" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="onChangeModalMoney(this)"/><button class="btn-quick" type="button" onclick="appendThousandsModal('chgPaid')">000</button></div><div class="quick-bills"><button class="btn-bill-pick" type="button" onclick="pickCustomerBill(20000)">20k</button><button class="btn-bill-pick" type="button" onclick="pickCustomerBill(50000)">50k</button><button class="btn-bill-pick" type="button" onclick="pickCustomerBill(100000)">100k</button><button class="btn-bill-pick" type="button" onclick="pickCustomerBill(200000)">200k</button><button class="btn-bill-pick" type="button" onclick="pickCustomerBill(500000)">500k</button></div></div>
+<div class="change-box"><div class="change-amount-row"><span id="chgStatusLbl">Tiền phải thối</span><strong class="num" id="chgResultAmount">0 đ</strong></div><div class="change-bills-suggest num" id="chgSuggestText">Nhập tiền đơn và tiền khách đưa để xem gợi ý tờ thối.</div></div>
+<label class="check-row"><input type="checkbox" id="chgApplyDrawer" checked/><span>Tự cộng tờ khách đưa (nếu mệnh giá đó đã đếm) &amp; trừ các tờ đã thối khỏi khay đếm hiện tại</span></label>
+<label class="check-row"><input type="checkbox" id="chgApplyExpected"/><span>Cộng thêm tiền đơn vào ô "Tiền cần có (App / Sổ)"</span></label>
+<div style="display:flex;gap:8px;margin-top:14px;"><button class="btn-ghost" type="button" style="flex:1;height:44px;justify-content:center;" onclick="closeChangeModal()">Đóng</button><button class="btn-primary" type="button" style="flex:1.5;" onclick="applyChangeTransaction()">Áp dụng &amp; Lưu</button></div>
+</div></div>
+<div id="numpadModal" class="modal-backdrop" onclick="if(event.target===this)closeNumpad()"><div class="numpad-sheet">
+<div class="numpad-display"><div><div class="numpad-lbl" id="numpadLabel">Nhập số</div><div class="numpad-val num" id="numpadValue">0</div></div><button class="btn-ghost" type="button" onclick="numpadClear()">Xóa hết</button></div>
+<div class="numpad-grid"><button class="np-btn" type="button" onclick="numpadPress('1')">1</button><button class="np-btn" type="button" onclick="numpadPress('2')">2</button><button class="np-btn" type="button" onclick="numpadPress('3')">3</button><button class="np-btn" type="button" onclick="numpadPress('4')">4</button><button class="np-btn" type="button" onclick="numpadPress('5')">5</button><button class="np-btn" type="button" onclick="numpadPress('6')">6</button><button class="np-btn" type="button" onclick="numpadPress('7')">7</button><button class="np-btn" type="button" onclick="numpadPress('8')">8</button><button class="np-btn" type="button" onclick="numpadPress('9')">9</button><button class="np-btn sub" type="button" onclick="numpadPress('000')">000</button><button class="np-btn" type="button" onclick="numpadPress('0')">0</button><button class="np-btn sub" type="button" onclick="numpadBackspace()">Xóa</button><button class="np-btn done" type="button" onclick="closeNumpad()">Xong</button></div>
+</div></div>
+<div id="toast" class="toast">Đã lưu</div>
+<script>
+const CUP_FIELDS=['nStart','nAdd','nPacks','nPerPack','nLoose','posN','lStart','lAdd','lPacks','lPerPack','lLoose','posL','sealerCount','kCount','damagedCount','promoCount','redeemCount'];
+const MONEY_FIELDS=['drawerFloatInput','expectedCashInput','ckBank','ckApp'],DENOMS_DESC=[500000,200000,100000,50000,20000,10000,5000,2000,1000],LOGO_STORAGE_KEY='phat_custom_logo_v1';
+let billSortDesc=true,billStep=1,extraCash=0,screenLocked=false,billCounts={},changeLogs=[],pickedCustomerDenom=0,stateBookN=0,stateBookL=0,activeNumpadEl=null,numpadDigits='';
+DENOMS_DESC.forEach(d=>billCounts[d]=0);
+const DEFAULT_TOPPINGS=[{id:'tcdd',code:'TCDD',offsetMin:60,weight:'1000',timeOut:'',enabled:true,custom:false},{id:'ns',code:'NS',offsetMin:30,weight:'300',timeOut:'',enabled:true,custom:false},{id:'km',code:'KM',offsetMin:15,weight:'500',timeOut:'',enabled:true,custom:false},{id:'bv',code:'BV',offsetMin:15,weight:'300',timeOut:'',enabled:true,custom:false},{id:'cn',code:'CN',offsetMin:15,weight:'300',timeOut:'',enabled:true,custom:false}];
+let toppings=JSON.parse(JSON.stringify(DEFAULT_TOPPINGS));
+let lastTouchEnd=0;
+document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTouchEnd<=280&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT')e.preventDefault();lastTouchEnd=n;},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('gesturechange',e=>e.preventDefault());
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+function toggleScreenLock(){screenLocked=!screenLocked;document.body.classList.toggle('screen-locked',screenLocked);const b=document.getElementById('lockScreenBtn');b.classList.toggle('lock-active',screenLocked);b.textContent=screenLocked?'Đã khóa':'Khóa';document.querySelectorAll('.num-pad-target').forEach(el=>el.readOnly=screenLocked);showToast(screenLocked?'Đã khóa zoom & dùng bàn phím nội bộ':'Đã mở khóa');}
+document.addEventListener('click',e=>{if(!screenLocked)return;const t=e.target.closest('.num-pad-target');if(!t)return;e.preventDefault();openNumpad(t);});
+function openNumpad(el){activeNumpadEl=el;numpadDigits=(el.value||'').replace(/\D/g,'');document.getElementById('numpadLabel').textContent=el.dataset.label||'Nhập số';refreshNumpadDisplay();document.getElementById('numpadModal').classList.add('open');}
+function refreshNumpadDisplay(){const n=parseInt(numpadDigits,10)||0,m=activeNumpadEl&&activeNumpadEl.dataset.money==='1';document.getElementById('numpadValue').textContent=m?(numpadDigits?formatNum(n)+' đ':'0 đ'):(numpadDigits||'0');}
+function syncNumpadToInput(){if(!activeNumpadEl)return;const m=activeNumpadEl.dataset.money==='1',n=parseInt(numpadDigits,10)||0;if(activeNumpadEl.dataset.denom){const d=parseInt(activeNumpadEl.dataset.denom,10);billCounts[d]=n;activeNumpadEl.value=n>0?n:'';updateBillRowSub(d);}else if(m){activeNumpadEl.value=n>0?formatNum(n):'';}else{activeNumpadEl.value=numpadDigits;}calc();}
+function numpadPress(c){if(numpadDigits.length>=10||(c==='000'&&!numpadDigits))return;numpadDigits=(numpadDigits==='0'?'':numpadDigits)+c;refreshNumpadDisplay();syncNumpadToInput();}
+function numpadBackspace(){numpadDigits=numpadDigits.slice(0,-1);refreshNumpadDisplay();syncNumpadToInput();}
+function numpadClear(){numpadDigits='';refreshNumpadDisplay();syncNumpadToInput();}
+function closeNumpad(){document.getElementById('numpadModal').classList.remove('open');activeNumpadEl=null;}
+function triggerLogoUpload(){document.getElementById('logoFileInput').click();}
+function applyLogoView(u){const i=document.getElementById('customLogoImg'),s=document.getElementById('defaultLogoSvg'),r=document.getElementById('resetLogoBtn');if(u){i.src=u;i.style.display='block';s.style.display='none';r.style.display='inline-block';}else{i.src='';i.style.display='none';s.style.display='block';r.style.display='none';}}
+function handleLogoUpload(ev){const f=ev.target.files&&ev.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=e=>{const im=new Image();im.onload=()=>{const sz=160,cv=document.createElement('canvas');cv.width=sz;cv.height=sz;const cx=cv.getContext('2d'),ms=Math.min(im.width,im.height),sx=(im.width-ms)/2,sy=Math.max(0,(im.height-ms)*.25);cx.drawImage(im,sx,sy,ms,ms,0,0,sz,sz);const c=cv.toDataURL('image/jpeg',.86);localStorage.setItem(LOGO_STORAGE_KEY,c);applyLogoView(c);showToast('Đã gắn ảnh làm logo của Phát');};im.src=e.target.result;};rd.readAsDataURL(f);ev.target.value='';}
+function resetCustomLogo(){localStorage.removeItem(LOGO_STORAGE_KEY);applyLogoView(null);showToast('Đã quay lại logo mặc định');}
+function loadLogo(){const s=localStorage.getItem(LOGO_STORAGE_KEY);if(s){applyLogoView(s);return;}const i=document.getElementById('customLogoImg');i.onerror=()=>applyLogoView(null);i.onload=()=>{i.style.display='block';document.getElementById('defaultLogoSvg').style.display='none';};i.src='logo.jpg';}
+function val(id){return parseInt(document.getElementById(id).value,10)||0;}
+function setVal(id,v){document.getElementById(id).value=(v===''||v===null||v===undefined)?'':v;}
+function moneyVal(id){return parseInt((document.getElementById(id).value||'').replace(/\D/g,''),10)||0;}
+function setMoneyVal(id,n){document.getElementById(id).value=n>0?formatNum(n):'';}
+function formatNum(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function formatSignedMoney(n){return n>0?`+${formatNum(n)} đ`:(n<0?`-${formatNum(Math.abs(n))} đ`:'0 đ');}
+function onMoneyInput(el){const d=el.value.replace(/\D/g,'');el.value=d?formatNum(parseInt(d,10)):'';calc();}
+function appendThousands(id){const c=moneyVal(id);if(c>0){setMoneyVal(id,c*1000);calc();}}
+function setDrawerFloat(a){setMoneyVal('drawerFloatInput',a);calc();}
+function addPack(id,a){setVal(id,val(id)+a);calc();}
+function switchStep(st){document.querySelectorAll('.step-tab').forEach((e,i)=>e.classList.toggle('active',i+1===st));document.querySelectorAll('.panel').forEach((e,i)=>e.classList.toggle('active',i+1===st));document.getElementById('reportBottomBar').style.display=st===4?'none':'block';window.scrollTo({top:0,behavior:'smooth'});}
+function switchSize(sz){document.getElementById('pill-n').classList.toggle('active',sz==='n');document.getElementById('pill-l').classList.toggle('active',sz==='l');document.getElementById('box-n').style.display=sz==='n'?'block':'none';document.getElementById('box-l').style.display=sz==='l'?'block':'none';}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function formatSign(n){return n>0?`+${n}`:`${n}`;}
+function openChangeModal(){setMoneyVal('chgOrder',0);setMoneyVal('chgPaid',0);pickedCustomerDenom=0;document.querySelectorAll('.btn-bill-pick').forEach(b=>b.classList.remove('active'));document.getElementById('chgApplyExpected').checked=moneyVal('expectedCashInput')>0;calcChangeModal();document.getElementById('changeModal').classList.add('open');}
+function closeChangeModal(){document.getElementById('changeModal').classList.remove('open');}
+function onChangeModalMoney(el){const d=el.value.replace(/\D/g,'');el.value=d?formatNum(parseInt(d,10)):'';if(el.id==='chgPaid'){pickedCustomerDenom=DENOMS_DESC.includes(moneyVal('chgPaid'))?moneyVal('chgPaid'):0;updateQuickBillButtons();}calcChangeModal();}
+function appendThousandsModal(id){const c=moneyVal(id);if(c>0){setMoneyVal(id,c*1000);if(id==='chgPaid'){pickedCustomerDenom=DENOMS_DESC.includes(c*1000)?c*1000:0;updateQuickBillButtons();}calcChangeModal();}}
+function pickCustomerBill(a){pickedCustomerDenom=a;setMoneyVal('chgPaid',a);updateQuickBillButtons();calcChangeModal();}
+function updateQuickBillButtons(){const c=moneyVal('chgPaid');document.querySelectorAll('.btn-bill-pick').forEach(b=>b.classList.toggle('active',parseInt(b.textContent,10)*1000===c));}
+function computeChangeBreakdown(amt){const bk={};let r=amt;for(const d of DENOMS_DESC){if(r>=d){const c=Math.floor(r/d);bk[d]=c;r-=c*d;}}return{breakdown:bk,remainder:r};}
+function calcChangeModal(){const o=moneyVal('chgOrder'),p=moneyVal('chgPaid'),l=document.getElementById('chgStatusLbl'),r=document.getElementById('chgResultAmount'),s=document.getElementById('chgSuggestText');if(p===0&&o===0){l.textContent='Tiền phải thối';r.textContent='0 đ';s.textContent='Nhập tiền đơn và chọn tờ tiền khách đưa.';return;}const df=p-o;if(df<0){l.textContent='Khách đưa thiếu';r.textContent=`${formatNum(Math.abs(df))} đ`;s.textContent='Số tiền khách đưa đang ít hơn tiền đơn.';return;}if(df===0){l.textContent='Tiền phải thối';r.textContent='0 đ (Đưa vừa đủ)';s.textContent='Không cần thối lại tiền lẻ.';return;}l.textContent='Tiền phải thối';r.textContent=`${formatNum(df)} đ`;const{breakdown,remainder}=computeChangeBreakdown(df);const pts=DENOMS_DESC.filter(d=>breakdown[d]).map(d=>`<b>${breakdown[d]} &times; ${d/1000}k</b>`);if(remainder>0)pts.push(`<b>${formatNum(remainder)} đ</b>`);s.innerHTML=`Gợi ý lấy: ${pts.join(' + ')}`;}
+function applyChangeTransaction(){const o=moneyVal('chgOrder'),p=moneyVal('chgPaid'),df=p-o;if(p<=0){showToast('Chưa nhập tiền khách đưa');return;}if(df<0){showToast('Tiền khách đưa đang thiếu');return;}const ad=document.getElementById('chgApplyDrawer').checked,ae=document.getElementById('chgApplyExpected').checked,nt=[];if(ad){if(DENOMS_DESC.includes(p)&&(billCounts[p]||0)>0){billCounts[p]+=1;nt.push(`+1×${p/1000}k`);}if(df>0){const{breakdown}=computeChangeBreakdown(df);for(const d of DENOMS_DESC){const tk=breakdown[d]||0;if(tk>0&&(billCounts[d]||0)>0){const dd=Math.min(billCounts[d],tk);billCounts[d]-=dd;nt.push(`-${dd}×${d/1000}k`);}}}renderBillRows();}if(ae&&o>0)setMoneyVal('expectedCashInput',moneyVal('expectedCashInput')+o);const nw=new Date();changeLogs.unshift({time:`${String(nw.getHours()).padStart(2,'0')}:${String(nw.getMinutes()).padStart(2,'0')}`,order:o,paid:p,change:df,note:nt.join(', ')});renderChangeLogs();calc();closeChangeModal();showToast(df>0?`Đã lưu thối ${formatNum(df)} đ`:'Đã lưu giao dịch');}
+function renderChangeLogs(){const c=document.getElementById('changeLogCard'),l=document.getElementById('changeLogList');if(!changeLogs.length){c.style.display='none';l.innerHTML='';return;}c.style.display='block';l.innerHTML=changeLogs.map(x=>`<div class="change-log-item"><span><b>${x.time}</b> &middot; Đơn ${formatK(x.order)}, đưa ${formatK(x.paid)}</span><strong>Thối ${formatNum(x.change)}đ${x.note?` (${x.note})`:''}</strong></div>`).join('');}
+function clearChangeLogs(){changeLogs=[];renderChangeLogs();saveState();showToast('Đã xóa lịch sử thối');}
+function parseTimeStr(s){if(!s)return null;const cl=s.trim().toLowerCase().replace(/\s+/g,'');if(!cl)return null;let h=0,m=0;const sp=cl.match(/^(\d{1,2})[h:.](\d{0,2})$/);if(sp){h=parseInt(sp[1],10);m=sp[2]?parseInt(sp[2],10):0;}else if(/^\d{1,4}$/.test(cl)){if(cl.length<=2){h=parseInt(cl,10);m=0;}else if(cl.length===3){h=parseInt(cl.slice(0,1),10);m=parseInt(cl.slice(1),10);}else{h=parseInt(cl.slice(0,2),10);m=parseInt(cl.slice(2),10);}}else return null;if(h<0||h>23||m<0||m>59)return null;return h*60+m;}
+function formatTimeH(tm){const w=((tm%1440)+1440)%1440,h=Math.floor(w/60),m=w%60;return m===0?`${h}h`:`${h}h${String(m).padStart(2,'0')}`;}
+function formatWeightStr(r){const s=(r||'').trim().toLowerCase();if(!s)return'';if(/^\d+$/.test(s)){const n=parseInt(s,10);if(n<=0)return'';if(n>=1000){const k=n/1000;return(Number.isInteger(k)?k:parseFloat(k.toFixed(2)))+'kg';}return n+'g';}return s;}
+function buildToppingLine(it){if(!it.enabled)return null;const om=parseTimeStr(it.timeOut);if(om===null)return null;const cm=om-it.offsetMin,em=om+300,w=formatWeightStr(it.weight);return`${it.code} ${formatTimeH(cm)}${w?`(${w})`:''}: ${formatTimeH(om)}-${formatTimeH(em)}`;}
+function renderToppingList(){document.getElementById('toppingList').innerHTML=toppings.map((t,i)=>{const rt=t.offsetMin===60?'-1h nấu':`-${t.offsetMin}p nấu`,ln=buildToppingLine(t);return`<div class="top-item ${t.enabled?'':'inactive'}" id="topRow_${i}"><div class="top-item-head"><div class="top-left"><input type="checkbox" class="top-toggle" ${t.enabled?'checked':''} onchange="toggleTopping(${i},this.checked)"/><span class="top-code">${t.code}</span><span class="top-rule-badge">${rt} | +5h</span></div><div class="top-calc-preview num ${ln?'':'empty'}" id="topPrev_${i}">${ln||'Chưa nhập giờ ra'}</div></div><div class="top-inputs"><input type="text" class="text-input top-input-sm" value="${t.weight}" placeholder="gr (300)" onfocus="this.select()" oninput="updateToppingField(${i},'weight',this.value)"/><input type="text" class="text-input top-input-sm" id="topTimeInput_${i}" value="${t.timeOut}" placeholder="Giờ ra (9h30)" onfocus="this.select()" oninput="updateToppingField(${i},'timeOut',this.value)"/><button class="btn-now" type="button" onclick="setToppingNow(${i})">Bây giờ</button><button class="btn-clear-row" type="button" onclick="clearToppingRow(${i})">✕</button></div></div>`;}).join('');updateToppingPreview();}
+function toggleTopping(i,c){toppings[i].enabled=c;document.getElementById(`topRow_${i}`).classList.toggle('inactive',!c);refreshToppingRowPreview(i);updateToppingPreview();saveToppings();}
+function updateToppingField(i,f,v){toppings[i][f]=v;if(f==='timeOut'&&v.trim()!==''&&!toppings[i].enabled){toppings[i].enabled=true;const r=document.getElementById(`topRow_${i}`);r.classList.remove('inactive');r.querySelector('.top-toggle').checked=true;}refreshToppingRowPreview(i);updateToppingPreview();saveToppings();}
+function setToppingNow(i){const d=new Date(),s=formatTimeH(d.getHours()*60+d.getMinutes());toppings[i].timeOut=s;toppings[i].enabled=true;document.getElementById(`topTimeInput_${i}`).value=s;const r=document.getElementById(`topRow_${i}`);r.classList.remove('inactive');r.querySelector('.top-toggle').checked=true;refreshToppingRowPreview(i);updateToppingPreview();saveToppings();}
+function clearToppingRow(i){if(toppings[i].custom&&!toppings[i].timeOut){toppings.splice(i,1);renderToppingList();saveToppings();return;}toppings[i].timeOut='';document.getElementById(`topTimeInput_${i}`).value='';refreshToppingRowPreview(i);updateToppingPreview();saveToppings();}
+function refreshToppingRowPreview(i){const p=document.getElementById(`topPrev_${i}`),l=buildToppingLine(toppings[i]);p.textContent=l||'Chưa nhập giờ ra';p.classList.toggle('empty',!l);}
+function updateToppingPreview(){const ls=toppings.map(buildToppingLine).filter(Boolean),b=document.getElementById('toppingPreview');if(!ls.length)b.innerHTML=`<span class="preview-empty">Nhập giờ ra (VD: 930, 8h35, 9h...) ở trên để tự tạo mẫu copy.</span>`;else b.textContent=ls.join('\n');}
+function addCustomTopping(){const inp=document.getElementById('newToppingCode'),c=inp.value.trim().toUpperCase();if(!c)return;toppings.push({id:'c_'+Date.now(),code:c,offsetMin:15,weight:'300',timeOut:'',enabled:true,custom:true});inp.value='';renderToppingList();saveToppings();showToast(`Đã thêm ${c}`);}
+function clearToppingTimes(){toppings.forEach(t=>t.timeOut='');renderToppingList();saveToppings();showToast('Đã xóa sạch giờ nấu');}
+function loadToppingSample(){toppings=JSON.parse(JSON.stringify(DEFAULT_TOPPINGS));toppings[0].timeOut='9h30';toppings[0].weight='1000';toppings[1].timeOut='8h35';toppings[1].weight='300';toppings[2].timeOut='8h55';toppings[2].weight='500';toppings[3].timeOut='9h35';toppings[3].weight='300';toppings[4].timeOut='';toppings[4].enabled=false;renderToppingList();saveToppings();showToast('Đã nạp mẫu theo ảnh');}
+function copyToppingText(){const ls=toppings.map(buildToppingLine).filter(Boolean);if(!ls.length){showToast('Chưa có món nào có giờ ra để copy');return;}const tx=ls.join('\n');navigator.clipboard.writeText(tx).then(()=>showToast('Đã copy giờ nấu topping')).catch(()=>alert(tx));}
+function saveToppings(){localStorage.setItem('phat_toppings_v1',JSON.stringify(toppings));}
+function loadToppings(){const r=localStorage.getItem('phat_toppings_v1');if(!r)return;try{const p=JSON.parse(r);if(Array.isArray(p)&&p.length)toppings=p;}catch(e){}}
+function setBillStep(st){billStep=st;[1,2,3,5,10].forEach(s=>document.getElementById('stepPill_'+s).classList.toggle('active',s===st));renderBillRows();saveState();}
+function renderBillRows(){const l=document.getElementById('billList'),ord=billSortDesc?DENOMS_DESC:[...DENOMS_DESC].reverse();document.getElementById('sortBtn').textContent=billSortDesc?'500k → 1k':'1k → 500k';l.innerHTML=ord.map(d=>{const lb=(d/1000)+'k',q=billCounts[d]||0,sb=q*d;return`<div class="bill-row"><div class="bill-denom num">${lb}</div><div class="bill-ctrl"><button class="btn-pm num" type="button" onclick="stepBill(${d},-${billStep})">-${billStep}</button><input type="number" class="bill-qty num-pad-target" id="bill_${d}" data-label="Tờ ${lb} (số tờ)" data-denom="${d}" ${screenLocked?'readonly':''} inputmode="numeric" value="${q>0?q:''}" placeholder="0" onfocus="this.select()" oninput="inputBill(${d},this.value)"/><button class="btn-pm plus num" type="button" onclick="stepBill(${d},${billStep})">+${billStep}</button></div><div class="bill-sub num ${sb===0?'zero':''}" id="billSub_${d}">${sb>0?formatNum(sb):'0'}</div></div>`;}).join('');}
+function toggleBillSort(){billSortDesc=!billSortDesc;renderBillRows();saveState();}
+function stepBill(d,dt){const nx=Math.max(0,(billCounts[d]||0)+dt);billCounts[d]=nx;const i=document.getElementById('bill_'+d);if(i)i.value=nx>0?nx:'';updateBillRowSub(d);calc();}
+function inputBill(d,r){const n=Math.max(0,parseInt(r,10)||0);billCounts[d]=n;updateBillRowSub(d);calc();}
+function updateBillRowSub(d){const el=document.getElementById('billSub_'+d);if(!el)return;const s=(billCounts[d]||0)*d;el.textContent=s>0?formatNum(s):'0';el.classList.toggle('zero',s===0);}
+function addExtraCash(dt){extraCash+=dt;calc();}
+function resetExtraCash(){if(extraCash===0)return;extraCash=0;calc();showToast('Đã đưa tiền lẻ thêm về 0');}
+function clearCashCounts(){if(!confirm('Xóa toàn bộ số tờ tiền đã đếm?'))return;DENOMS_DESC.forEach(d=>billCounts[d]=0);extraCash=0;renderBillRows();calc();showToast('Đã xóa số tờ tiền');}
+function formatK(v){return v%1000===0?(v/1000)+'k':formatNum(v)+'đ';}
+function findMatchingSubsets(nums,target){const sr=[...nums].sort((a,b)=>a-b),rs=[],sn=new Set();function dfs(st,sm,ph){if(sm===target&&ph.length){const k=ph.join('+');if(!sn.has(k)){sn.add(k);rs.push([...ph]);}return;}if(sm>target||ph.length>=4||rs.length>=20)return;for(let i=st;i<sr.length;i++){if(sm+sr[i]>target)break;ph.push(sr[i]);dfs(i+1,sm+sr[i],ph);ph.pop();}}dfs(0,0,[]);return rs.sort((a,b)=>a.length-b.length).slice(0,8);}
+function renderCkSuggestions(ad){const ct=document.getElementById('ckSuggestionsList'),rc=(document.getElementById('ckOrderCandidates').value||'').trim();let h='';if(rc){const ns=rc.split(/[^0-9]+/).filter(Boolean).map(s=>parseInt(s,10)).filter(n=>n>0).map(n=>n<1000?n*1000:n).slice(0,25),ms=findMatchingSubsets(ns,ad);h+=`<div class="suggest-label">Khớp chính xác từ các đơn bạn vừa nhập</div>`;if(ms.length)h+=`<div class="chip-wrap">`+ms.map(m=>`<span class="suggest-chip exact num">${m.map(formatK).join(' + ')}</span>`).join('')+`</div>`;else h+=`<div style="font-size:12.5px;color:var(--warn-text);">Chưa tìm thấy tổ hợp nào cộng lại đúng ${formatK(ad)} trong danh sách vừa nhập.</div>`;}if(ad%1000===0){const k=ad/1000;if(k>=10&&k<=500)h+=`<div class="suggest-label">Gợi ý 1 đơn</div><div class="chip-wrap"><span class="suggest-chip num">1 đơn ${k}k</span></div>`;const te=[];if(k>=30&&k%2===0)te.push(`2 đơn ${k/2}k`);const rp=[];for(let a=15;a<=Math.floor(k/2);a+=5){const b=k-a;if(b>=15&&a!==b)rp.push([a,b,(a%10===0&&b%10===0)?0:1]);}rp.sort((x,y)=>x[2]-y[2]);const atr=[...te,...rp.slice(0,6).map(p=>`${p[0]}k + ${p[1]}k`)];if(atr.length)h+=`<div class="suggest-label">Gợi ý 2 đơn chẵn</div><div class="chip-wrap">`+atr.map(t=>`<span class="suggest-chip num">${t}</span>`).join('')+`</div>`;if(k>=32){const op=[],md=Math.floor(k/2),ofs=[1,2,3,4,6,7,8,9,11,12];for(const o of ofs){const a=md-o,b=k-a;if(a>=16&&b>=16&&a%5!==0&&b%5!==0){op.push(`${a}k + ${b}k`);if(op.length>=5)break;}}if(op.length)h+=`<div class="suggest-label">Gợi ý 2 đơn có số lẻ (thêm topping)</div><div class="chip-wrap">`+op.map(t=>`<span class="suggest-chip num">${t}</span>`).join('')+`</div>`;}if(k>=48){const tl=[];if(k%3===0&&k/3>=16)tl.push(`3 đơn ${k/3}k`);const bs=Math.floor(k/3/5)*5;for(let a=Math.max(15,bs-5);a<=bs+5;a+=5){for(let b=a;b<=bs+10;b+=5){const c=k-a-b;if(c>=b&&c>=15&&tl.length<4){const sr=(a===b&&b===c)?`3 đơn ${a}k`:`${a}k + ${b}k + ${c}k`;if(!tl.includes(sr))tl.push(sr);}}}if(tl.length)h+=`<div class="suggest-label">Gợi ý 3 đơn</div><div class="chip-wrap">`+tl.map(t=>`<span class="suggest-chip num">${t}</span>`).join('')+`</div>`;}}ct.innerHTML=h;}
+function calcSize(p){const st=val(p+'Start'),ad=val(p+'Add'),th=st+ad,pk=val(p+'Packs'),pp=val(p+'PerPack')||25,ls=val(p+'Loose'),ce=pk*pp+ls,ru=th-ce,ps=val('pos'+p.toUpperCase());document.getElementById(p+'TotalHave').textContent=th;document.getElementById(p+'CountedEnd').textContent=ce;document.getElementById(p+'CalcText').textContent=`${th} - ${ce}`;document.getElementById(p+'RealUsed').textContent=ru;const bx=document.getElementById(p+'ResultBox'),bg=document.getElementById('badge-'+p),sb=document.getElementById('sub-'+p);let be=ce,ss='--';if(th===0&&ce===0&&ps===0){bx.className='callout';bx.innerHTML=`<div class="callout-head"><span class="callout-title">Chưa đủ dữ liệu</span><span class="callout-compare num">--</span></div><div class="callout-body">Nhập tồn đầu, số đếm thực tế và số App để đối chiếu.</div>`;bg.className='mini-badge num';bg.textContent='--';sb.textContent='Sổ: 0 | App: 0';}else if(ru<ps){const sp=ps-ru;be=th-ps;ss=`Dư ${sp}`;bx.className='callout ok';bx.innerHTML=`<div class="callout-head"><span class="callout-title">DƯ ${sp} LY</span><span class="callout-compare num">${ru} &lt; ${ps} (App)</span></div><div class="callout-body">Thực tế còn <b>${ce}</b> ly (dư ${sp} ly so với App).</div><div class="callout-book"><span>Tồn ghi sổ hôm nay (${th} - ${ps})</span><strong class="num">${be} ly</strong></div>`;bg.className='mini-badge ok num';bg.textContent=`Dư ${sp}`;sb.textContent=`Ghi sổ: ${be} | App: ${ps}`;}else if(ru===ps){be=ce;ss='Khớp';bx.className='callout ok';bx.innerHTML=`<div class="callout-head"><span class="callout-title">KHỚP 100%</span><span class="callout-compare num">${ru} = ${ps} (App)</span></div><div class="callout-body">Số ly đếm thực tế khớp với App.</div><div class="callout-book"><span>Tồn ghi sổ hôm nay</span><strong class="num">${be} ly</strong></div>`;bg.className='mini-badge ok num';bg.textContent='Khớp';sb.textContent=`Ghi sổ: ${be} | App: ${ps}`;}else{const ms=ru-ps;be=ce;ss=`Thiếu ${ms}`;bx.className='callout warn';bx.innerHTML=`<div class="callout-head"><span class="callout-title">THIẾU ${ms} LY</span><span class="callout-compare num">${ru} &gt; ${ps} (App)</span></div><div class="callout-body">Kiểm tra lại ly hư, ly đong bình khách, hoặc đơn chưa bấm App.</div><div class="callout-book"><span>Tồn thực tế hiện còn</span><strong class="num">${be} ly</strong></div>`;bg.className='mini-badge warn num';bg.textContent=`Thiếu ${ms}`;sb.textContent=`Thực tế: ${be} | App: ${ps}`;}return{totalHave:th,countedEnd:ce,realUsed:ru,pos:ps,bookEnd:be,statusShort:ss};}
+function calc(){const n=calcSize('n'),l=calcSize('l');stateBookN=n.bookEnd;stateBookL=l.bookEnd;const sp=n.pos+l.pos,sru=n.realUsed+l.realUsed,sl=val('sealerCount'),k=val('kCount'),dk=sl+k,dm=val('damagedCount'),pr=val('promoCount'),rd=val('redeemCount'),ac=dk-dm-pr-rd;document.getElementById('step1Actual').textContent=ac;document.getElementById('sumPos').textContent=sp;document.getElementById('sumDapK').textContent=dk;document.getElementById('sumActual').textContent=ac;document.getElementById('tblNTotal').textContent=n.totalHave;document.getElementById('tblNBook').textContent=n.bookEnd;document.getElementById('tblNRealEnd').textContent=n.countedEnd;document.getElementById('tblNStatus').textContent=n.statusShort;document.getElementById('tblLTotal').textContent=l.totalHave;document.getElementById('tblLBook').textContent=l.bookEnd;document.getElementById('tblLRealEnd').textContent=l.countedEnd;document.getElementById('tblLStatus').textContent=l.statusShort;const dp=dk-sp,pt=`Dập (${sl}) + K (${k}) vs App (${sp})`,pb=dp===0?'Khớp 100%':`Lệch ${formatSign(dp)} ly`,pc=dp===0?'report-row ok':'report-row warn';['fastComparePos','rowComparePos'].forEach(i=>{const e=document.getElementById(i);e.className=pc;e.innerHTML=`<span>${pt}</span><strong>${pb}</strong>`;});const ds=sru-sl,st=`Thực dùng kho (${sru}) vs Máy dập (${sl})`;let sb='Khớp 100%',sc='report-row ok';if(ds<0)sb=`Dư ${Math.abs(ds)} ly`;else if(ds>0){sb=`Hao ${formatSign(ds)} ly`;sc='report-row warn';}['fastCompareStock','rowCompareStock'].forEach(i=>{const e=document.getElementById(i);e.className=sc;e.innerHTML=`<span>${st}</span><strong>${sb}</strong>`;});let tb=0,rc=0;DENOMS_DESC.forEach(d=>{const q=billCounts[d]||0;tb+=q;rc+=q*d;});rc=Math.max(0,rc+extraCash);const ee=document.getElementById('extraCashDisplay');ee.textContent=formatSignedMoney(extraCash);ee.style.color=extraCash<0?'var(--warn-text)':(extraCash>0?'var(--ok-text)':'var(--text-sub)');const df=moneyVal('drawerFloatInput'),ec=moneyVal('expectedCashInput'),nc=(rc===0&&ec===0)?0:(rc-df),cd=nc-ec;document.getElementById('cashBillTotalCount').textContent=`${tb} tờ`;document.getElementById('cashCountedTotal').textContent=`${formatNum(rc)} đ`;document.getElementById('cashFloatBanner').textContent=`${formatNum(df)} đ`;document.getElementById('cashExpectedBanner').textContent=`${formatNum(ec)} đ`;document.getElementById('cashNetTotal').textContent=nc<0?`-${formatNum(Math.abs(nc))} đ`:`${formatNum(nc)} đ`;const dpl=document.getElementById('cashDiffBanner'),cco=document.getElementById('cashResultCallout'),scr=document.getElementById('sumCashDiffRow');if(rc===0&&ec===0){dpl.className='cash-diff-pill neutral';dpl.textContent='Chưa so';cco.className='callout';cco.innerHTML=`<div class="callout-head"><span class="callout-title">Chưa có dữ liệu so sánh</span><span class="callout-compare num">--</span></div><div class="callout-body">Đếm tiền trong két rồi nhập số tiền cần có hôm nay để tự trừ ${formatNum(df)}đ két và kiểm tra âm/dư.</div>`;scr.className='report-row';scr.innerHTML=`<span>Chênh lệch tiền mặt</span><strong>--</strong>`;}else if(cd===0){dpl.className='cash-diff-pill ok';dpl.textContent='Khớp 100%';cco.className='callout ok';cco.innerHTML=`<div class="callout-head"><span class="callout-title">TIỀN MẶT KHỚP 100%</span><span class="callout-compare num">0 đ</span></div><div class="callout-body">Đếm tổng: <b>${formatNum(rc)} đ</b> &minus; Két: <b>${formatNum(df)} đ</b> = Thực thu <b>${formatNum(nc)} đ</b> (khớp Cần có).</div>`;scr.className='report-row ok';scr.innerHTML=`<span>Chênh lệch tiền mặt</span><strong>Khớp 0 đ</strong>`;}else if(cd>0){dpl.className='cash-diff-pill ok';dpl.textContent=`Dư +${formatNum(cd)} đ`;cco.className='callout ok';cco.innerHTML=`<div class="callout-head"><span class="callout-title">DƯ +${formatNum(cd)} đ</span><span class="callout-compare num">Thực thu &gt; Cần có</span></div><div class="callout-body">Đếm tổng: <b>${formatNum(rc)} đ</b> &minus; Két: <b>${formatNum(df)} đ</b> = <b>${formatNum(nc)} đ</b> (Cần có: ${formatNum(ec)} đ).</div>`;scr.className='report-row ok';scr.innerHTML=`<span>Chênh lệch tiền mặt</span><strong>Dư +${formatNum(cd)} đ</strong>`;}else{const lk=Math.abs(cd);dpl.className='cash-diff-pill warn';dpl.textContent=`Âm -${formatNum(lk)} đ`;cco.className='callout warn';cco.innerHTML=`<div class="callout-head"><span class="callout-title">ÂM -${formatNum(lk)} đ</span><span class="callout-compare num">Thực thu &lt; Cần có</span></div><div class="callout-body">Đếm tổng: <b>${formatNum(rc)} đ</b> &minus; Két: <b>${formatNum(df)} đ</b> = <b>${nc<0?'-'+formatNum(Math.abs(nc)):formatNum(nc)} đ</b> (Cần có: ${formatNum(ec)} đ). Kiểm tra bên dưới xem có quên chỉnh đơn sang CK không.</div>`;scr.className='report-row warn';scr.innerHTML=`<span>Chênh lệch tiền mặt</span><strong>Âm -${formatNum(lk)} đ</strong>`;}document.getElementById('sumRawCash').textContent=`${formatNum(rc)} đ`;document.getElementById('sumDrawerFloat').textContent=`-${formatNum(df)} đ`;document.getElementById('sumNetCash').textContent=nc<0?`-${formatNum(Math.abs(nc))} đ`:`${formatNum(nc)} đ`;document.getElementById('sumExpectedCash').textContent=`${formatNum(ec)} đ`;const cb=moneyVal('ckBank'),ca=moneyVal('ckApp'),ckd=cb-ca,ckb=document.getElementById('ckResultBox'),csa=document.getElementById('ckSuggestArea'),cmb=document.getElementById('ckMatchCashBanner'),sck=document.getElementById('sumCkDiffRow');cmb.style.display='none';if(cb===0&&ca===0){ckb.className='callout';ckb.innerHTML=`<div class="callout-head"><span class="callout-title">Kiểm tra chuyển khoản</span><span class="callout-compare num">--</span></div><div class="callout-body">Nhập số tiền trong TK và số CK trên App. Nếu lệch, web sẽ gợi ý các đơn cần chuyển đổi.</div>`;csa.style.display='none';sck.className='report-row';sck.innerHTML=`<span>Chuyển khoản (TK vs App)</span><strong>--</strong>`;}else if(ckd===0){ckb.className='callout ok';ckb.innerHTML=`<div class="callout-head"><span class="callout-title">CHUYỂN KHOẢN KHỚP 100%</span><span class="callout-compare num">${formatNum(cb)} đ</span></div><div class="callout-body">Tiền trong tài khoản khớp hoàn toàn với App.</div>`;csa.style.display='none';sck.className='report-row ok';sck.innerHTML=`<span>Chuyển khoản (TK vs App)</span><strong>Khớp (${formatNum(cb)} đ)</strong>`;}else if(ckd>0){ckb.className='callout warn';ckb.innerHTML=`<div class="callout-head"><span class="callout-title">APP THIẾU ${formatNum(ckd)} đ CK</span><span class="callout-compare num">TK ${formatNum(cb)} &gt; App ${formatNum(ca)}</span></div><div class="callout-body">Cần tìm đơn tổng <b>${formatNum(ckd)} đ</b> đang để <b>Tiền mặt</b> trên App để đổi sang <b>Chuyển khoản</b>.</div>`;if(rc>0&&cd<0&&Math.abs(cd)===ckd){cmb.style.display='block';cmb.innerHTML=`<div class="callout-head"><span class="callout-title">Khớp nguyên nhân âm tiền mặt</span></div><div class="callout-body">Tiền mặt đang âm <b>-${formatNum(ckd)} đ</b> bằng đúng số CK bị thiếu trên App. Chắc chắn do quên chuyển đơn sang Chuyển khoản.</div>`;}csa.style.display='block';renderCkSuggestions(ckd);sck.className='report-row warn';sck.innerHTML=`<span>Chuyển khoản (TK vs App)</span><strong>Thiếu CK ${formatNum(ckd)} đ</strong>`;}else{const oc=Math.abs(ckd);ckb.className='callout warn';ckb.innerHTML=`<div class="callout-head"><span class="callout-title">APP THỪA ${formatNum(oc)} đ CK</span><span class="callout-compare num">TK ${formatNum(cb)} &lt; App ${formatNum(ca)}</span></div><div class="callout-body">Trên App đang thừa <b>${formatNum(oc)} đ</b> chuyển khoản (khả năng bấm nhầm đơn Tiền mặt thành CK). Cần đổi ngược lại <b>Tiền mặt</b>.</div>`;csa.style.display='block';renderCkSuggestions(oc);sck.className='report-row warn';sck.innerHTML=`<span>Chuyển khoản (TK vs App)</span><strong>App thừa CK ${formatNum(oc)} đ</strong>`;}saveState();}
+function saveState(){const c={},m={};CUP_FIELDS.forEach(i=>c[i]=document.getElementById(i).value);MONEY_FIELDS.forEach(i=>m[i]=document.getElementById(i).value);localStorage.setItem('cup_cash_v8',JSON.stringify({cups:c,money:m,billCounts,billSortDesc,billStep,extraCash,changeLogs,ckOrderCandidates:document.getElementById('ckOrderCandidates').value}));}
+function loadState(){const r=localStorage.getItem('cup_cash_v8');if(!r)return;try{const d=JSON.parse(r);if(d.cups)CUP_FIELDS.forEach(i=>{if(d.cups[i]!==undefined)document.getElementById(i).value=d.cups[i];});if(d.money)MONEY_FIELDS.forEach(i=>{if(d.money[i]!==undefined)document.getElementById(i).value=d.money[i];});if(d.billCounts)billCounts=d.billCounts;if(typeof d.billSortDesc==='boolean')billSortDesc=d.billSortDesc;if([1,2,3,5,10].includes(d.billStep))billStep=d.billStep;if(typeof d.extraCash==='number')extraCash=d.extraCash;if(Array.isArray(d.changeLogs))changeLogs=d.changeLogs;if(d.ckOrderCandidates)document.getElementById('ckOrderCandidates').value=d.ckOrderCandidates;}catch(e){}}
+function loadSample(){setVal('nStart',301);setVal('nAdd',500);setVal('nPacks',16);setVal('nPerPack',25);setVal('nLoose',40);setVal('posN',369);setVal('lStart',387);setVal('lAdd',0);setVal('lPacks',5);setVal('lPerPack',25);setVal('lLoose',9);setVal('posL',253);setVal('sealerCount',620);setVal('kCount',2);setVal('damagedCount',0);setVal('promoCount',0);setVal('redeemCount',3);setMoneyVal('drawerFloatInput',1000000);setMoneyVal('expectedCashInput',6414000);billCounts={500000:8,200000:8,100000:12,50000:7,20000:6,10000:5,5000:2,2000:2,1000:0};extraCash=0;changeLogs=[];setMoneyVal('ckBank',200000);setMoneyVal('ckApp',120000);document.getElementById('ckOrderCandidates').value='24, 31, 49, 55, 18';setBillStep(billStep);renderChangeLogs();calc();showToast('Đã nạp mẫu (két 1tr & lệch 80k CK)');}
+function resetAll(){if(!confirm('Xóa toàn bộ số liệu ly và tiền báo cáo? (Giữ lại mức tiền két & giờ nấu topping)'))return;const kf=moneyVal('drawerFloatInput');CUP_FIELDS.forEach(i=>setVal(i,(i==='nPerPack'||i==='lPerPack')?25:''));MONEY_FIELDS.forEach(i=>setMoneyVal(i,0));setMoneyVal('drawerFloatInput',kf);document.getElementById('ckOrderCandidates').value='';DENOMS_DESC.forEach(d=>billCounts[d]=0);extraCash=0;changeLogs=[];renderBillRows();renderChangeLogs();calc();showToast('Đã làm mới báo cáo');}
+function rolloverNextDay(){if(!confirm(`Chốt tồn ly ghi sổ sang ngày mai:\n- Ly Vừa (N): ${stateBookN}\n- Ly Lớn (L): ${stateBookL}\nXóa số liệu bán & tiền hôm nay (giữ nguyên tiền két)?`))return;const kf=moneyVal('drawerFloatInput');CUP_FIELDS.forEach(i=>setVal(i,(i==='nPerPack'||i==='lPerPack')?25:''));MONEY_FIELDS.forEach(i=>setMoneyVal(i,0));setMoneyVal('drawerFloatInput',kf);document.getElementById('ckOrderCandidates').value='';DENOMS_DESC.forEach(d=>billCounts[d]=0);extraCash=0;changeLogs=[];setVal('nStart',stateBookN);setVal('lStart',stateBookL);renderBillRows();renderChangeLogs();calc();switchStep(1);showToast('Đã chốt tồn sang ngày mới');}
+function copyReport(){const nt=document.getElementById('nTotalHave').textContent,nr=document.getElementById('nCountedEnd').textContent,ns=document.getElementById('tblNStatus').textContent,lt=document.getElementById('lTotalHave').textContent,lr=document.getElementById('lCountedEnd').textContent,ls=document.getElementById('tblLStatus').textContent,nb=(val('nStart')+val('nAdd'))-stateBookN,lb=(val('lStart')+val('lAdd'))-stateBookL,sl=val('sealerCount'),k=val('kCount'),dm=val('damagedCount'),pr=val('promoCount'),rd=val('redeemCount'),ac=document.getElementById('sumActual').textContent,nw=new Date(),ds=`${String(nw.getDate()).padStart(2,'0')}/${String(nw.getMonth()+1).padStart(2,'0')}`,rc=document.getElementById('sumRawCash').textContent,fl=document.getElementById('sumDrawerFloat').textContent,nc=document.getElementById('sumNetCash').textContent,ec=document.getElementById('sumExpectedCash').textContent,df=document.getElementById('cashDiffBanner').textContent,cb=moneyVal('ckBank'),ca=moneyVal('ckApp'),lines=[`BÁO CÁO CUỐI NGÀY ${ds} (Phát)`,`[LY]`,`- Ly Lớn (L): ${lt} - ${stateBookL} = ${lb} ly (App: ${val('posL')} | Đếm: ${lr} | ${ls})`,`- Ly Vừa (N): ${nt} - ${stateBookN} = ${nb} ly (App: ${val('posN')} | Đếm: ${nr} | ${ns})`,`- Dán miệng: ${sl}${k?' + ('+k+'K)':''} = ${sl+k}`,`- Hư: ${dm} | Mua 5 tặng 1: ${pr} | Đổi điểm: ${rd}`,`=> Số ly thực tế: ${ac} ly`,``,`[TIỀN]`,`- Đếm trong két: ${rc} (trừ két ${fl}) => Thực thu: ${nc}`,`- Tiền mặt cần có: ${ec} (${df})`];if(cb>0||ca>0)lines.push(`- CK ngân hàng: ${formatNum(cb)} đ | CK App: ${formatNum(ca)} đ`);const tx=lines.join('\n');navigator.clipboard.writeText(tx).then(()=>showToast('Đã copy báo cáo')).catch(()=>alert(tx));}
+const now=new Date();document.getElementById('todayLabel').textContent=`Ngày ${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')} · Bản quyền Phát`;
+loadLogo();loadState();setBillStep(billStep);renderChangeLogs();calc();loadToppings();renderToppingList();
+</script>
 </body>
 </html>
